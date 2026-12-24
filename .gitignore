@@ -1,0 +1,9 @@
+# raw downloads for tools/build.py (about 900 MB, fetched again by the scripts in tools/)
+/data/raw/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
+# the edition for a web site, made by tools/publish.py
+/dist/

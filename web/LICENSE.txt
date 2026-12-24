@@ -1,0 +1,52 @@
+﻿雪稜 Snow Ridge:版權與使用條款 / Copyright and terms of use
+================================================================
+
+© 2026 雪稜 Snow Ridge 作者。保留所有權利。
+© 2026 The author of Snow Ridge. All rights reserved.
+
+一、你可以
+- 在作者提供的網站或版本上免費遊玩。
+- 分享遊戲的網址。
+- 拍攝、錄製、直播和分享遊戲畫面。
+
+二、未經作者事先書面同意,你不可以
+- 複製、重新上傳、鏡像、散布或公開傳輸這個遊戲的全部或一部分。
+- 修改或改作這個遊戲,或用它的程式碼、故事、文字、美術和音效製作其他作品。
+- 販售、出租這個遊戲,或把它用在其他產品或服務中。
+- 移除或更改版權聲明,或宣稱這個遊戲是你製作的。
+
+三、不屬於以上限制的內容
+遊戲用到第三方的資料與軟體,權利屬於各自的權利人,依各自的授權使用,本聲明不限制你依那些授權取得的權利:
+- 雪道、纜車、建物等地圖資料(各雪場的 meta.json):© OpenStreetMap contributors,ODbL 1.0。
+- 地形、地表覆蓋、世界地圖與過場素材:各來源與授權見 data/LICENSE.txt。
+- Three.js:MIT,見 lib/LICENSE。
+- AMD FidelityFX Super Resolution 1.0:MIT,見 lib/LICENSE-FSR1。
+雪場、公司與地標的名稱屬於各自的所有人。本遊戲是非官方作品,未獲任何雪場或機構認可或背書。
+
+四、沒有保證
+遊戲依現狀免費提供,不保證沒有錯誤、不中斷,或存檔不會遺失。在法律允許的範圍內,作者不對使用遊戲造成的損失負責。
+遊戲中的地形、雪道和路況不是實際資訊,不可用來規劃真實的滑雪或登山活動。
+
+
+You may
+- play the game free of charge on the site or in the edition offered by the author;
+- share its address;
+- take, record, stream and share pictures and videos of the game.
+
+Without the author's prior written permission you may not
+- copy, re-upload, mirror, distribute or publicly transmit the game or any part of it;
+- modify or adapt it, or use its code, story, text, artwork or sounds in other works;
+- sell or rent it, or make it part of another product or service;
+- remove or change copyright notices, or present the game as your own work.
+
+Not covered by these limits: third-party data and software, which belong to their owners and stay under their own licences.
+Nothing here restricts the rights those licences give you.
+- Runs, lifts, buildings and other map data (meta.json of each resort): (c) OpenStreetMap contributors, ODbL 1.0.
+- Elevation, land cover, world map and scene materials: see data/LICENSE.txt.
+- Three.js: MIT, see lib/LICENSE.
+- AMD FidelityFX Super Resolution 1.0: MIT, see lib/LICENSE-FSR1.
+Names of resorts, companies and landmarks belong to their owners. This is an unofficial work, not endorsed by any resort or organisation.
+
+The game is provided free of charge, as is, without warranty of any kind. To the extent the law allows, the author is not liable for
+any loss arising from its use, including lost progress. Terrain, runs and conditions in the game are not real-world information and
+must not be used to plan actual skiing or mountaineering.

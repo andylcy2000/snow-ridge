@@ -1,0 +1,1418 @@
+// Interface text. One line per phrase: Chinese (the key used in the code) ¦ English ¦ Japanese. {0} {1} … are values.
+export const TEXT=`
+初級 ¦ Beginner ¦ 初級
+中級 ¦ Intermediate ¦ 中級
+上級 ¦ Advanced ¦ 上級
+最上級 ¦ Expert ¦ 最上級
+日本 ¦ Japan ¦ 日本
+台灣 ¦ Taiwan ¦ 台湾
+中國 ¦ China ¦ 中国
+歐洲 ¦ Europe ¦ ヨーロッパ
+美國 ¦ USA ¦ アメリカ
+全球 ¦ World ¦ 全世界
+・ ¦ / ¦ ・
+特技 ¦ Park ¦ パーク
+跳台 ¦ Jump ¦ ジャンプ
+競速 ¦ Race ¦ レース
+技巧 ¦ Freestyle ¦ フリースタイル
+二世谷 United ¦ Niseko United ¦ ニセコユナイテッド
+留壽都 ¦ Rusutsu ¦ ルスツリゾート
+富良野 ¦ Furano ¦ 富良野
+星野 Tomamu ¦ Hoshino Tomamu ¦ 星野リゾート トマム
+Kiroro ¦ Kiroro ¦ キロロ
+札幌手稻 ¦ Sapporo Teine ¦ サッポロテイネ
+安比高原 ¦ Appi Kogen ¦ 安比高原
+藏王溫泉 ¦ Zao Onsen ¦ 蔵王温泉
+苗場・神樂 ¦ Naeba & Kagura ¦ 苗場・かぐら
+GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石打丸山
+妙高赤倉 ¦ Myoko Akakura ¦ 妙高・赤倉
+野澤溫泉 ¦ Nozawa Onsen ¦ 野沢温泉
+志賀高原 ¦ Shiga Kogen ¦ 志賀高原
+白馬八方尾根 ¦ Hakuba Happo-One ¦ 白馬八方尾根
+栂池高原・白馬乘鞍 ¦ Tsugaike & Hakuba Norikura ¦ 栂池高原・白馬乗鞍
+富士山 ¦ Mt. Fuji ¦ 富士山
+合歡山 ¦ Hehuanshan ¦ 合歓山
+陽明山 ¦ Yangmingshan ¦ 陽明山
+將軍山 ¦ Jiangjunshan ¦ 将軍山
+崇禮 ¦ Chongli ¦ 崇礼
+策馬特 ¦ Zermatt ¦ ツェルマット
+霞慕尼 ¦ Chamonix ¦ シャモニー
+傑克遜霍爾 ¦ Jackson Hole ¦ ジャクソンホール
+帕利塞茲太浩 ¦ Palisades Tahoe ¦ パリセーズ・タホ
+北海道 ¦ Hokkaido ¦ 北海道
+岩手縣 ¦ Iwate ¦ 岩手県
+山形縣 ¦ Yamagata ¦ 山形県
+新潟縣 ¦ Niigata ¦ 新潟県
+長野縣 ¦ Nagano ¦ 長野県
+靜岡・山梨 ¦ Shizuoka & Yamanashi ¦ 静岡県・山梨県
+南投・花蓮 ¦ Nantou & Hualien ¦ 南投県・花蓮県
+台北・新北 ¦ Taipei & New Taipei ¦ 台北市・新北市
+新疆阿勒泰 ¦ Altay, Xinjiang ¦ 新疆 アルタイ
+河北張家口 ¦ Zhangjiakou, Hebei ¦ 河北省 張家口
+瑞士 瓦萊州 ¦ Valais, Switzerland ¦ スイス ヴァレー州
+法國 上薩瓦 ¦ Haute-Savoie, France ¦ フランス オート=サヴォワ
+懷俄明州 ¦ Wyoming ¦ ワイオミング州
+加州太浩湖 ¦ Lake Tahoe, California ¦ カリフォルニア州 タホ湖
+特別項目 ¦ Special events ¦ 特別種目
+特技雪道 ¦ Terrain park ¦ テレインパーク
+雪如意跳台 ¦ Snow Ruyi ski jump ¦ 雪如意ジャンプ台
+旗門競速 ¦ Gate racing ¦ 旗門レース
+冬奧技巧賽 ¦ Olympic freestyle ¦ 五輪フリースタイル
+關閉 ¦ Close ¦ 閉じる
+讀取雪道中 ¦ Loading runs ¦ コースを読み込み中
+雪道資料讀取失敗,請重新整理頁面再試一次 ¦ The run list could not be loaded. Reload the page and try again ¦ コース情報を読み込めませんでした。ページを再読み込みしてください
+座纜車 ¦ lifts ¦ 基のリフト
+沒有纜車 ¦ no lifts ¦ リフトなし
+{0} 條雪道,{1},標高 {2} 至 {3} m ¦ {0} runs, {1}, elevation {2} to {3} m ¦ {0} コース、{1}、標高 {2}~{3} m
+全部 ¦ All ¦ すべて
+進入雪場 ¦ Enter resort ¦ このスキー場へ
+{0} {1} 處 ¦ {0}: {1} resorts ¦ {0} {1}か所
+{0},{1} 座雪場,放大查看 ¦ {0}, {1} resorts, zoom in ¦ {0}、{1}か所のスキー場、拡大する
+開始滑行 ¦ Start riding ¦ 滑り始める
+開始駕駛 ¦ Start driving ¦ 運転を始める
+夜間 ¦ night ¦ ナイター
+{0} m,落差 {1} m,4 座跳台、9 座鐵桿與箱子、1 座 U 型池 ¦ {0} m long, {1} m drop, 4 jumps, 9 rails and boxes, 1 halfpipe ¦ 全長 {0} m、標高差 {1} m、ジャンプ台 4、レールとボックス 9、ハーフパイプ 1
+雪如意 國家跳台滑雪中心 ¦ Snow Ruyi, National Ski Jumping Centre ¦ 雪如意 国家スキージャンプセンター
+雪如意 ¦ Snow Ruyi ¦ 雪如意
+2022 北京冬奧張家口賽區。W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D 保持平衡,落地前再按空白鍵做弓步 ¦ Zhangjiakou zone of the Beijing 2022 Winter Olympics. W starts and tucks. Press Space near the end of the table to take off. In the air W S set the lean and A D keep the balance. Press Space again just before landing for a telemark ¦ 2022年北京冬季五輪、張家口会場。W で出発してしゃがみ、カンテの手前でスペースを押して踏み切る。空中は W S で前傾、A D でバランス。着地の直前にもう一度スペースでテレマーク
+2022 北京冬奧雲頂場地。沿雪面藍線從每支旗門外側繞過。繞過或碰到都算通過,完全錯過才加 3 秒;直接撞穿旗面會減速並失去平衡 ¦ Genting venue of the Beijing 2022 Winter Olympics. Follow the blue line round the outside of every gate. Passing or touching a gate counts, only a gate missed completely adds 3 seconds. Going straight through a panel slows you down and upsets your balance ¦ 2022年北京冬季五輪、雲頂会場。雪面の青い線に沿って各旗門の外側を回る。回るか触れれば通過、完全に外したときだけ 3 秒加算。旗を突き破ると減速してバランスを崩す
+2022 北京冬奧雲頂場地。雪上技巧、坡面障礙技巧、空中技巧三個項目,速度沒控制好就會摔倒;卡住時按 G 重生 ¦ Genting venue of the Beijing 2022 Winter Olympics. Three events: moguls, slopestyle and aerials. Lose control of your speed and you fall. Press G to respawn if you get stuck ¦ 2022年北京冬季五輪、雲頂会場。モーグル、スロープスタイル、エアリアルの 3 種目。スピードを抑えないと転倒する。動けなくなったら G でリスポーン
+選擇起點 ¦ Choose a start ¦ スタート地点を選ぶ
+{0} 條雪道,{1} 座纜車,標高 {2} 至 {3} m ¦ {0} runs, {1} lifts, elevation {2} to {3} m ¦ {0} コース、リフト {1} 基、標高 {2}~{3} m
+特別項目的場地不能開車 ¦ No driving at the special event venues ¦ 特別種目の会場では運転できません
+搭乘中不能上車,按 F 先到站 ¦ You are on a lift. Press F to get to the station first ¦ リフト乗車中は運転できません。F で先に降りてください
+站穩之後才能上車 ¦ Get steady on your feet before you climb in ¦ 体勢を立て直してから乗ってください
+滿場都是雪包。先按 S 控速,用 A D 左右轉彎吃掉每一顆;衝太快會被彈開摔倒。卡住按 G 重生 ¦ Moguls all the way down. Hold your speed with S and turn round each bump with A D. Too fast and you get thrown. Press G to respawn if stuck ¦ 一面のコブ。S でスピードを抑え、A D で左右に回りながら一つずつ越える。速すぎるとはじかれて転倒。動けなくなったら G でリスポーン
+連續滾浪接三座跳台,落地前要把板子轉正。卡住按 G 重生 ¦ Rollers, then three jumps. Point your skis straight before you land. Press G to respawn if stuck ¦ 連続ウェーブのあとにジャンプ台が 3 つ。着地前に板をまっすぐに戻す。動けなくなったら G でリスポーン
+選一座跳台直線衝上去,空中 Q E 空翻、A D 轉體,落地前要轉正。約 45 km/h 起跳最剛好 ¦ Pick a kicker and ride straight at it. Q E flip and A D spin in the air. Be straight again before landing. About 45 km/h at take-off is right ¦ キッカーを一つ選んでまっすぐ進む。空中は Q E で宙返り、A D でスピン。着地前にまっすぐに戻す。踏み切りは約 45 km/h がちょうどよい
+搭乘中,按 F 直接到站 ¦ Riding the lift. Press F to go straight to the station ¦ リフト乗車中。F ですぐに降り場へ
+下一支旗門前 ¦ just before the next gate ¦ 次の旗門の手前
+附近 ¦ nearby ¦ 近く
+已重生到下一支旗門前 ¦ Respawned just before the next gate ¦ 次の旗門の手前にリスポーンしました
+已重生到雪道上。還是出不去就再按一次 G ¦ Respawned on the run. Press G again if you are still stuck ¦ コース上にリスポーンしました。まだ動けないときはもう一度 G
+已重生。還是出不去就再按一次 G ¦ Respawned. Press G again if you are still stuck ¦ リスポーンしました。まだ動けないときはもう一度 G
+卡住了嗎?按 G 重生到附近的雪道 ¦ Stuck? Press G to respawn on a run nearby ¦ 動けませんか? G で近くのコースにリスポーン
+按 W 出發並蹲低;接近台端時按空白鍵起跳;空中 W S 調整前傾、A D 保持平衡;落地前按空白鍵做弓步 ¦ W starts and tucks. Space near the end of the table takes off. In the air W S lean and A D balance. Space before landing for a telemark ¦ W で出発してしゃがむ。カンテの手前でスペースを押して踏み切る。空中は W S で前傾、A D でバランス。着地前にスペースでテレマーク
+沿藍線從旗門外側繞過,碰到旗門也算通過。按住 W 轉彎是刻滑,S 煞車。卡住按 G 重生 ¦ Follow the blue line round the outside of the gates. Touching a gate still counts. Hold W in a turn to carve, S brakes. G respawns if stuck ¦ 青い線に沿って旗門の外側を回る。旗門に触れても通過になる。W を押しながら曲がるとカービング、S でブレーキ。動けなくなったら G
+空中 A D 轉體、Q E 空翻、F 抓板。對準鐵桿滑上去就會卡上,桿上按 A D 橫滑,空白鍵跳離 ¦ In the air A D spin, Q E flip, F grabs. Ride straight at a rail to lock on. On the rail A D turn sideways and Space jumps off ¦ 空中は A D でスピン、Q E で宙返り、F でグラブ。レールにまっすぐ乗ると吸い付く。レール上は A D で横向き、スペースで降りる
+A D 推雪轉彎,按住 W 再轉是刻滑,S 煞車,空白鍵跳躍 ¦ A D turn, hold W in a turn to carve, S brakes, Space jumps ¦ A D でターン、W を押しながら曲がるとカービング、S でブレーキ、スペースでジャンプ
+A D 推雪換刃,按住 W 再轉是刻滑,S 後刃煞車,空白鍵跳躍 ¦ A D change edges, hold W in a turn to carve, S brakes on the heel edge, Space jumps ¦ A D でエッジを切り替え、W を押しながら曲がるとカービング、S でヒールサイドブレーキ、スペースでジャンプ
+自由滑行 ¦ Free ride ¦ フリーライド
+載入失敗 ¦ Loading failed ¦ 読み込みに失敗しました
+載入失敗: ¦ Loading failed: ¦ 読み込みに失敗しました:
+這座雪場的資料沒有讀到,請再點一次。 ¦ The data for this resort could not be read. Please click it again. ¦ このスキー場のデータを読み込めませんでした。もう一度クリックしてください。
+{0},{1} m,最大 {2}° ¦ {0}, {1} m, max {2}° ¦ {0}、{1} m、最大 {2}°
+繼續滑 (M) ¦ Keep riding (M) ¦ 続ける (M)
+關閉 (M) ¦ Close (M) ¦ 閉じる (M)
+雙板 ¦ Skis ¦ スキー
+單板 ¦ Snowboard ¦ スノーボード
+最近的纜車「{0}」在{1} {2} m。也可以按 M 開地圖,直接點藍色纜車線搭乘 ¦ The nearest lift, {0}, is {2} m {1}. You can also press M and click a blue lift line on the map ¦ 最寄りのリフト「{0}」は{1} {2} m。M で地図を開き、青いリフト線をクリックしても乗れます
+前方 ¦ ahead ¦ 前方
+右前方 ¦ ahead on the right ¦ 右前方
+右方 ¦ to the right ¦ 右
+右後方 ¦ behind on the right ¦ 右後方
+後方 ¦ behind you ¦ 後方
+左後方 ¦ behind on the left ¦ 左後方
+左方 ¦ to the left ¦ 左
+左前方 ¦ ahead on the left ¦ 左前方
+按住快轉 ¦ Hold to speed up ¦ 押し続けて早送り
+直接到站 ¦ Skip to the station ¦ すぐに到着
+搭乘 ¦ Riding ¦ 乗車中
+纜車 {0} {1} ¦ Lift {0} {1} ¦ リフト {0} {1}
+按 F 搭乘 ¦ Press F to ride ¦ F で乗車
+搭乘處 {0} m ¦ Boarding in {0} m ¦ 乗り場まで {0} m
+{0}:到站會自動下車 ¦ {0}: you get off at the top by yourself ¦ {0}:到着すると自動で降ります
+到站。最近的雪道:{0} ¦ At the station. Nearest run: {0} ¦ 到着。最寄りのコース:{0}
+到站 ¦ At the station ¦ 到着
+撞到其他人了 ¦ Hit another rider ¦ ほかの人に衝突
+下一條雪道 ¦ Next run ¦ 次のコース
+再來一次 (R) ¦ Again (R) ¦ もう一度 (R)
+再滑一次 (R) ¦ Ride again (R) ¦ もう一度滑る (R)
+繼續自由滑行 ¦ Keep free riding ¦ このままフリーライド
+搭纜車上山: ¦ Ride back up:  ¦ リフトで上へ:
+沒有起跳 ¦ No take-off ¦ 踏み切りなし
+時機完美 ¦ Perfect timing ¦ 完璧なタイミング
+早了 {0} m ¦ {0} m early ¦ {0} m 早い
+稍晚 ¦ A little late ¦ 少し遅い
+得分 ¦ Score ¦ 得点
+姿勢分 ¦ Style ¦ 飛型点
+助滑速度 ¦ In-run speed ¦ 助走速度
+起跳 ¦ Take-off ¦ 踏み切り
+落地 ¦ Landing ¦ 着地
+摔倒 ¦ Fall ¦ 転倒
+弓步 ¦ Telemark ¦ テレマーク
+雙腳平落 ¦ Two-footed ¦ 両足着地
+新紀錄 ¦ New record ¦ 新記録
+最佳得分 ¦ Best score ¦ ベストスコア
+最佳紀錄 ¦ Best ¦ ベスト記録
+對手 ¦ Opponent ¦ 相手
+結果 ¦ Result ¦ 結果
+贏 {0} 秒 ¦ Won by {0} s ¦ {0} 秒差で勝ち
+輸 {0} 秒 ¦ Lost by {0} s ¦ {0} 秒差で負け
+完成 ¦ finished ¦ 完走
+通過旗門 ¦ Gates passed ¦ 通過した旗門
+漏門加時 ¦ Penalty ¦ 不通過の加算
++{0} 秒 ¦ +{0} s ¦ +{0} 秒
++3 秒 ¦ +3 s ¦ +3 秒
+最高時速 ¦ Top speed ¦ 最高速度
+平均時速 ¦ Average speed ¦ 平均速度
+空中得分 ¦ Air points ¦ エア得点
+分 ¦ pts ¦ 点
+{0} 次 ¦ {0} ¦ {0} 回
+{0} 次,重生 {1} 次 ¦ {0}, respawns {1} ¦ {0} 回、リスポーン {1} 回
+弓步落地 ¦ Telemark landing ¦ テレマーク着地
+錯過旗門 ¦ Missed a gate ¦ 旗門不通過
+壓雪 ¦ Groomed ¦ 圧雪
+未壓雪 ¦ Ungroomed ¦ 非圧雪
+饅頭 ¦ Moguls ¦ コブ
+深粉雪 ¦ Powder ¦ 深いパウダー
+鐵桿 ¦ Rail ¦ レール
+空中 ¦ Air ¦ 空中
+纜車 ¦ Lift ¦ リフト
+滯空 {0} 秒,{1} m,+{2} ¦ {0} s of air, {1} m, +{2} ¦ 滞空 {0} 秒、{1} m、+{2}
+一直摔在同一個地方?按 G 重生 ¦ Falling in the same place again? Press G to respawn ¦ 同じ場所で転び続けていますか? G でリスポーン
+完美起跳 ¦ Perfect take-off ¦ 完璧な踏み切り
+不錯 ¦ Good ¦ いい感じ
+太早 ¦ Too early ¦ 早すぎ
+太晚 ¦ Too late ¦ 遅すぎ
+按住 W 滑冰步推進,上坡會自動改成踏步 ¦ Hold W to skate. Uphill you step instead ¦ W を押し続けるとスケーティング。上りでは自動でステップに変わる
+按住 W 用後腳蹬地推進 ¦ Hold W to push with your back foot ¦ W を押し続けると後ろ足で蹴って進む
+快失去平衡了,煞車! ¦ Losing balance, brake! ¦ バランスが崩れそう、ブレーキ!
+速度過快 ¦ Too fast ¦ スピード超過
+穩定度 ¦ Stability ¦ 安定度
+旗門 {0} / {1} ¦ Gates {0} / {1} ¦ 旗門 {0} / {1}
+漏 {0}(+{1} 秒) ¦ missed {0} (+{1} s) ¦ 不通過 {0}(+{1} 秒)
+領先 ¦ ahead by ¦ がリード
+落後 ¦ behind by ¦ が遅れ
+對手{0} {1} m ¦ Opponent {0} {1} m ¦ 相手{0} {1} m
+按 W 出發 ¦ Press W to start ¦ W でスタート
+起跳! ¦ Take off! ¦ 踏み切り!
+接近台端時按 空白鍵 ¦ Press SPACE near the end ¦ カンテの手前で スペース
+前傾 ¦ Lean ¦ 前傾
+平衡 ¦ Balance ¦ バランス
+弓步準備好了 ¦ Telemark ready ¦ テレマーク準備 OK
+按 空白鍵 弓步落地! ¦ Press SPACE for a telemark! ¦ スペース でテレマーク!
+離地 {0} m ¦ {0} m up ¦ 高さ {0} m
+目前用內建顯示卡執行,會依速度自動調整解析度。電腦有獨立顯示卡的話,改用 start.bat 開啟會更清晰。 ¦ Running on the built-in graphics chip; the resolution adjusts itself to keep things smooth. If this computer has a graphics card, opening the game with start.bat gives a sharper picture. ¦ 内蔵グラフィックスで動作中です。滑らかに動くよう解像度を自動で調整します。専用グラフィックスがあるパソコンでは、start.bat から起動するとより鮮明になります。
+這台電腦跑「高」畫質較吃力,下次開啟會改用「中」 ¦ High quality is hard work for this computer; medium will be used next time ¦ このパソコンでは高画質の負荷が大きいため、次回は「中」で起動します
+壓雪作業 ¦ GROOMING ¦ 圧雪作業
+雪稜 壓雪隊 ¦ SNOW RIDGE ¦ 雪稜 圧雪隊
+滾筒 自動 ¦ TILLER AUTO ¦ ティラー 自動
+雪道圖 ¦ RUN MAP ¦ コース図
+推雪鏟 / 滾筒 ¦ BLADE / TILLER ¦ ブレード / ティラー
+雪深 ¦ SNOW ¦ 積雪
+油溫 ¦ OIL °C ¦ 油温
+油壓 ¦ OIL PR. ¦ 油圧
+引擎 ¦ ENGINE ¦ エンジン
+電瓶 ¦ BATT. ¦ 電圧
+首頁 ¦ HOME ¦ ホーム
+地圖 ¦ MAP ¦ 地図
+鏟刀 ¦ BLADE ¦ ブレード
+滾筒 ¦ TILLER ¦ ティラー
+燈光 ¦ LIGHTS ¦ ライト
+攝影機 ¦ CAMERA ¦ カメラ
+救援 ¦ RESCUE ¦ 救助
+握把加熱 ¦ GRIP HEAT ¦ グリップ
+油量 ¦ FUEL ¦ 燃料
+水溫 ¦ TEMP ¦ 水温
+緊急停止 ¦ STOP ¦ 緊急停止
+雪稜 ¦ Snow Ridge ¦ 雪稜
+壓雪隊 154.6 ¦ GROOMERS 154.6 ¦ 圧雪隊 154.6
+警示燈 / 警報器 ¦ BEACON / SIREN ¦ 警告灯 / サイレン
+W 前進、S 倒車、A D 轉向(停著也能原地轉),空白鍵升降推雪鏟與滾筒,H 喇叭。V 下車 ¦ W forward, S reverse, A D steer (it also turns on the spot), Space raises and lowers the blade and tiller, H horn. V to get out ¦ W で前進、S で後退、A D で旋回(その場でも回れる)、スペースでブレードとティラーを上げ下げ、H でホーン。V で降りる
+W 油門、S 煞車與倒車、A D 轉向,空白鍵甩尾,H 警報器。B 下車 ¦ W throttle, S brake and reverse, A D steer, Space slides the tail, H siren. B to get off ¦ W でアクセル、S でブレーキと後退、A D で操舵、スペースでテールスライド、H でサイレン。B で降りる
+附近找不到放得下{0}的雪地 ¦ No open snow nearby with room for the {0} ¦ 近くに{0}を置ける雪面がありません
+先把車停下來再下車 ¦ Stop before you get out ¦ 停車してから降りてください
+{0}停在旁邊,靠近後按 {1} 可以再上車 ¦ The {0} is parked here. Come close and press {1} to get back in ¦ {0}はそばに停めてあります。近づいて {1} でまた乗れます
+附近沒有可以重生的雪道 ¦ No run nearby to respawn on ¦ 近くにリスポーンできるコースがありません
+已移到最近的雪道上。還是出不去就再按一次 G ¦ Moved to the nearest run. Press G again if you are still stuck ¦ 最寄りのコースに移動しました。まだ動けないときはもう一度 G
+推雪鏟與滾筒已放下,後方會留下壓好的雪面 ¦ Blade and tiller are down. You leave groomed snow behind you ¦ ブレードとティラーを下ろしました。後ろに圧雪面ができます
+推雪鏟與滾筒已升起 ¦ Blade and tiller are up ¦ ブレードとティラーを上げました
+雪橇{0} ¦ Toboggan: {0} ¦ 救助ソリ:{0}
+小心駕駛 ¦ Drive carefully ¦ 運転に注意
+下一段在前方,把推雪鏟放下繼續壓 ¦ The next stretch is ahead. Lower the blade and carry on ¦ 次の区間は前方です。ブレードを下ろして続けてください
+這一段壓好了 ¦ Stretch groomed ¦ この区間は完了
+{0} m²,{1} 分 {2} 秒 ¦ {0} m², {1} min {2} s ¦ {0} m²、{1} 分 {2} 秒
+壓雪機 ¦ Snow groomer ¦ 圧雪車
+自由壓雪 ¦ Free grooming ¦ 自由圧雪
+(滾筒升起中) ¦ (tiller is up) ¦ (ティラー上昇中)
+{0}  這段 {1}%,累計 {2} m²{3} ¦ {0}  this stretch {1}%, total {2} m²{3} ¦ {0}  この区間 {1}%、累計 {2} m²{3}
+開始下一段 ¦ Start the next stretch ¦ 次の区間へ
+壓雪區 ¦ Grooming area ¦ 圧雪区間
+小心,別撞到傷者 ¦ Careful, do not hit the casualty ¦ けが人にぶつからないよう注意
+撞到標示的雪板了 ¦ Hit the crossed skis ¦ 目印のスキーに衝突
+有人受傷 ¦ Someone is hurt ¦ けが人が出ました
+{0},距離 {1} m ¦ {0}, {1} m away ¦ {0}、距離 {1} m
+傷者 ¦ Casualty ¦ けが人
+固定傷者中,先別移動 ¦ Securing the casualty, stay still ¦ けが人を固定中、動かないでください
+撞到救護站的牌子了 ¦ Hit the first aid sign ¦ 救護所の看板に衝突
+救護站 ¦ First aid ¦ 救護所
+傷者已固定。平穩開到「{0}」旁的救護站,轉彎和跳躍別太猛 ¦ Casualty secured. Drive smoothly to the first aid post at {0}. No hard turns or jumps ¦ 固定しました。「{0}」わきの救護所まで静かに運んでください。急なターンやジャンプは避けて
+優秀 ¦ excellent ¦ とても丁寧
+良好 ¦ good ¦ 良好
+傷者受了不少顛簸 ¦ a rough ride for the casualty ¦ かなり揺れました
+救援完成 ¦ Rescue complete ¦ 救助完了
+{0} 分 {1} 秒,平穩度 {2}%,{3} ¦ {0} min {1} s, smoothness {2}%, {3} ¦ {0} 分 {1} 秒、安定度 {2}%、{3}
+救援巡邏 ¦ Rescue patrol ¦ 救助パトロール
+這附近沒有適合的雪道 ¦ No suitable run nearby ¦ 近くに適したコースがありません
+雪地救援 ¦ Snow rescue ¦ 雪上救助
+前往傷者:{0} ¦ Go to the casualty: {0} ¦ けが人のもとへ:{0}
+固定傷者中 ¦ Securing the casualty ¦ けが人を固定中
+送往救護站,平穩度 {0}% ¦ To first aid, smoothness {0}% ¦ 救護所へ搬送中、安定度 {0}%
+已救援 {0} 人,平穩度 {1}% ¦ Rescued {0}, smoothness {1}% ¦ 救助 {0} 人、安定度 {1}%
+把傷者固定到雪橇 ¦ Secure the casualty on the toboggan ¦ けが人をソリに固定
+接下一個通報 ¦ Take the next call ¦ 次の通報を受ける
+救援摩托車 ¦ Rescue snowmobile ¦ 救助スノーモービル
+纜車站遺址 ¦ Old cable station ruins ¦ リフト駅跡
+松雪樓 ¦ Songxue Lodge ¦ 松雪楼
+遊客中心 ¦ Visitor Center ¦ ビジターセンター
+滑雪山莊 ¦ Ski Lodge ¦ 滑雪山荘
+武嶺牌樓 ¦ Wuling Archway ¦ 武嶺の牌楼
+太魯閣國家公園碑 ¦ Taroko National Park marker ¦ 太魯閣国家公園碑
+小油坑服務站 ¦ Xiaoyoukeng Visitor Station ¦ 小油坑サービスステーション
+擎天崗服務站 ¦ Qingtiangang Visitor Station ¦ 擎天崗サービスステーション
+冷水坑服務站 ¦ Lengshuikeng Visitor Station ¦ 冷水坑サービスステーション
+二子坪服務站 ¦ Erziping Visitor Station ¦ 二子坪サービスステーション
+金包里城門 ¦ Jinbaoli Old Gate ¦ 金包里の城門
+大屯山助航站 ¦ Datunshan Navigation Station ¦ 大屯山航空標識所
+菁山吊橋 ¦ Jingshan Suspension Bridge ¦ 菁山吊橋
+小油坑 ¦ Xiaoyoukeng ¦ 小油坑
+大油坑 ¦ Dayoukeng ¦ 大油坑
+{0}  {1} m  最大 {2}°  {3}→{4} m ¦ {0}  {1} m  max {2}°  {3}→{4} m ¦ {0}  {1} m  最大 {2}°  {3}→{4} m
+搭乘 {0}  {1} m  {2}→{3} m ¦ Ride {0}  {1} m  {2}→{3} m ¦ {0} に乗る  {1} m  {2}→{3} m
+{0} m   最大 {1}°   {2}→{3} m ¦ {0} m   max {1}°   {2}→{3} m ¦ {0} m   最大 {1}°   {2}→{3} m
+雪上技巧 ¦ Moguls ¦ モーグル
+25° 陡坡,滿場半公尺高的雪包,兩座小跳台。先煞車控速,轉彎吃掉每一顆 ¦ A 25° slope of half-metre moguls with two small kickers. Brake first, then turn round each bump ¦ 25° の急斜面に高さ 50 cm のコブと小さなエア台が 2 つ。まずブレーキ、一つずつ回って越える
+坡面障礙技巧 ¦ Slopestyle ¦ スロープスタイル
+連續滾浪加三座跳台,最後一座台高 5 m、平台 21 m;右側有較小的跳台 ¦ Rollers and three jumps. The last is 5 m high with a 21 m table. Smaller jumps on the right ¦ 連続ウェーブとジャンプ台 3 つ。最後は高さ 5 m、テーブル 21 m。右側に小さめの台もある
+空中技巧 ¦ Aerials ¦ エアリアル
+三座跳台:左 25°、中 33°、右 42°。約 45 km/h 起跳最剛好,太快會飛過落地坡 ¦ Three kickers: left 25°, middle 33°, right 42°. About 45 km/h is right. Faster and you overshoot the landing ¦ キッカー 3 つ:左 25°、中央 33°、右 42°。約 45 km/h がちょうどよく、速すぎると着地斜面を飛び越す
+小跳台 ¦ Small jump ¦ 小ジャンプ
+中跳台 ¦ Medium jump ¦ 中ジャンプ
+大跳台 ¦ Large jump ¦ 大ジャンプ
+平箱 ¦ Flat box ¦ フラットボックス
+直桿 ¦ Straight rail ¦ ストレートレール
+彩虹箱 ¦ Rainbow box ¦ レインボーボックス
+折桿 ¦ Kinked rail ¦ キンクレール
+長箱 ¦ Long box ¦ ロングボックス
+長直桿 ¦ Long rail ¦ ロングレール
+寬箱 ¦ Wide box ¦ ワイドボックス
+高桿 ¦ High rail ¦ ハイレール
+雙人箱 ¦ Double box ¦ ダブルボックス
+從頂端完整滑下 ¦ Full run from the top ¦ 頂上から通して滑る
+滾浪、三座跳台、鐵桿與箱子、U 型池、Big Air ¦ Rollers, three jumps, rails and boxes, halfpipe, Big Air ¦ ウェーブ、ジャンプ台 3 つ、レールとボックス、ハーフパイプ、ビッグエア
+起跳角 19°,平台 6.5 m ¦ 19° lip, 6.5 m table ¦ 踏み切り角 19°、テーブル 6.5 m
+起跳角 23°,平台 10 m,帶速進場 ¦ 23° lip, 10 m table, rolling start ¦ 踏み切り角 23°、テーブル 10 m、助走つき
+起跳角 26°,平台 14 m,帶速進場 ¦ 26° lip, 14 m table, rolling start ¦ 踏み切り角 26°、テーブル 14 m、助走つき
+起跳角 28°,平台 19 m,約 60 km/h 起跳最剛好 ¦ 28° lip, 19 m table, about 60 km/h is right ¦ 踏み切り角 28°、テーブル 19 m、約 60 km/h がちょうどよい
+鐵桿與箱子線 ¦ Rail and box line ¦ レールとボックスのライン
+左側一整排,雪坡直接滑上去 ¦ A full row on the left, ride straight on ¦ 左側に一列、雪面からそのまま乗れる
+鐵桿花園 ¦ Rail garden ¦ レールガーデン
+長桿、寬箱、高桿 ¦ Long rail, wide box, high rail ¦ ロングレール、ワイドボックス、ハイレール
+U 型池 ¦ Halfpipe ¦ ハーフパイプ
+長 154 m,壁高 3.9 m ¦ 154 m long, 3.9 m walls ¦ 長さ 154 m、壁の高さ 3.9 m
+將軍山 心流 PARK ¦ JIANGJUNSHAN  FLOW PARK ¦ 将軍山 心流 PARK
+撞到纜車了 ¦ Hit a lift car ¦ リフトに衝突
+碰到纜車了 ¦ Touched a lift car ¦ リフトに接触
+被雪丘彈開,失去平衡 ¦ Thrown off balance by a bump ¦ 雪の盛り上がりにはじかれた
+撞擊過大 ¦ The impact was too hard ¦ 衝撃が大きすぎた
+衝太快,被雪包彈開 ¦ Too fast, thrown by a mogul ¦ 速すぎてコブにはじかれた
+被滾浪彈開 ¦ Thrown by a roller ¦ ウェーブにはじかれた
+空翻沒轉完 ¦ Flip not finished ¦ 宙返りが足りない
+撞到鐵桿了 ¦ Hit a rail ¦ レールに衝突
+斜滑 ¦ Slide ¦ スライド
+被雪包彈開,落地不穩 ¦ Thrown by a mogul, unsteady landing ¦ コブにはじかれ、着地が乱れた
+落地太重 ¦ Landed too hard ¦ 着地が強すぎた
+落地不穩 ¦ Unsteady landing ¦ 着地が不安定
+落地方向歪了 ¦ Landed sideways ¦ 着地の向きがずれた
+大跳躍 ¦ Big air ¦ ビッグジャンプ
+跳躍 ¦ Jump ¦ ジャンプ
+失去平衡 ¦ Lost balance ¦ バランスを崩した
+速度太快,失去控制 ¦ Too fast, lost control ¦ 速すぎて制御を失った
+換刃太急 ¦ Changed edges too fast ¦ エッジの切り替えが急すぎた
+轉太急,離心力過大 ¦ Turned too hard, thrown to the outside ¦ 急に曲がりすぎて振られた
+側滑過頭 ¦ Slid too far sideways ¦ 横滑りしすぎた
+滑到裸露的岩石 ¦ Rode onto bare rock ¦ 露出した岩に乗り上げた
+撞到樹了 ¦ Hit a tree ¦ 木に衝突
+撞到岩石了 ¦ Hit a rock ¦ 岩に衝突
+撞到建築了 ¦ Hit a building ¦ 建物に衝突
+撞到水牛了 ¦ Hit a water buffalo ¦ 水牛に衝突
+撞到停著的車了 ¦ Hit a parked machine ¦ 停車中の車両に衝突
+撞到纜車柱了 ¦ Hit a lift tower ¦ リフトの支柱に衝突
+撞到告示牌了 ¦ Hit a sign post ¦ 看板の柱に衝突
+平行大回轉 藍道 ¦ Parallel giant slalom, blue ¦ パラレル大回転 青コース
+左側藍色旗門,對手在紅道同時出發 ¦ Blue gates on the left. Your opponent starts with you on red ¦ 左側の青い旗門。相手は赤コースから同時にスタート
+平行大回轉 紅道 ¦ Parallel giant slalom, red ¦ パラレル大回転 赤コース
+右側紅色旗門,對手在藍道同時出發 ¦ Red gates on the right. Your opponent starts with you on blue ¦ 右側の赤い旗門。相手は青コースから同時にスタート
+大回轉 GS ¦ Giant slalom (GS) ¦ 大回転 GS
+單人計時,紅藍旗門交替,彎比較大 ¦ Solo against the clock, red and blue gates in turn, wider turns ¦ 一人でタイムを競う。赤と青の旗門が交互で、ターンは大きめ
+平行大回轉  START ¦ PARALLEL GS  START ¦ パラレル大回転  START
+大回轉  START ¦ GIANT SLALOM  START ¦ 大回転  START
+撞上旗門 ¦ Ran into a gate ¦ 旗門に衝突
+衝進安全網 ¦ Went into the safety net ¦ 安全ネットに突っ込んだ
+柿 ¦ Persimmon ¦ 柿色
+藍 ¦ Indigo ¦ 藍色
+抹茶 ¦ Matcha ¦ 抹茶
+紅白 ¦ Red & white ¦ 紅白
+HS140 大跳台 ¦ HS140 Large Hill ¦ HS140 ラージヒル
+K 點 125 m,標準出發檔 ¦ K-point 125 m, normal start gate ¦ K 点 125 m、標準ゲート
+HS140 大跳台(低檔) ¦ HS140 Large Hill (low gate) ¦ HS140 ラージヒル(低ゲート)
+助滑道較短,速度慢,較容易站穩 ¦ Shorter in-run, slower and easier to land ¦ 助走が短く、遅めで着地しやすい
+HS106 標準跳台 ¦ HS106 Normal Hill ¦ HS106 ノーマルヒル
+K 點 95 m,標準出發檔 ¦ K-point 95 m, normal start gate ¦ K 点 95 m、標準ゲート
+HS106 標準跳台(低檔) ¦ HS106 Normal Hill (low gate) ¦ HS106 ノーマルヒル(低ゲート)
+助滑道較短,適合練習起跳時機 ¦ Shorter in-run, good for practising the take-off ¦ 助走が短く、踏み切りの練習に向く
+前傾過頭,翻了過去 ¦ Leaned too far and tipped over ¦ 前傾しすぎて前に回った
+空中失去平衡 ¦ Lost balance in the air ¦ 空中でバランスを崩した
+重心太前,落地前撲 ¦ Weight too far forward on landing ¦ 重心が前すぎて前に倒れた
+落地時身體歪了 ¦ Tilted on landing ¦ 着地で体が傾いた
+飛太遠,落在緩坡上撐不住 ¦ Flew too far and landed on the flat ¦ 飛びすぎて緩斜面に落ちた
+雪稜 — 世界雪場 ¦ Snow Ridge — ski resorts of the world ¦ 雪稜 — 世界のスキー場
+坡度 ¦ Slope ¦ 斜度
+標高 ¦ Elev. ¦ 標高
+雪面 ¦ Snow ¦ 雪面
+開啟地圖並暫停 ¦ Open the map and pause ¦ 地図を開いて一時停止
+點一下開啟地圖並暫停 (M) ¦ Click to open the map and pause (M) ¦ クリックで地図を開いて一時停止 (M)
+點開地圖 ¦ Click for map ¦ クリックで地図
+已暫停 ¦ Paused ¦ 一時停止中
+點雪道選擇起點,點藍色纜車線直接搭乘,點空白處空降到該位置。滾輪縮放,拖曳移動。 ¦ Click a run to start there, a blue lift line to ride it, or open ground to drop in. Wheel zooms, drag moves. ¦ コースをクリックするとそこから、青いリフト線で乗車、何もない所ではその場所に降ります。ホイールで拡大縮小、ドラッグで移動。
+真實地形的世界雪場。點選地點,展開雪道。 ¦ Ski resorts of the world on real terrain. Pick a place to see its runs. ¦ 実際の地形で作った世界のスキー場。場所を選ぶとコースが開きます。
+地區 ¦ Regions ¦ 地域
+回世界地圖 ¦ Back to the world map ¦ 世界地図に戻る
+裝備 ¦ Gear ¦ 用具
+雙板 Ski ¦ Skis ¦ スキー
+單板 Snowboard ¦ Snowboard ¦ スノーボード
+出發方式 ¦ Start with ¦ 出発方法
+滑雪 ¦ Skiing ¦ 滑走
+雪衣 ¦ Jacket ¦ ウェア
+時間 ¦ Time ¦ 時刻
+天氣 ¦ Weather ¦ 天気
+晴 ¦ Clear ¦ 晴れ
+多雲 ¦ Cloudy ¦ くもり
+降雪 ¦ Snowfall ¦ 雪
+畫質(重新載入後生效) ¦ Graphics (applies after a reload) ¦ 画質(再読み込み後に反映)
+高 ¦ High ¦ 高
+中 ¦ Medium ¦ 中
+低 ¦ Low ¦ 低
+從地圖選起點 ¦ Choose the start on the map ¦ 地図でスタート地点を選ぶ
+操作說明 ¦ Controls ¦ 操作方法
+推雪轉彎,空中為轉體 ¦ Turn. Spin in the air ¦ ターン、空中ではスピン
+蹲低加速、滑步;轉彎時按住為刻滑 ¦ Tuck and skate for speed. Hold in a turn to carve ¦ しゃがんで加速、スケーティング。ターン中に押すとカービング
+煞車 ¦ Brake ¦ ブレーキ
+空白鍵 ¦ Space ¦ スペース
+按住蓄力,放開起跳 ¦ Hold to load, release to jump ¦ 押してため、離してジャンプ
+空中後空翻 / 前空翻 ¦ Backflip / front flip in the air ¦ 空中で後方宙返り / 前方宙返り
+在纜車站搭纜車、搭乘中直接到站;空中為抓板 ¦ Board a lift at its station, skip to the top while riding. Grab in the air ¦ リフト乗り場で乗車、乗車中はすぐに到着。空中ではグラブ
+跳台直接衝過去就會起飛;對準鐵桿或箱子滑上去會自動卡上,A D 橫滑,空白鍵跳離 ¦ Ride straight over a jump to fly. Ride straight at a rail or box to lock on, A D slide sideways, Space jumps off ¦ ジャンプ台はそのまま進めば飛ぶ。レールやボックスはまっすぐ乗ると吸い付き、A D で横向き、スペースで降りる
+陡坡與岩石 ¦ Steeps and rocks ¦ 急斜面と岩
+畫面出現穩定度時要減速。速度太快、換刃太急或滑上岩石都會摔倒 ¦ Slow down when the stability bar appears. Too much speed, a sudden edge change or bare rock will throw you ¦ 安定度が表示されたら減速。速すぎる、エッジの切り替えが急、岩に乗るなどで転倒する
+跳台滑雪 ¦ Ski jumping ¦ スキージャンプ
+W 出發,台端按空白鍵起跳,空中 W S 前傾、A D 平衡,落地前按空白鍵做弓步 ¦ W starts, Space at the end of the table takes off, W S lean and A D balance in the air, Space before landing for a telemark ¦ W で出発、カンテでスペースを押して踏み切り、空中は W S で前傾、A D でバランス、着地前にスペースでテレマーク
+沿藍線從旗門外側繞過,碰到也算通過,完全錯過才加 3 秒 ¦ Follow the blue line round the outside of the gates. Touching counts, a gate missed completely adds 3 seconds ¦ 青い線に沿って旗門の外側を回る。触れても通過、完全に外すと 3 秒加算
+雪上技巧要煞車控速、左右轉彎過雪包;跳台落地前要把板子轉正 ¦ On the moguls brake and turn round the bumps. On the jumps be straight again before you land ¦ モーグルはブレーキで抑えて左右に回る。ジャンプは着地前に板をまっすぐに戻す
+切換視角,開車時可切到駕駛座 ¦ Change the camera, also to the driver's seat ¦ 視点切り替え、運転中は運転席にも
+滑鼠拖曳 ¦ Mouse drag ¦ マウスドラッグ
+環顧四周 ¦ Look around ¦ 周りを見る
+前幾天的雪道 ¦ Runs of the last few days ¦ ここ数日のコース
+每天換一條。過去六天的都還能滑,沒滑到也不會少什麼。 ¦ A new run every day. The last six stay open, and you lose nothing by skipping one. ¦ 毎日 1 本ずつ変わります。過去 6 日分はそのまま滑れるので、逃しても損はありません。
+最佳 {0} ¦ Best {0} ¦ ベスト {0}
+,評價 {0} ¦ , score {0} ¦ 、評価 {0}
+比賽場地的雪面固定,不受時間影響 ¦ Competition snow is always the same, whatever the time ¦ 競技会場の雪面は時間に関係なく一定です
+每日雪道 ¦ Daily run ¦ 毎日の 1 本
+最佳時間更新 ¦ New best time ¦ ベストタイム更新
+下一趟 ¦ Next run ¦ 次の 1 本
+回到每日雪道 ¦ Back to daily runs ¦ 毎日のコースに戻る
+滑行評價最佳 {0} 分 ¦ Best skiing score: {0} ¦ 滑走評価のベスト {0} 点
+雪面被滑亂了,衝太快會被彈開 ¦ The snow is cut up: too much speed throws you off ¦ 雪面が荒れています。飛ばしすぎると弾かれます
+大師級 ¦ Master ¦ マスター級
+行家 ¦ Expert ¦ エキスパート
+熟練 ¦ Skilled ¦ 上手
+進步中 ¦ Improving ¦ 成長中
+起步 ¦ Starting out ¦ これから
+多轉幾個彎。連續的弧線比直衝更能練到用刃。 ¦ Make more turns. Linked arcs teach you more about your edges than running straight. ¦ ターンを増やしましょう。直滑降より、つながった弧のほうがエッジの練習になります。
+轉彎時按住 W,讓板子立起來走弧線,少一點側滑。 ¦ Hold W in the turn so the skis tip onto their edges and carve instead of sliding sideways. ¦ ターン中に W を押し続け、板を立てて弧を描きましょう。横ずれが減ります。
+弧線已經出來了。入彎早一點立刃,出彎前別急著推板尾。 ¦ The arcs are there. Set the edge a little earlier, and don't push the tails out before the turn ends. ¦ 弧は描けています。もう少し早くエッジを立て、ターンの終わりでテールを押し出さないように。
+整趟幾乎都在直衝。試著左右各數兩拍,把彎連起來。 ¦ That was nearly all straight. Count two beats left, two beats right, and link the turns. ¦ ほとんど直滑降でした。左右 2 拍ずつ数えて、ターンをつなげてみましょう。
+左彎比右彎長很多。右彎也多撐一下,左右一樣長。 ¦ Your left turns are much longer than your right ones. Hold the right turns longer to match. ¦ 左ターンが右よりかなり長めです。右ももう少し粘って、同じ長さに。
+右彎比左彎長很多。左彎也多撐一下,左右一樣長。 ¦ Your right turns are much longer than your left ones. Hold the left turns longer to match. ¦ 右ターンが左よりかなり長めです。左ももう少し粘って、同じ長さに。
+彎的長短差很多。心裡數拍子,每個彎用一樣的時間。 ¦ Your turns vary a lot in length. Count in your head and give each one the same time. ¦ ターンの長さがばらばらです。拍子を数えて、どのターンも同じ時間で。
+彎與彎之間別停在平板上,一放刃就接下一個彎。 ¦ Don't rest on flat skis between turns. Release one edge and go straight into the next turn. ¦ ターンの間で板を平らにしたままにせず、エッジを外したらすぐ次のターンへ。
+摔倒前速度都已經太快。陡的地方把彎畫圓一點,用轉彎來減速。 ¦ You fell because of too much speed. Make rounder turns where it is steep and let them slow you down. ¦ 転ぶ前はスピードの出しすぎでした。急斜面では丸いターンで減速しましょう。
+速度常常貼著極限。彎多畫半拍,讓板子橫過坡面再放。 ¦ You are often close to the limit. Hold each turn half a beat longer, until the skis point across the hill. ¦ 限界に近いスピードが多めです。ターンを半拍長くし、板が斜面を横切ってから放しましょう。
+停下來的時間有點多。先看好前面三個彎再出發。 ¦ You stopped quite a lot. Pick out your next three turns before you set off. ¦ 止まっている時間が長めです。先の 3 ターンを決めてから出発しましょう。
+急煞太多次。提早轉彎控速,就不用踩死煞車。 ¦ Many hard stops. Turn earlier to control your speed and you won't need the brakes. ¦ 急ブレーキが多めです。早めにターンして速度を抑えれば、強いブレーキは要りません。
+穩定度常常往下掉。換刃慢一點,先站穩再加速。 ¦ Your balance kept dropping. Change edges more slowly and settle before you speed up. ¦ 安定度がよく下がっています。切り替えをゆっくりにし、落ち着いてから加速しましょう。
+速度忽快忽慢。每個彎都收到差不多的速度再接下一個。 ¦ Your speed went up and down. Finish each turn at about the same speed before starting the next. ¦ 速度の波が大きめです。どのターンも同じくらいの速度に収めてから次へ。
+這一趟很完整。換一條更陡的雪道,看看還能不能滑成這樣。 ¦ A complete run. Try a steeper one and see if you can ski it just as well. ¦ 文句なしの 1 本です。もっと急なコースでも同じように滑れるか試しましょう。
+滑行評價 ¦ Skiing score ¦ 滑走評価
+,個人最佳 ¦ , your best ¦ 、自己ベスト
+刻滑品質 ¦ Carving ¦ カービング
+節奏 ¦ Rhythm ¦ リズム
+控速 ¦ Speed control ¦ 速度管理
+,最佳 {0} ¦ , best {0} ¦ 、ベスト {0}
+原色 ¦ Natural ¦ 標準
+鮮明 ¦ Vivid ¦ 鮮やか
+暖陽 ¦ Warm ¦ 暖色
+冷冽 ¦ Cold ¦ 寒色
+底片 ¦ Film ¦ フィルム
+黑白 ¦ Mono ¦ モノクロ
+滑鼠拖曳轉方向,W A S D 移動,E 上升、Q 下降,按住 Shift 加快,滾輪變焦,H 收起這一欄 ¦ Drag to look, W A S D to move, E up, Q down, hold Shift to go faster, scroll to zoom, H to hide this panel ¦ ドラッグで向きを変更、W A S D で移動、E で上昇、Q で下降、Shift で加速、ホイールでズーム、H でこの欄を隠す
+亮度 ¦ Brightness ¦ 明るさ
+焦距 ¦ Lens ¦ 焦点距離
+濾鏡 ¦ Filter ¦ フィルター
+印上雪場名稱 ¦ Print the resort name ¦ スキー場名を入れる
+顯示人物 ¦ Show the skier ¦ 人物を表示
+拍照(空白鍵) ¦ Take photo (Space) ¦ 撮影(スペース)
+回到雪道(O) ¦ Back to the run (O) ¦ コースに戻る (O)
+這張沒有存成功,請再拍一次 ¦ This photo could not be saved. Please take it again ¦ 保存できませんでした。もう一度撮影してください
+已存到瀏覽器的下載資料夾:{0}({1}×{2}) ¦ Saved to your browser's download folder: {0} ({1}×{2}) ¦ ブラウザのダウンロードフォルダに保存しました:{0}({1}×{2})
+整片沒人滑過的新雪 ¦ untouched new snow ¦ 誰も滑っていない新雪
+新雪開始被切碎 ¦ new snow, getting cut up ¦ 荒れ始めた新雪
+新雪已經滑成一堆一堆 ¦ new snow skied into heaps ¦ 滑られてこぶ状になった新雪
+夜間開放前重新壓過 ¦ groomed again for night skiing ¦ ナイター前に再圧雪
+剛壓好,紋路完整 ¦ freshly groomed corduroy ¦ 圧雪したて、筋目もきれい
+壓雪紋路漸漸磨掉 ¦ corduroy wearing off ¦ 圧雪の筋目が消えかけ
+滑了一天,雪堆變多、陡坡變硬 ¦ skied all day: more heaps, and hard on the steeps ¦ 一日滑られて雪の塊が増え、急斜面は硬め
+每日一條雪道 ¦ Run of the day ¦ 毎日の 1 本
+滑一趟過 20 分 ¦ 20 min per run ¦ 1 本で 20 分経過
+時間固定 ¦ Fixed time ¦ 時刻を固定
+前一晚 ¦ The night before ¦ 前の晩
+沒下雪 ¦ No snow ¦ 降雪なし
+下了新雪 ¦ New snow ¦ 新雪が降った
+拍照:畫面停住,自由移動鏡頭,存成圖片 ¦ Photo mode: the scene freezes, the camera flies free, and you save a picture ¦ フォトモード:画面を止め、カメラを自由に動かして画像を保存
+切碎的新雪 ¦ Cut-up powder ¦ 荒れた新雪
+滑亂的雪 ¦ Chopped snow ¦ 荒れた雪
+剛壓好的雪 ¦ Fresh corduroy ¦ 圧雪したて
+顯示山名 ¦ Show mountain names ¦ 山の名前を表示
+回到起點 / 換板 ¦ Back to the start / switch gear ¦ スタートに戻る / 用具を替える
+開壓雪機,再按一次下車。W S 前進倒車、A D 轉向,空白鍵升降推雪鏟與滾筒,H 喇叭 ¦ Drive the snow groomer, press again to get out. W S forward and reverse, A D steer, Space blade and tiller, H horn ¦ 圧雪車を運転、もう一度押すと降りる。W S で前進と後退、A D で旋回、スペースでブレードとティラー、H でホーン
+開救援摩托車,再按一次下車。W 油門、S 煞車倒車、A D 轉向,空白鍵甩尾,F 固定傷者,H 警報器 ¦ Drive the rescue snowmobile, press again to get off. W throttle, S brake and reverse, A D steer, Space slides the tail, F secures the casualty, H siren ¦ 救助スノーモービルを運転、もう一度押すと降りる。W でアクセル、S でブレーキと後退、A D で操舵、スペースでテールスライド、F でけが人を固定、H でサイレン
+載入中 ¦ Loading ¦ 読み込み中
+未命名雪道 ¦ Unnamed run ¦ 名称未設定コース
+A D 轉彎,W 加速,S 煞車,卡住按 G 重生 ¦ A D to turn, W to speed up, S to brake, G to respawn if stuck ¦ A D でターン、W で加速、S でブレーキ、動けなくなったら G でリスポーン
+沿藍線從旗門外側繞過,碰到也算通過,漏一支加 3 秒 ¦ Follow the blue line round the outside of the gates. Touching counts, each missed gate adds 3 seconds ¦ 青い線に沿って旗門の外側を回る。触れても通過、一つ外すごとに 3 秒加算
+W 出發並蹲低,台端按空白鍵起跳,空中 W S 前傾、A D 平衡,落地前按空白鍵做弓步 ¦ W starts and tucks, Space at the end of the table takes off, W S lean and A D balance in the air, Space before landing for a telemark ¦ W で出発してしゃがみ、カンテでスペースを押して踏み切り、空中は W S で前傾、A D でバランス、着地前にスペースでテレマーク
+先控速再轉彎;跳台上 A D 轉體、Q E 空翻、F 抓板,落地前轉正 ¦ Control speed before turning. Off the jump, A D spin, Q E flip, F grab, and straighten out before landing ¦ まず速度を抑えてからターン。ジャンプでは A D でスピン、Q E で宙返り、F でグラブ、着地前に向きを戻す
+和學員保持 5 到 35 公尺。學員跌倒時,滑到旁邊停住 2 秒 ¦ Stay 5 to 35 metres from your student. If they fall, ski over and stop beside them for 2 seconds ¦ 生徒との距離は 5~35 m を保つ。生徒が転んだら、そばへ滑って 2 秒止まる
+看距離變化找人,靠近後停下來 2 秒 ¦ Watch the distance change to find them, then get close and stop for 2 seconds ¦ 距離の変化を見て人を探し、近づいたら 2 秒止まる
+W S 前進倒車、A D 轉向,空白鍵放下推雪鏟與滾筒,壓滿標示的路段 ¦ W S drive forward and back, A D steer, Space lowers the blade and tiller. Groom all of the marked section ¦ W S で前進と後退、A D で旋回、スペースでブレードとティラーを下ろし、指定区間をすべて圧雪する
+W 油門、S 煞車,停在傷者旁按 F 固定,再平穩開到救護站 ¦ W throttle, S brake. Stop by the casualty, press F to secure them, then drive smoothly to the aid station ¦ W でアクセル、S でブレーキ。けが人のそばに止まって F で固定し、安定した運転で救護所へ
+滑鼠刷雪、上蠟,滾輪調整固定器 ¦ Use the mouse to brush off snow and wax, and the wheel to adjust bindings ¦ マウスで雪払いとワックスがけ、ホイールでビンディング調整
+空中 A D 轉體、Q E 空翻、F 抓板,分數越高越好 ¦ In the air, A D spin, Q E flip, F grab. The higher the score the better ¦ 空中で A D はスピン、Q E は宙返り、F はグラブ。高得点を目指す
+爺爺過世 ¦ Grandpa passes away ¦ 祖父との別れ
+2016 年寒流 ¦ The 2016 cold wave ¦ 2016年の寒波
+退役 ¦ Retirement ¦ 引退
+受傷 ¦ Injury ¦ けが
+成年 ¦ Coming of age ¦ 成人
+結婚 ¦ Marriage ¦ 結婚
+全球降溫 ¦ Global cooling ¦ 地球の寒冷化
+被球探發現 ¦ Spotted by a scout ¦ スカウトの目に留まる
+夜裡的球探 ¦ The scout at night ¦ 夜のスカウト
+落選 ¦ Cut from the team ¦ 落選
+第一次開壓雪機 ¦ First time in a snow groomer ¦ 初めての圧雪車
+當上教練 ¦ Becoming a coach ¦ コーチになる
+教練生涯 ¦ Coaching life ¦ コーチ生活
+接手雪具店 ¦ Taking over a ski shop ¦ スキーショップを引き継ぐ
+暖冬停業 ¦ Warm winter closure ¦ 暖冬で休業
+學員奪冠 ¦ Your student wins ¦ 教え子の快挙
+外派 ¦ Posted abroad ¦ 海外派遣
+轉任壓雪 ¦ Moving to grooming ¦ 圧雪係へ転属
+爺爺的信 ¦ Grandpa's letter ¦ 祖父の手紙
+年度人物 ¦ Person of the year ¦ 年間最優秀人物
+暴風雪 ¦ Blizzard ¦ 猛吹雪
+贊助 ¦ Sponsorship ¦ スポンサー契約
+店裡失竊 ¦ Theft at the shop ¦ 店の盗難
+大老闆合作 ¦ A tycoon's offer ¦ 大物実業家との提携
+今天可以滑到最下面嗎? ¦ Can we ski all the way to the bottom today? ¦ 今日は一番下まで滑れる?
+可以。你滑前面,跌倒了我會過去。 ¦ We can. You go ahead. If you fall, I'll come to you. ¦ 滑れるよ。前を滑って。転んだら、そばに行くから。
+昨晚下雪,還回來的雪板全堆在外面。 ¦ It snowed last night, and the returned skis are all piled up outside. ¦ ゆうべ雪が降って、返ってきた板が外に山積みだよ。
+先把雪刷掉,再一副一副調。 ¦ I'll brush the snow off first, then tune them pair by pair. ¦ まず雪を払って、それから一組ずつ調整します。
+明天早上八點半開放,雪道要像新的一樣。 ¦ We open at eight thirty tomorrow. The runs have to look like new. ¦ 明日は8時半に営業開始だ。コースは新品みたいにしておいてくれ。
+天亮以前會好。 ¦ They'll be ready before daylight. ¦ 夜が明けるまでに仕上げます。
+無線電剛才又響了,有人在雪道上受傷。 ¦ The radio just went again. Someone's hurt on the run. ¦ また無線が鳴った。コースでけが人だ。
+摩托車加好油了,我現在出發。 ¦ The snowmobile's fuelled. I'm heading out now. ¦ スノーモービルは給油済みです。今から出ます。
+雪面比昨天硬,第一支旗門別太早進。 ¦ The snow's harder than yesterday. Don't go into the first gate too early. ¦ 昨日より雪面が硬いよ。最初の旗門には早く入りすぎないで。
+知道了,先把線走對。 ¦ Got it. Line first. ¦ わかりました。まずラインをしっかり取ります。
+同一條雪道,每個人都滑,看誰先到底。 ¦ Same run for everyone. Let's see who gets to the bottom first. ¦ 全員同じコースを滑ります。誰が一番に下りるか勝負です。
+好,我準備好了。 ¦ Okay, I'm ready. ¦ はい、準備できました。
+起跳的時機最重要,太早太晚都飛不遠。 ¦ Takeoff timing matters most. Too early or too late and you won't go far. ¦ 踏み切りのタイミングが一番大事。早すぎても遅すぎても飛べないよ。
+我聽到風的聲音就跳。 ¦ I jump when I hear the wind. ¦ 風の音が聞こえたら跳びます。
+裁判看的是控制,不是速度。 ¦ The judges are looking for control, not speed. ¦ 審判が見るのは速さじゃなくて、コントロールだよ。
+那我慢一點,滑乾淨。 ¦ Then I'll take it slower and keep it clean. ¦ じゃあ少し抑えて、きれいに滑ります。
+雪還在下。上山的路只剩一條車道能走。 ¦ It's still snowing. Only one lane up the mountain is passable. ¦ 雪はまだ降っています。山へ上がる道は一車線しか通れません。
+我從日本學的,今天要用在自己的家。 ¦ I learned this in Japan. Today I use it at home. ¦ 日本で覚えたことを、今日は自分の国で使うんだ。
+合照?以前是有一位老管理員在收這些東西。 ¦ A group photo? We had an old caretaker who used to collect that sort of thing. ¦ 集合写真? 昔から、そういう物を集めている年配の管理人がいてね。
+他今天在下面的雪道附近巡視,你去問問看。 ¦ They're patrolling near the run below today. Go and ask. ¦ 今日は下のコースの辺りを見回っているから、聞いてごらん。
+一夜下了七十公分,上面還不能開放。 ¦ Seventy centimetres fell overnight. We can't open the upper part yet. ¦ 一晩で70センチ積もった。上はまだ開けられない。
+我先滑一趟,確認過再讓人上來。 ¦ I'll ski it once and check before we let people up. ¦ 一度滑って確認してから、お客さんを上げます。
+有個孩子和家人走散了,最後看到是在上面那條雪道。 ¦ A child got separated from their family. Last seen on the upper run. ¦ 子どもが家族とはぐれた。最後に見たのは上のコースだ。
+天黑之前我會把孩子帶下來。 ¦ I'll bring the kid down before dark. ¦ 暗くなる前に、必ず連れて下ります。
+全村的人都在下面等,一支都不要漏掉。 ¦ The whole village is waiting below. Don't miss a single torch. ¦ 村のみんなが下で待ってる。一本も残さないで。
+好,關燈吧。 ¦ Okay. Lights out. ¦ はい。明かりを消してください。
+鏡頭架在落地區,你想做什麼就做什麼。 ¦ The camera's set up at the landing. Do whatever you like. ¦ カメラは着地点に置いた。好きなようにやって。
+那我先暖身,第一趟就給你們。 ¦ I'll warm up, then the first run is yours. ¦ じゃあ体を温めて、一本目をお見せします。
+聽說你第一次測試的時候,排在一個很快的孩子後面? ¦ I hear you were placed behind a really fast kid at your first test? ¦ 初めてのテストで、すごく速い子の次の順位だったって聞いたよ?
+那個孩子現在就在起點等我。 ¦ That kid's waiting for me at the start right now. ¦ その子が今、スタートで待ってるんだ。
+雪量創下新低,好幾座雪場延後開放。 ¦ Snowfall has hit a new low, and several resorts are delaying opening. ¦ 降雪量が過去最低となり、複数のスキー場が営業開始を延期しています。
+樹林邊還有一點雪,今晚推過去。 ¦ There's still some snow by the trees. I'll push it over tonight. ¦ 林のそばにまだ少し雪がある。今夜のうちに寄せてくる。
+我們想拍你回到最初那三條雪道的樣子。 ¦ We'd like to film you back on those first three runs. ¦ 最初に滑ったあの3本のコースに戻る姿を撮りたいんです。
+那時候我才九歲,雪道看起來好長。 ¦ I was only nine then. The runs looked so long. ¦ あの時はまだ9歳でした。コースがとても長く見えたな。
+今天的錢真的會拿去買雪衣給別的小朋友嗎? ¦ Will today's money really buy snow jackets for other kids? ¦ 今日のお金で、ほんとにほかの子のスキーウェアを買うの?
+會,所以我要滑好一點。 ¦ It will. So I'd better ski well. ¦ そうだよ。だから、いい滑りをしないとね。
+我坐在這裡看就好,你慢慢滑。 ¦ I'll just sit here and watch. Take your time. ¦ わしはここに座って見ているよ。ゆっくり滑りなさい。
+我會滑到你看得到的地方。 ¦ I'll ski where you can see me. ¦ おじいちゃんから見える所を滑るね。
+這個真的是雪嗎?不會化掉嗎? ¦ Is this really snow? Won't it melt? ¦ これ、本当に雪? 溶けないの?
+在這裡不會。來,先把腳扣好。 ¦ Not here. Come on, let's get your feet clipped in first. ¦ ここでは溶けないよ。さあ、まず足をしっかり固定しよう。
+照片後排第三個人,笑得和爺爺一模一樣。 ¦ The third one in the back row smiles just like Grandpa. ¦ 後ろの列の三人目、笑い方がおじいちゃんにそっくりだ。
+找到了。 ¦ Found it. ¦ 見つけた。
+我剛才一直喊,可是雪把聲音都吃掉了。 ¦ I kept shouting, but the snow swallowed all the sound. ¦ ずっと叫んでたのに、雪が声を全部吸いこんじゃった。
+下次停在雪道旁邊等,一定會有人經過。 ¦ Next time, wait beside the run. Someone will always come by. ¦ 次はコースのわきで待ってて。必ず誰かが通るから。
+你轉彎的樣子,比我們當年整個排的人都好看。 ¦ You turn more beautifully than anyone in our whole platoon did. ¦ お前のターンは、あの頃の小隊の誰よりもきれいだよ。
+下次換你選雪道。 ¦ Next time, you pick the run. ¦ 今度はおじいちゃんがコースを選んでね。
+存檔失敗,請確認瀏覽器允許儲存資料 ¦ Save failed. Check that your browser allows storing data ¦ 保存できませんでした。ブラウザーがデータの保存を許可しているか確認してください
+真實地形的世界雪場 ¦ World ski resorts on real terrain ¦ 実際の地形で作った世界のスキー場
+探索模式 ¦ Explore mode ¦ 探索モード
+故事模式 ¦ Story mode ¦ ストーリーモード
+孩子 ¦ Child ¦ 子ども
+1990 年出生的孩子,和爺爺口中的合歡山 ¦ A child born in 1990, and the Hehuanshan in Grandpa's stories ¦ 1990年生まれの子どもと、祖父が語る合歓山
+故事已完成 ¦ Story complete ¦ ストーリー完了
+去合歡山滑雪 ¦ Ski Hehuanshan ¦ 合歓山で滑る
+看這一生的紀錄 ¦ See your life story ¦ 一生の記録を見る
+繼續故事 ¦ Continue story ¦ ストーリーを続ける
+重新開始一生 ¦ Start a new life ¦ 一生をやり直す
+回首頁 ¦ Home ¦ ホームへ
+重新開始? ¦ Start over? ¦ 最初からやり直しますか?
+重新開始 ¦ Start over ¦ やり直す
+保留現在的進度 ¦ Keep current progress ¦ 今の進行状況を残す
+1990 年,台灣 ¦ 1990, Taiwan ¦ 1990年、台湾
+一個孩子出生了。 ¦ A child is born. ¦ 一人の子どもが生まれました。
+名字 ¦ Name ¦ 名前
+可以留空 ¦ Optional ¦ 空欄でも可
+性別 ¦ Gender ¦ 性別
+男孩 ¦ Boy ¦ 男の子
+女孩 ¦ Girl ¦ 女の子
+開始 ¦ Start ¦ 始める
+再試一次 ¦ Try again ¦ もう一度
+選擇裝備 ¦ Choose your gear ¦ 道具を選ぶ
+,今年是暖冬 ¦ , a warm winter this year ¦ 、今年は暖冬
+資產 ¦ Savings ¦ 資産
+持有股份 ¦ Shares held ¦ 保有株式
+名聲 ¦ Reputation ¦ 名声
+去過的雪場 ¦ Resorts visited ¦ 訪れたスキー場
+重建合歡山的心願 ¦ Dream of reviving Hehuanshan ¦ 合歓山再建の夢
+資金已經足夠,等雪回來 ¦ Funds are ready, now wait for snow ¦ 資金は十分、あとは雪を待つ
+人生紀錄 ¦ Life record ¦ 人生の記録
+今年的任務都完成了 ¦ All jobs done this year ¦ 今年の仕事はすべて完了
+新雪場 ¦ New resort ¦ 新しいスキー場
+返回 ¦ Back ¦ 戻る
+出發 ¦ Go ¦ 出発
+你的決定 ¦ Your decision ¦ あなたの決断
+剩下時間 ¦ Time left ¦ 残り時間
+滑雪測試 ¦ Ski test ¦ スキーテスト
+重新開幕 ¦ Reopening ¦ 再オープン
+滑雪測試結束 ¦ Ski test over ¦ スキーテスト終了
+表現出色,教練在名單上寫下你的名字。 ¦ Outstanding. The coach writes your name on the list. ¦ 見事な滑り。コーチは名簿にあなたの名前を書きました。
+基礎不錯,還需要多練。 ¦ Good basics, but more practice needed. ¦ 基礎はできていますが、まだ練習が必要です。
+今天的雪對你來說太難了,但教練留住了你。 ¦ Today's snow was too much for you, but the coach asked you to stay. ¦ 今日の雪は難しすぎましたが、コーチはあなたを引き止めました。
+繼續 ¦ Continue ¦ 続ける
+放棄 ¦ Give up ¦ 棄権
+獲勝 ¦ Won ¦ 勝利
+落敗 ¦ Lost ¦ 敗北
+收入 ¦ Earnings ¦ 収入
+抬頭,看著鏡頭。 ¦ Head up. Look at the camera. ¦ 顔を上げて、カメラを見て。
+爺爺,你看得到嗎? ¦ Grandpa, can you see this? ¦ おじいちゃん、見えてる?
+下一站,也這樣滑。 ¦ Ski the next one just like that. ¦ 次もその滑りでいこう。
+暫停 ¦ Paused ¦ 一時停止
+離開後,下次會從還沒完成的雪道繼續。 ¦ If you leave, you'll resume from the runs you haven't finished. ¦ ここで抜けると、次回は未完走のコースから再開します。
+放棄會算作沒有完成,並用掉今年的一次任務。 ¦ Giving up counts as unfinished and uses one of this year's jobs. ¦ 放棄すると未完了になり、今年の仕事の回数を1回使います。
+先離開 ¦ Leave for now ¦ いったん抜ける
+放棄任務 ¦ Abandon job ¦ 仕事を放棄
+未完成 ¦ Unfinished ¦ 未完了
+任務中不能這樣做。按 Esc 可以暫停 ¦ You can't do that during a job. Press Esc to pause ¦ 仕事中はできません。Esc で一時停止できます
+雪回來了 ¦ The snow is back ¦ 雪が戻った
+完成任務 ¦ Jobs completed ¦ こなした仕事
+最後的資產 ¦ Final savings ¦ 最後の資産
+合歡山已解鎖 ¦ Hehuanshan unlocked ¦ 合歓山が解放されました
+開頭:爺爺與報紙 ¦ Opening: Grandpa and the newspaper ¦ 冒頭:祖父と新聞
+去日本測試 ¦ To Japan for the test ¦ 日本でのテストへ
+測試之後: ¦ After the test: ¦ テスト後:
+任務前: ¦ Before job: ¦ 仕事の前:
+結局 ¦ Ending ¦ エンディング
+結局之後 ¦ After the ending ¦ エンディング後
+開發者模式 ¦ Developer mode ¦ 開発者モード
+所有雪場 ¦ All resorts ¦ すべてのスキー場
+世界地圖上的雪場全部開放,包含合歡山。 ¦ Every resort on the world map is open, including Hehuanshan. ¦ 合歓山を含め、世界地図のすべてのスキー場が開放されます。
+打開世界地圖 ¦ Open world map ¦ 世界地図を開く
+關閉開發者模式 ¦ Turn off developer mode ¦ 開発者モードを終了
+單獨試一個任務(不影響存檔) ¦ Try a single job (save not affected) ¦ 仕事を単独で試す(セーブに影響なし)
+合歡山終章 ¦ Hehuanshan finale ¦ 合歓山の最終章
+播放一段過場 ¦ Play a cutscene ¦ カットシーンを再生
+播放 ¦ Play ¦ 再生
+改變故事進度(會改到存檔) ¦ Change story progress (changes your save) ¦ ストーリー進行を変更(セーブが書き換わる)
+年份 ¦ Year ¦ 年
+身分 ¦ Role ¦ 身分
+套用並進入那一年 ¦ Apply and enter that year ¦ 適用してその年へ
+直接到結局 ¦ Jump to the ending ¦ エンディングへ直行
+目前沒有故事存檔 ¦ No story save yet ¦ ストーリーのセーブはありません
+開發者 ¦ Developer ¦ 開発者
+直接完成 ¦ Finish now ¦ 即時完了
+自由滑行,一路解鎖雪場。已滑 {0} km,解鎖 {1} 座 ¦ Ski freely and unlock resorts. {0} km skied, {1} unlocked ¦ 自由に滑ってスキー場を解放。滑走 {0} km、解放 {1} か所
+{0} 年,故事已完成 ¦ {0}, story complete ¦ {0}年、ストーリー完了
+{0} 年,{1} 歲,{2} ¦ {0}, age {1}, {2} ¦ {0}年、{1}歳、{2}
+{0} 歲,{1},資產 {2} ¦ Age {0}, {1}, savings {2} ¦ {0}歳、{1}、資産 {2}
+目前這一生停在 {0} 年。重新開始後,這份進度會被取代;已經解鎖給探索模式的雪場會保留。 ¦ This life has reached {0}. Starting over replaces this progress. Resorts already unlocked for explore mode are kept. ¦ 今の人生は{0}年まで進んでいます。やり直すと、この進行状況は上書きされます。探索モードで解放済みのスキー場は残ります。
+{0},三條雪道,由簡單到難。之後每次任務前都可以更換。 ¦ {0}: three runs, from easy to hard. You can change gear before every job later. ¦ {0}、コースは3本、易しい順です。この後は仕事の前にいつでも道具を変えられます。
+股份分紅 {0} ¦ Share dividends {0} ¦ 株式の配当 {0}
+新解鎖:{0} ¦ Newly unlocked: {0} ¦ 新規解放:{0}
+{0} 歲 ¦ Age {0} ¦ {0}歳
+今年還可以接 {0} 個任務 ¦ Jobs left this year: {0} ¦ 今年受けられる仕事はあと{0}件
+冠軍 {0} ¦ Win {0} ¦ 優勝 {0}
+最高 {0} ¦ Up to {0} ¦ 最高 {0}
+略過剩下的任務,進入 {0} 年 ¦ Skip remaining jobs, go to {0} ¦ 残りの仕事を飛ばして{0}年へ
+進入 {0} 年 ¦ Go to {0} ¦ {0}年へ進む
+{0} 年 ¦ {0} ¦ {0}年
+{0} / {1} 件 ¦ {0} / {1} done ¦ {0} / {1} 件
+第 {0} 名 ¦ Place {0} ¦ {0}位
+解鎖雪場:{0} ¦ Resort unlocked: {0} ¦ スキー場を解放:{0}
+冬季奧運,第 {0} 名。 ¦ Winter Olympics, place {0}. ¦ 冬季オリンピック、{0}位。
+第 {0} 名。冷風裡,獎牌貼著脖子冰得發燙。 ¦ Place {0}. In the cold wind, the medal is so icy it burns your neck. ¦ {0}位。冷たい風の中、首に触れるメダルは焼けるほど冷たかった。
+{0},1990 年生。{1} 年,在合歡山重新開設滑雪場。 ¦ {0}, born 1990. In {1}, reopened a ski area on Hehuanshan. ¦ {0}、1990年生まれ。{1}年、合歓山にスキー場を再び開いた。
+{0} 次,獎牌 {1} 面 ¦ Appearances: {0}, medals: {1} ¦ 出場 {0} 回、メダル {1} 個
+{0} 年冬奧 ¦ {0} Winter Olympics ¦ {0}年冬季五輪
+目前存檔:{0} 年,{1},資產 {2},步驟 {3} ¦ Current save: {0}, {1}, savings {2}, step {3} ¦ 現在のセーブ:{0}年、{1}、資産 {2}、ステップ {3}
+完成調整 ¦ Done ¦ 調整完了
+清掉積雪 ¦ Brush off snow ¦ 雪を落とす
+底面上蠟 ¦ Wax the base ¦ 滑走面のワックスがけ
+調整固定器 ¦ Set bindings ¦ ビンディング調整
+按住滑鼠左右刷,把雪掃乾淨 ¦ Hold the mouse button and brush side to side until the snow is gone ¦ マウスを押したまま左右にブラシをかけて、雪をきれいに落とす
+按住滑鼠,讓熨斗把蠟均勻鋪滿整個底面 ¦ Hold the mouse button and iron the wax evenly over the whole base ¦ マウスを押したまま、アイロンでワックスを滑走面全体に均一に広げる
+用滾輪、A D 或按鈕調到單子上的數值,再按完成 ¦ Use the wheel, A D or the buttons to match the value on the ticket, then press Done ¦ ホイール、A D、ボタンで伝票の数値に合わせて、完了を押す
+準備工作檯 ¦ Setting up the workbench ¦ 作業台を準備中
+第 {0} 件,共 {1} 件 ¦ Item {0} of {1} ¦ {0} 件目(全 {1} 件)
+前腳角度 {0}° ¦ Front angle {0}° ¦ 前足の角度 {0}°
+釋放值 {0} ¦ Release {0} ¦ 解放値 {0}
+探索模式能解鎖的雪場都打開了 ¦ Every resort in explore mode is now open ¦ 探索モードで解放できるスキー場はすべて開きました
+再累積 {0} 點解鎖下一座雪場 ¦ {0} more points to unlock the next resort ¦ あと {0} ポイントで次のスキー場を解放
+時速不要超過 45,也不要摔倒 ¦ Stay under 45 km/h and do not fall ¦ 時速 45 を超えず、転ばないように
+基準時間 ¦ Target time ¦ 基準タイム
+這一趟的分數 ¦ Run score ¦ この 1 本の得点
+一趟定名次 ¦ One run decides it ¦ 1 本勝負
+漏門 ¦ Missed gates ¦ 旗門不通過
+站穩 ¦ Clean ¦ 成功
+跟著學員,保持 5 到 35 公尺 ¦ Follow your student, staying 5 to 35 m away ¦ 生徒についていき、5~35 m の距離を保つ
+搭纜車回到山上,繼續練習 ¦ Take the lift back up and keep practicing ¦ リフトで上に戻り、練習を続ける
+學員跌倒了 ¦ Your student fell ¦ 生徒が転んだ
+滑到旁邊停下來,把學員扶起來 ¦ Ski over, stop beside them and help them up ¦ そばまで滑って止まり、生徒を起こす
+扶起來了 ¦ Back on their feet ¦ 起き上がった
+繼續跟上 ¦ Keep following ¦ 引き続きついていく
+跟上的時間 ¦ Time kept close ¦ ついていけた時間
+扶起學員 ¦ Student helped up ¦ 生徒を起こした
+自己摔倒 ¦ Your falls ¦ 自分の転倒
+停穩,扶學員起來 ¦ Stop fully and help them up ¦ しっかり止まって、生徒を起こす
+(太遠了) ¦  (too far) ¦ (遠すぎる)
+學員 ¦ Student ¦ 生徒
+先問到雪具小屋的管理員,再去找照片的主人 ¦ Ask the gear hut keeper first, then find who has the photo ¦ まず用具小屋の管理人に話を聞き、それから写真の持ち主を捜す
+沿著雪道往下找,注意距離變化 ¦ Search down the run and watch how the distance changes ¦ コースを下りながら捜し、距離の変化に注意する
+問到線索了 ¦ Got a lead ¦ 手がかりをつかんだ
+還在更下面的地方 ¦ It is farther down ¦ もっと下の方らしい
+找到 ¦ Found ¦ 発見
+花費時間 ¦ Time taken ¦ かかった時間
+停下來 ¦ Stop here ¦ 止まる
+越來越近 ¦ getting closer ¦ 近づいている
+越來越遠 ¦ getting farther ¦ 遠ざかっている
+沒有變化 ¦ no change ¦ 変化なし
+有人在這裡 ¦ Someone here ¦ ここに人がいる
+火把 ¦ Torch ¦ たいまつ
+點亮火把 ¦ Torches lit ¦ 点火したたいまつ
+空中 A D 轉體、Q E 空翻、F 抓板 ¦ In the air: A D spin, Q E flip, F grab ¦ 空中で A D スピン、Q E 宙返り、F グラブ
+這個鏡頭拍好了 ¦ Got the shot ¦ このカットは撮れた
+拍下一個鏡頭 ¦ Next shot ¦ 次のカットを撮る
+你一出發,對手就出發 ¦ Your rival starts when you do ¦ あなたがスタートすると相手もスタートする
+你 ¦ You ¦ あなた
+贏了 ¦ Won ¦ 勝ち
+輸了 ¦ Lost ¦ 負け
+狀況 ¦ Status ¦ 状況
+今天的路線無法出車,領取基本工資 ¦ The vehicle cannot run on today's route. You get base pay ¦ 今日のルートは出動できないため、基本給を受け取る
+平均品質 ¦ Average quality ¦ 平均の出来
+推平路段 ¦ Sections leveled ¦ ならした区間
+壓好路段 ¦ Sections groomed ¦ 圧雪した区間
+慢慢滑,孫子跟在你後面 ¦ Take it slow. Your grandchild is right behind you ¦ ゆっくり滑ろう。孫が後ろからついてくる
+合歡山,重新開放的第一天 ¦ Hehuanshan, the first day of reopening ¦ 合歓山、再開初日
+第 {0} 條,共 {1} 條 ¦ Run {0} of {1} ¦ {0} 本目(全 {1} 本)
+開放前剩下 {0} ¦ {0} until opening ¦ オープンまであと {0}
+最高時速 {0} km/h,上限 45 ¦ Top speed {0} km/h, limit 45 ¦ 最高時速 {0} km/h、上限 45
+第 {0} / {1} 條 ¦ Run {0} / {1} ¦ {0} / {1} 本目
+,基準時間 {0} ¦ , target {0} ¦ 、基準タイム {0}
+摔倒 {0} 次 ¦ Falls: {0} ¦ 転倒 {0} 回
+{0} 完成 ¦ {0} done ¦ {0} 完走
+前往下一條:{0} ¦ Next run: {0} ¦ 次のコースへ:{0}
+第 {0} 輪完成 ¦ Round {0} done ¦ {0} 回目終了
+開始第 {0} 輪 ¦ Start round {0} ¦ {0} 回目を始める
+第 {0} 輪,共 {1} 輪 ¦ Round {0} of {1} ¦ {0} 回目(全 {1} 回)
+第 {0} / {1} 輪 ¦ Round {0} / {1} ¦ {0} / {1} 回目
+目前最快 {0} ¦ Time to beat {0} ¦ 現在の最速 {0}
+第 {0} 輪 ¦ Round {0} ¦ {0} 回目
+,前一輪 {0} ¦ , last round {0} ¦ 、前回 {0}
+(漏 {0} 支) ¦  (missed {0}) ¦ (不通過 {0})
+,累計 {0} 分 ¦ , total {0} pts ¦ 、合計 {0} 点
+第 {0} / {1} 輪,取較佳的一輪 ¦ Round {0} / {1}, best one counts ¦ {0} / {1} 回目、良い方を採用
+(目前 {0} 分) ¦  (now {0} pts) ¦ (現在 {0} 点)
+學員跌倒,距離 {0} m ¦ Student down, {0} m away ¦ 生徒が転倒、距離 {0} m
+剩下 {0}  距離學員 {1} m ¦ {0} left  Student {1} m ¦ 残り {0}  生徒まで {1} m
+有 {0} 位遊客受困在這條路線附近 ¦ {0} visitors are stranded near this route ¦ このルートの近くで {0} 人の観光客が動けなくなっている
+已找到 {0} 人 ¦ Found: {0} ¦ {0} 人発見
+距離約 {0} m,{1}  剩下 {2} ¦ About {0} m, {1}  {2} left ¦ 約 {0} m、{1}  残り {2}
+把 {0} 支火把全部點亮 ¦ Light all {0} torches ¦ {0} 本のたいまつをすべて灯す
+已點亮 {0} / {1} ¦ Lit {0} / {1} ¦ 点火 {0} / {1}
+第 {0} 個鏡頭 ¦ Shot {0} ¦ カット {0}
+鏡頭 {0} / {1}  累積 {2} 分 ¦ Shot {0} / {1}  {2} pts ¦ カット {0} / {1}  累計 {2} 点
+,最佳 {0} 分 ¦ , best {0} pts ¦ 、ベスト {0} 点
+鏡頭 {0} ¦ Shot {0} ¦ カット {0}
+{0} 分 ¦ {0} pts ¦ {0} 点
+領先對手 {0} m ¦ {0} m ahead ¦ 相手を {0} m リード
+落後對手 {0} m ¦ {0} m behind ¦ 相手に {0} m 遅れ
+{0} 件 ¦ {0} ¦ {0} 件
+交班,以完成的 {0} 件結算 ¦ Clock off and get paid for {0} done ¦ 上がって、完了した {0} 件分を精算
+完成 {0} / 3 段 ¦ Sections {0} / 3 ¦ {0} / 3 区間完了
+剩下 {0} ¦ {0} left ¦ 残り {0}
+已送達 {0} / 3 人 ¦ Delivered {0} / 3 ¦ 搬送 {0} / 3 人
+韋爾比耶 ¦ Verbier ¦ ヴェルビエ
+溫根・格林德瓦 ¦ Wengen & Grindelwald ¦ ウェンゲン・グリンデルワルト
+瑞士 伯恩州 ¦ Bern, Switzerland ¦ スイス ベルン州
+阿爾普迪埃 ¦ Alpe d'Huez ¦ ラルプ・デュエズ
+法國 伊澤爾 ¦ Isère, France ¦ フランス イゼール県
+聖安東 ¦ St. Anton ¦ サンアントン
+奧地利 提洛 ¦ Tyrol, Austria ¦ オーストリア チロル州
+庫雪維爾・美麗貝爾 ¦ Courchevel & Méribel ¦ クールシュヴェル・メリベル
+法國 薩瓦 ¦ Savoie, France ¦ フランス サヴォワ県
+柯蒂納丹佩佐 ¦ Cortina d'Ampezzo ¦ コルティナ・ダンペッツォ
+義大利 威尼托 ¦ Veneto, Italy ¦ イタリア ヴェネト州
+韋爾 ¦ Vail ¦ ベイル
+科羅拉多州 ¦ Colorado ¦ コロラド州
+亞斯本雪堆山 ¦ Aspen Snowmass ¦ アスペン・スノーマス
+阿爾塔・雪鳥 ¦ Alta & Snowbird ¦ アルタ・スノーバード
+猶他州 ¦ Utah ¦ ユタ州
+大天空 ¦ Big Sky ¦ ビッグスカイ
+蒙大拿州 ¦ Montana ¦ モンタナ州
+加拿大 ¦ Canada ¦ カナダ
+惠斯勒黑梳山 ¦ Whistler Blackcomb ¦ ウィスラー・ブラッコム
+英屬哥倫比亞 ¦ British Columbia ¦ ブリティッシュコロンビア州
+韓國 ¦ Korea ¦ 韓国
+平昌 龍平・阿爾卑西亞 ¦ Pyeongchang Yongpyong & Alpensia ¦ 平昌 龍平・アルペンシア
+江原道 ¦ Gangwon ¦ 江原道
+High1 渡假村 ¦ High1 Resort ¦ ハイワンリゾート
+江原道 旌善 ¦ Jeongseon, Gangwon ¦ 江原道 旌善
+茂朱 德裕山 ¦ Muju Deogyusan ¦ 茂朱 徳裕山
+全北 茂朱 ¦ Muju, Jeonbuk ¦ 全北 茂朱
+阿沃里亞・尚佩里 ¦ Avoriaz & Champéry ¦ アヴォリアーズ・シャンペリー
+法國・瑞士 太陽門 ¦ Portes du Soleil, France and Switzerland ¦ フランス・スイス ポルト・デュ・ソレイユ
+埃特納火山 ¦ Mount Etna ¦ エトナ火山
+義大利 西西里島 ¦ Sicily, Italy ¦ イタリア シチリア島
+納爾維克 ¦ Narvik ¦ ナルビク
+挪威 北極圈內 ¦ Norway, inside the Arctic Circle ¦ ノルウェー 北極圏
+印度 ¦ India ¦ インド
+古爾馬爾格 ¦ Gulmarg ¦ グルマルグ
+喀什米爾 ¦ Kashmir ¦ カシミール
+大洋洲 ¦ Oceania ¦ オセアニア
+三錐山 ¦ Treble Cone ¦ トレブルコーン
+紐西蘭 瓦納卡湖 ¦ Lake Wānaka, New Zealand ¦ ニュージーランド ワナカ湖
+從起點再滑一次 ¦ Start the run again ¦ スタートからもう一度
+設定 ¦ Settings ¦ 設定
+喜歡這個專案的話,歡迎到 {0} 給一顆星星,也可以捐款給任何一個公益團體。 ¦ Enjoying Snow Ridge? Give it a star on {0}, or donate to any charity you like. ¦ 気に入ったら {0} でスターを付けてください。お好きな慈善団体への寄付も歓迎です。
+回到雪場選單 ¦ Back to the resort ¦ スキー場のメニューへ
+回到世界地圖 ¦ Back to the world map ¦ 世界地図へ
+回到故事模式 ¦ Back to the story ¦ ストーリーへ戻る
+離開教學,開始探索 ¦ Leave the lesson and explore ¦ レッスンを終えて探索へ
+板頭朝山下 ¦ Nose downhill ¦ ノーズが谷側
+板頭朝山上 ¦ Nose uphill ¦ ノーズが山側
+{0} / 2 秒 ¦ {0} / 2 s ¦ {0} / 2 秒
+方向鍵已對調 ¦ Direction keys swapped ¦ 方向キー入れ替え中
+等高線:每條相差 3 公尺,粗線相差 15 公尺 ¦ Contour lines: 3 m apart, heavy lines 15 m apart ¦ 等高線:3 m ごと、太い線は 15 m ごと
+控制難度 ¦ Control difficulty ¦ 操作の難しさ
+途中改過,不列入紀錄 ¦ Changed on the way, does not count as a record ¦ 途中で変更したため記録に含めない
+按 Esc 暫停、設定或退出 ¦ Esc: pause, settings, leave ¦ Esc で一時停止・設定・終了
+回到故事或首頁,任務會保留,下次從頭開始。放棄會算作沒有完成,並用掉今年的一次任務。 ¦ Going back to the story or the home page keeps the task: next time it starts from the beginning. Giving up counts as not finished and uses up one of this year's tasks. ¦ ストーリーやホームに戻っても仕事は残り、次は最初から始まる。あきらめると未完了となり、今年の仕事を 1 回使う。
+陡坡與超速的控制難度 ¦ Difficulty on steep slopes and at speed ¦ 急斜面とスピード超過の難しさ
+高:坡愈陡、滑得愈快就愈難站穩。低:能穩住的速度高約三成,穩定度掉得慢。關閉:不會因為超速或陡坡摔倒,速度只受重力、摩擦和空氣阻力影響;撞到樹、岩石,或落地時板子方向不對還是會摔。三種難度的最佳紀錄分開記。 ¦ High: the steeper and faster it gets, the harder it is to stay up. Low: you stay steady at about 30% more speed and lose balance slowly. Off: speed and steepness never make you fall, and only gravity, friction and air resistance set your speed. Hitting trees or rocks, or landing sideways, still makes you fall. Each setting keeps its own best times. ¦ 高:急で速いほど立っているのが難しい。低:安定して滑れる速度が約 3 割上がり、バランスはゆっくり減る。オフ:スピードや急斜面では転ばず、速度は重力・摩擦・空気抵抗だけで決まる。木や岩にぶつかったり、板が横を向いたまま着地したりすると転ぶ。ベスト記録は設定ごとに別々に残る。
+單板自動調頭 ¦ Swap keys when riding tail first (snowboard) ¦ スノーボードの方向キー自動切り替え
+開啟 ¦ On ¦ オン
+開啟後,板頭朝山上滑超過 2 秒,左右方向鍵的意義會對調,變成以滑行方向為準。畫面會顯示倒數;板頭轉回山下 2 秒後復原。 ¦ When on, riding with the nose uphill for more than 2 seconds swaps left and right, so that the keys follow the way you are going. A timer shows on the screen. Two seconds with the nose downhill and they are back to normal. ¦ オンにすると、ノーズを山側に向けて 2 秒以上滑ったとき左右のキーが入れ替わり、進行方向が基準になる。画面に秒数を表示。ノーズを谷側に戻して 2 秒で元に戻る。
+坡度提示 ¦ Slope display ¦ 斜度の表示
+遇到超過 30° 的坡,畫面偏上方會顯示坡度。 ¦ Shows how steep it is, near the top of the screen, on slopes of more than 30°. ¦ 30° を超える斜面で、画面の上寄りに斜度を表示する。
+音量 ¦ Volume ¦ 音量
+靜音 ¦ Mute ¦ ミュート
+小 ¦ Low ¦ 小
+大 ¦ High ¦ 大
+語言和畫質需要重新載入,請在首頁的設定裡更改。 ¦ Language and picture quality need a reload: change them in the settings on the home page. ¦ 言語と画質は再読み込みが必要なため、ホームの設定で変更する。
+重生:卡住出不去時,回到附近的雪道上。摔倒的話,最多 3 秒就會在原地站起來 ¦ Respawn on a run nearby when you are stuck. After a fall you are back on your feet, on the spot, within 3 seconds ¦ 動けないときに近くのコースへリスポーン。転倒しても 3 秒以内にその場で立ち上がる
+按住顯示附近的等高線,每條相差 3 公尺,粗線相差 15 公尺 ¦ Hold to show contour lines nearby: 3 m apart, heavy lines 15 m apart ¦ 押している間、近くの等高線を表示。3 m ごと、太い線は 15 m ごと
+地圖 / 暫停、設定與離開 ¦ Map / pause, settings and leaving ¦ 地図 / 一時停止・設定・終了
+南美洲 ¦ South America ¦ 南米
+內瓦多山谷・拉帕爾瓦 ¦ Valle Nevado & La Parva ¦ バジェネバド・ラパルバ
+智利 聖地牙哥近郊 ¦ near Santiago, Chile ¦ チリ サンティアゴ近郊
+卡特德拉爾山 ¦ Cerro Catedral ¦ セロ・カテドラル
+阿根廷 巴里洛切 ¦ Bariloche, Argentina ¦ アルゼンチン バリローチェ
+惠斯勒 ¦ Whistler ¦ ウィスラー
+平昌 ¦ Pyeongchang ¦ 平昌
+柯蒂納 ¦ Cortina ¦ コルティナ
+庫雪維爾 ¦ Courchevel ¦ クールシュヴェル
+冬奧跳台 ¦ Olympic ski jump ¦ 五輪ジャンプ台
+2022 北京冬奧 ¦ Beijing 2022 Winter Olympics ¦ 2022年北京冬季五輪
+2010 溫哥華冬奧 ¦ Vancouver 2010 Winter Olympics ¦ 2010年バンクーバー冬季五輪
+2018 平昌冬奧 ¦ Pyeongchang 2018 Winter Olympics ¦ 2018年平昌冬季五輪
+1956、2026 柯蒂納冬奧 ¦ Cortina 1956 and 2026 Winter Olympics ¦ 1956年・2026年コルティナ冬季五輪
+1992 阿爾貝維爾冬奧 ¦ Albertville 1992 Winter Olympics ¦ 1992年アルベールビル冬季五輪
+任務中只能看地圖,不能移動位置 ¦ During a job you can view the map but not move ¦ 仕事中は地図を見るだけで、移動はできません
+冬奧跳台場地 ¦ Olympic ski jump venue ¦ 五輪ジャンプ会場
+W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D 保持平衡,落地前再按空白鍵做弓步 ¦ W starts and tucks. Press Space near the end of the table to take off. In the air W S set the lean and A D keep the balance. Press Space again just before landing for a telemark ¦ W で出発してしゃがみ、カンテの手前でスペースを押して踏み切る。空中は W S で前傾、A D でバランス。着地の直前にもう一度スペースでテレマーク
+沿雪面藍線從每支旗門外側繞過。繞過或碰到都算通過,完全錯過才加 3 秒;直接撞穿旗面會減速並失去平衡 ¦ Follow the blue line round the outside of every gate. Passing or touching a gate counts, only a gate missed completely adds 3 seconds. Going straight through a panel slows you down and upsets your balance ¦ 雪面の青い線に沿って各旗門の外側を回る。回るか触れれば通過、完全に外したときだけ 3 秒加算。旗を突き破ると減速してバランスを崩す
+雪上技巧、坡面障礙技巧、空中技巧三個項目,速度沒控制好就會摔倒;卡住時按 G 重生 ¦ Three events: moguls, slopestyle and aerials. Lose control of your speed and you fall. Press G to respawn if you get stuck ¦ モーグル、スロープスタイル、エアリアルの 3 種目。スピードを抑えないと転倒する。動けなくなったら G でリスポーン
+任務中不能搭纜車 ¦ You cannot take the lift during a job ¦ 仕事中はリフトに乗れません
+探索進度 ¦ Exploration progress ¦ 探索の進み具合
+解鎖新雪場 ¦ New resort unlocked ¦ 新しいスキー場を解放
+新雪場已加到世界地圖:{0} ¦ Added to the world map: {0} ¦ 新しいスキー場が世界地図に追加されました:{0}
+直衝太快,板子開始抖動 ¦ Too fast straight down, your board is chattering ¦ 直滑降が速すぎて、板がばたつき始めた
+選手 ¦ Athlete ¦ 選手
+雪場苦練 ¦ Training at the resort ¦ スキー場で特訓中
+雪場員工 ¦ Resort staff ¦ スキー場スタッフ
+教練 ¦ Coach ¦ コーチ
+雪具店老闆 ¦ Ski shop owner ¦ スキーショップ店主
+滑雪測試表現出色,被選進青少年培訓隊 ¦ Did great in the ski test and made the junior team ¦ スキーテストで好成績を収め、ジュニア育成チームに選ばれた
+滑雪測試中等,留在雪場繼續苦練 ¦ Did fairly in the ski test and stayed on to train ¦ スキーテストは平均的で、スキー場に残って練習を重ねた
+滑雪測試不理想,先在雪場幫忙 ¦ Struggled in the ski test and started helping at the resort ¦ スキーテストは振るわず、まずスキー場の手伝いを始めた
+自由式技巧賽 ¦ freestyle ¦ フリースタイル
+陽明山寒流救援 ¦ Yangmingshan cold wave rescue ¦ 陽明山の寒波救助
+陽明山搜尋受困遊客 ¦ Yangmingshan visitor search ¦ 陽明山の遭難者捜索
+陽明山道路除雪 ¦ Yangmingshan road clearing ¦ 陽明山の道路除雪
+地區賽 ¦ Regional ¦ 地区大会
+全國賽 ¦ National ¦ 全国大会
+世界盃 ¦ World Cup ¦ ワールドカップ
+冬季奧運 ¦ Winter Olympics ¦ 冬季オリンピック
+示範滑行 ¦ Demonstration run ¦ デモ滑走
+雪道集訓 ¦ Run training ¦ コース合宿
+計時賽 ¦ time trial ¦ タイムトライアル
+帶選手學員練滑 ¦ Train racing students ¦ 選手志望の生徒の練習
+教練課 ¦ Ski lesson ¦ レッスン
+雪具店打工 ¦ Ski shop part-time job ¦ スキーショップのアルバイト
+連假出租潮 ¦ Holiday rental rush ¦ 連休のレンタルラッシュ
+雪具出租與保養 ¦ Rentals and tuning ¦ 用具のレンタルと整備
+夜間壓雪 ¦ Night grooming ¦ 夜間圧雪
+搜尋 ¦ Search ¦ 捜索
+搶運積雪 ¦ Emergency snow haul ¦ 緊急の雪運び
+拍攝店裡的宣傳片 ¦ Shoot the shop's promo ¦ 店の宣伝映像の撮影
+拍攝滑雪影片 ¦ Shoot a ski film ¦ スキー映像の撮影
+火把滑行 ¦ Torchlight run ¦ たいまつ滑走
+挑戰賽 ¦ Challenge race ¦ 挑戦レース
+寒流讓陽明山積雪,有人在步道上受傷。開救援摩托車把傷者送到救護站 ¦ A cold wave has left snow on Yangmingshan and people are hurt on the trails. Take them to first aid on the rescue snowmobile ¦ 寒波で陽明山に雪が積もり、遊歩道でけが人が出た。救助スノーモービルで救護所まで運ぶ
+有遊客在大雪中迷路。依距離提示滑過去找到人 ¦ Visitors are lost in the heavy snow. Follow the distance readout and find them ¦ 大雪の中で観光客が道に迷った。距離の表示を頼りに滑って見つけ出す
+山路積雪封閉,開壓雪機把指定路段推平 ¦ Snow has closed the mountain road. Level the marked sections with the snow groomer ¦ 山道が雪で通行止め。圧雪車で指定の区間をならす
+依序滑完三條雪道,看時間、穩定和摔倒次數 ¦ Ski three runs in order. Time, stability and falls are judged ¦ 3 本のコースを順に滑る。タイム、安定性、転倒回数を見る
+滑一條雪道計時,和其他選手排名 ¦ Ski one timed run and be ranked against the field ¦ 1 本のコースのタイムで、他の選手と順位を競う
+從旗門外側繞過,漏一支加 3 秒,依排名給獎金 ¦ Go round the outside of the gates. Each miss adds 3 seconds. Prize money by rank ¦ 旗門の外側を回る。1 つ外すと 3 秒加算。順位で賞金
+飛得遠、姿勢穩、落地弓步,依總分排名 ¦ Jump far, stay steady and land a telemark. Ranked by total score ¦ 遠くへ飛び、姿勢を保ち、テレマークで着地。合計点で順位
+雪上技巧、坡面障礙或空中技巧,依得分排名 ¦ Moguls, slopestyle or aerials, ranked by score ¦ モーグル、スロープスタイル、エアリアルのいずれか。得点で順位
+跟著學員滑 5 分鐘,保持距離,跌倒時過去扶起來 ¦ Ski with a student for 5 minutes. Keep your distance and help them up if they fall ¦ 生徒と 5 分間滑る。距離を保ち、転んだら起こしに行く
+清掉雪具上的積雪、上蠟、調整固定器 ¦ Brush off snow, wax and set bindings ¦ 用具の雪を落とし、ワックスをかけ、ビンディングを調整する
+把指定路段壓平,按段計酬 ¦ Groom the marked sections. Paid per section ¦ 指定の区間を圧雪する。区間ごとの報酬
+找到傷者並平穩送到救護站,按件計酬 ¦ Find the injured and get them smoothly to first aid. Paid per rescue ¦ けが人を見つけ、揺らさず救護所へ運ぶ。件数ごとの報酬
+依距離提示在雪場裡找到目標 ¦ Use the distance readout to find your target on the mountain ¦ 距離の表示を頼りに、スキー場内で目標を探す
+趁夜把積雪推到缺雪的路段,有時間限制 ¦ Push snow onto the bare sections overnight, against the clock ¦ 夜のうちに雪の足りない区間へ雪を運ぶ。制限時間あり
+在時間內用跳躍和花式累積分數 ¦ Rack up points with jumps and tricks before time runs out ¦ 時間内にジャンプと技で得点を重ねる
+夜裡依序點亮雪道上的火把,不能摔倒 ¦ Light the torches along the run one by one at night without falling ¦ 夜のコースのたいまつを順に灯す。転んではいけない
+和對手同時出發,先到終點的贏 ¦ Start together with your rival. First to the finish wins ¦ 相手と同時にスタートし、先にゴールした方が勝ち
+爺爺當年的合照 ¦ Grandpa's old group photo ¦ 祖父の昔の集合写真
+聽說當年部隊借用過的雪具小屋裡,還留著一張合照。去把它找回來 ¦ They say a group photo is still in the gear hut the army once borrowed. Go and bring it back ¦ 昔、部隊が借りていた用具小屋に集合写真が残っているらしい。探して持ち帰る
+雪崩警報 ¦ Avalanche warning ¦ 雪崩警報
+一夜大雪之後,巡邏隊需要人在開放前滑過雪道確認狀況,時間有限 ¦ After a night of heavy snow, the patrol needs someone to check the runs before opening. Time is short ¦ 一晩の大雪のあと、オープン前にコースを滑って状況を確かめる人が必要だ。時間は限られている
+走失的孩子 ¦ The missing child ¦ 迷子の子ども
+一個孩子和家人走散了。天黑之前依線索把孩子找回來 ¦ A child has been separated from their family. Follow the clues and find them before dark ¦ 子どもが家族とはぐれた。手がかりをたどって、日が暮れる前に見つける
+夜間火把滑行 ¦ Night torchlight run ¦ 夜のたいまつ滑走
+雪場的年末活動。舉著火把滑下雪道,把沿路的火把全部點亮 ¦ The resort's year-end event. Ski down holding a torch and light every torch along the way ¦ スキー場の年末行事。たいまつを掲げて滑り降り、途中のたいまつをすべて灯す
+滑雪影片邀約 ¦ Ski film offer ¦ スキー映像の出演依頼
+影像團隊想拍一段跳躍和花式。在時間內累積分數 ¦ A film crew wants some jumps and tricks. Rack up points in time ¦ 撮影チームがジャンプと技を撮りたいそうだ。時間内に得点を重ねる
+老對手的挑戰 ¦ An old rival's challenge ¦ 昔のライバルの挑戦
+第一次測試時排在你前面的那個孩子,又來找你比一場 ¦ The kid who placed just above you in your first test wants another race ¦ 最初のテストで一つ上の順位だったあの子が、また勝負を挑んできた
+暖冬缺雪 ¦ Warm winter, no snow ¦ 暖冬の雪不足
+今年雪下得太少,雪道露出地面。連夜把積雪推回去,才能如期開放 ¦ So little snow fell this year that the ground shows. Push it back overnight so the runs can open on time ¦ 今年は雪が少なく、地面が見えている。夜通し雪を戻さないと予定通り開けられない
+紀錄片採訪 ¦ Documentary interview ¦ ドキュメンタリー取材
+紀錄片團隊請你回到第一次測試的雪場,把當年的三條雪道再滑一次 ¦ A documentary crew asks you to return to the resort of your first test and ski the same three runs ¦ 取材班から、初めてテストを受けたスキー場で、あの 3 本をもう一度滑ってほしいと頼まれた
+慈善滑雪日 ¦ Charity ski day ¦ チャリティースキーの日
+收入大部分捐出去,自己只留一小部分,但會有更多人記得你 ¦ Most of the pay goes to charity, but more people will remember you ¦ 収入のほとんどは寄付して手元に残るのはわずかだが、より多くの人に覚えてもらえる
+陪爺爺看雪 ¦ Snow with Grandpa ¦ 祖父と雪を見る
+爺爺說想再看你滑一次。挑最平緩的雪道,慢慢滑、不要摔倒 ¦ Grandpa wants to watch you ski once more. Pick the gentlest run, go slowly and do not fall ¦ 祖父がもう一度滑る姿を見たいと言う。一番なだらかなコースを、転ばずにゆっくり滑ろう
+台灣孩子的第一堂雪課 ¦ Taiwanese kids' first snow lesson ¦ 台湾の子どもたちの初レッスン
+一群從沒看過雪的台灣孩子來上課,帶其中一個滑 5 分鐘 ¦ Children from Taiwan who have never seen snow are here for lessons. Ski with one for 5 minutes ¦ 雪を見たことのない台湾の子どもたちが習いに来た。そのうちの一人と 5 分間滑る
+來,你看這張舊報紙。 ¦ Come here. Look at this old newspaper. ¦ ほら、この古い新聞を見てごらん。
+這是哪裡?怎麼有這麼多雪? ¦ Where is this? Why is there so much snow? ¦ これ、どこ? どうしてこんなに雪があるの?
+合歡山,在我們台灣。以前那上面有滑雪場,還有纜車。 ¦ Hehuanshan, right here in Taiwan. There used to be a ski area up there, with a lift and all. ¦ 合歓山だよ。この台湾のね。昔はあの上にスキー場があって、リフトもあったんだ。
+報紙上的照片裡,一群年輕人踩著木製雪板,站在合歡山的雪坡上。 ¦ In the newspaper photo, young people on wooden skis stood on a snowy slope of Hehuanshan. ¦ 新聞の写真には、木のスキー板をはいた若者たちが合歓山の雪の斜面に立っていた。
+我年輕當兵的時候,就在這裡做過雪地訓練。早上起來,棉被外面全是霜。 ¦ When I was a young soldier, we did snow training right there. In the morning the blankets were covered in frost. ¦ 若いころ兵隊でね、ここで雪の訓練をしたんだよ。朝起きると、布団の上が霜で真っ白だった。
+那現在還可以去滑嗎? ¦ Can we still ski there? ¦ 今も滑りに行けるの?
+雪越來越少,早就關了。這枚徽章是那時候發的,先借你保管。 ¦ The snow got thinner and thinner, so it closed long ago. They gave us this badge back then. You look after it for a while. ¦ 雪がだんだん減ってね、とうに閉まってしまったよ。この徽章はそのときにもらったものだ。しばらく預けておくよ。
+等哪一天雪回來了,你再替我去滑一趟。 ¦ If the snow ever comes back, go and ski it once for me. ¦ いつか雪が戻ってきたら、わたしの代わりに一度滑ってきておくれ。
+1999 年冬天,家裡決定帶你去日本,參加一場兒童滑雪測試。 ¦ In the winter of 1999, your family decided to take you to Japan for a children's ski test. ¦ 1999年の冬、家族はあなたを日本へ連れていき、子どものスキーテストを受けさせることにした。
+三條雪道,由簡單到難。滑成怎樣都沒關係,別受傷就好。 ¦ Three runs, easy to hard. It doesn't matter how you do. Just don't get hurt. ¦ コースは三つ、やさしい順だ。どんな滑りでもいいから、けがだけはするなよ。
+我會從頭看到尾,滑完再告訴你結果。 ¦ I'll be watching from start to finish. I'll tell you the result when you're done. ¦ 最初から最後まで見ています。滑り終わったら結果を伝えますね。
+我帶過很多孩子,第一次就能這樣滑的不多。 ¦ I've taught a lot of kids. Not many ski like that the first time. ¦ たくさんの子を見てきましたが、初めてでこれだけ滑れる子は多くないですよ。
+明年冬天過來跟培訓隊一起練吧,我會跟你的家人說。 ¦ Come and train with the junior team next winter. I'll talk to your family. ¦ 来年の冬は育成チームで一緒に練習しましょう。ご家族には私から話します。
+爺爺知道了一定會很高興。 ¦ Grandpa is going to be so happy. ¦ おじいちゃん、きっとすごく喜ぶよ。
+真的?選上了? ¦ Really? You got in? ¦ 本当かい? 選ばれたのかい?
+那徽章你先別還我,帶著去練。 ¦ Then don't give me that badge back yet. Take it with you to training. ¦ それなら徽章はまだ返さなくていいよ。持って練習に行きなさい。
+基礎還可以,轉彎太急了。 ¦ Your basics are all right. Your turns are too sharp. ¦ 基礎はまずまずです。ただ、ターンが急すぎますね。
+想進步就多滑。這裡的雪季很長,有空就來。 ¦ If you want to improve, ski more. The season's long here, so come whenever you can. ¦ 上手くなりたいなら、たくさん滑ることです。ここはシーズンが長いので、時間があれば来てください。
+我會再來的。 ¦ I'll be back. ¦ また来ます。
+沒選上也沒關係,我當年第一天摔了三十幾次。 ¦ It's fine that you didn't get in. My first day, I fell thirty-odd times. ¦ 選ばれなくてもいいんだよ。わたしなんて、最初の日に三十回以上も転んだんだから。
+那我只摔了幾次而已。 ¦ Then I only fell a few times. ¦ じゃあ、何回かしか転んでないよ。
+今天的雪對你來說太難了。 ¦ The snow was too much for you today. ¦ 今日の雪は、まだ難しすぎましたね。
+不過你收雪具收得比誰都仔細。要不要先在雪場幫忙? ¦ But you put your gear away more carefully than anyone. How about helping out at the resort for now? ¦ でも、道具の片づけは誰よりも丁寧でした。まずはスキー場の手伝いをしてみませんか?
+我可以每天看到雪嗎? ¦ Will I get to see snow every day? ¦ 毎日、雪が見られますか?
+每天都看得到。 ¦ Every single day. ¦ 毎日見られますよ。
+雪場不是只有滑雪的人,壓雪的、救人的,少一個都開不成。 ¦ A ski area isn't just skiers. Without the groomers and the rescuers, it can't open. ¦ スキー場は滑る人だけじゃないんだ。雪をならす人、人を助ける人、一人欠けても開けられないんだよ。
+爺爺過世了。他把合歡山的雪訓徽章留給你 ¦ Grandpa passed away and left you his Hehuanshan snow training badge ¦ 祖父が亡くなった。合歓山の雪中訓練の徽章を遺してくれた
+最近又滑了哪座山? ¦ So, which mountain have you been skiing lately? ¦ このごろは、どの山を滑ったんだい?
+合歡山的雪比較濕,滑起來很重。可是站在上面,看得到自己家的方向。 ¦ The snow on Hehuanshan was wet, heavy to ski. But standing up there, you could look toward home. ¦ 合歓山の雪は湿っていてね、滑ると重いんだ。でもあの上に立つと、自分の家の方が見えたんだよ。
+那年春天,爺爺走了。 ¦ That spring, Grandpa died. ¦ その年の春、祖父は逝った。
+舊報紙折得整整齊齊,上面壓著那枚徽章,旁邊有一張紙條。 ¦ The old newspaper lay neatly folded under the badge, with a note beside it. ¦ 古い新聞はきちんと折りたたまれ、上にあの徽章が置かれ、そばに一枚の紙があった。
+雪回來的時候,替我去滑一趟。 ¦ When the snow comes back, ski it once for me. ¦ 雪が戻ってきたら、わたしの代わりに一度滑っておくれ。
+大寒流來襲,陽明山下雪 ¦ A severe cold wave brought snow to Yangmingshan ¦ 強い寒波が到来し、陽明山に雪が降った
+2016 年 1 月,強烈寒流籠罩台灣,平地氣溫降到四度以下。 ¦ January 2016. A fierce cold wave gripped Taiwan, and the lowlands fell below four degrees. ¦ 2016年1月、強い寒波が台湾を覆い、平地の気温は4度を下回った。
+陽明山出現多年難得一見的積雪,上山的道路已經塞滿車輛,有民眾受困。 ¦ Yangmingshan has its first real snow cover in years. Roads up are jammed with cars and people are stranded. ¦ 陽明山では何年ぶりかの積雪です。山へ向かう道は車であふれ、動けなくなった人も出ています。
+你從沒想過,會在台北的山上看到雪。 ¦ You never imagined you would see snow on a mountain in Taipei. ¦ 台北の山で雪を見る日が来るとは、思ってもみなかった。
+他們需要會在雪地上移動的人。我去。 ¦ They need people who can get around on snow. I'm going. ¦ 雪の上を動ける人が必要なんだ。行ってくる。
+名單出來了,有你。 ¦ The list is out. You're on it. ¦ メンバーが発表されました。あなたも入っています。
+又回到這個舞台了。 ¦ Back on this stage again. ¦ また、この舞台に戻ってきた。
+我把徽章縫在外套裡面了。 ¦ I sewed the badge inside my jacket. ¦ 徽章は上着の内側に縫いつけてきました。
+留在雪道上,當教練 ¦ Stay on the slopes as a coach ¦ コーチとして雪に残る
+退役,成為教練 ¦ Retired and became a coach ¦ 引退してコーチになった
+開一間雪具店 ¦ Open a ski shop ¦ スキーショップを開く
+退役,開了雪具店 ¦ Retired and opened a ski shop ¦ 引退してスキーショップを開いた
+最後一場比賽結束後,你在終點多站了一會兒。 ¦ After your last race, you stayed at the finish a little longer. ¦ 最後のレースを終え、あなたはしばらくゴールに立ち尽くした。
+膝蓋還好嗎? ¦ How are the knees? ¦ 膝の具合はどうですか?
+下樓梯的時候會提醒我。是時候把位子讓給年輕人了。 ¦ They remind me on the stairs. It's time to give my spot to someone younger. ¦ 階段を下りるたびに思い知らされます。そろそろ若い人に席を譲る時期ですね。
+休養期間當助理教練 ¦ Assistant coach while recovering ¦ 療養中は助手コーチ
+受傷休養,改當助理教練 ¦ Got hurt and became an assistant coach ¦ けがで療養し、助手コーチになった
+去雪具店幫忙顧店 ¦ Help run a ski shop ¦ スキーショップの店番をする
+受傷休養,接手雪具店 ¦ Got hurt and took over a ski shop ¦ けがで療養し、スキーショップを引き継いだ
+咬牙復健,留在隊上 ¦ Fight through rehab, stay on the team ¦ 歯を食いしばってリハビリし、チームに残る
+完成復健,回到賽場 ¦ Finished rehab and returned to racing ¦ リハビリを終えて、競技に復帰した
+醫生說這一季不能再比了。 ¦ The doctor says no more competing this season. ¦ 今シーズンはもう出場できない、とお医者さんが言っています。
+那我這一季要做什麼? ¦ Then what do I do this season? ¦ じゃあ、今シーズンは何をすればいいんですか?
+雪場的工作很多,不是只有比賽。你自己選。 ¦ There's plenty of work at a ski area besides racing. You choose. ¦ スキー場の仕事は、試合のほかにもたくさんあります。自分で選んでください。
+滿 18 歲,開始駕駛壓雪機與救援摩托車 ¦ Turned 18 and began driving snow groomers and rescue snowmobiles ¦ 18歳になり、圧雪車と救助スノーモービルの運転を始めた
+鑰匙給你。壓雪機一台比一棟房子還貴,別開進溝裡。 ¦ Here are the keys. A groomer costs more than a house, so keep it out of the ditch. ¦ 鍵を渡しておく。圧雪車は一台で家より高いんだ、溝に落とすなよ。
+救援的摩托車也可以開嗎? ¦ Can I drive the rescue snowmobile too? ¦ 救助のスノーモービルも運転していいんですか?
+有人受傷的時候,你跑得快就由你去。 ¦ When someone's hurt, if you're the fastest, you go. ¦ けが人が出たとき、お前が一番速ければ、お前が行け。
+成家了 ¦ Started a family ¦ 家庭を持った
+你每次說只滑一趟,都滑到纜車停。 ¦ Every time you say just one run, you ski until the lifts stop. ¦ 一本だけって言うたびに、リフトが止まるまで滑ってるよね。
+那以後你來叫我回家? ¦ Then will you be the one who calls me home? ¦ じゃあ、これからは呼び戻しに来てくれる?
+那一年,你有了自己的家。兩年後,家裡多了一個孩子。 ¦ That year you made a home of your own. Two years later, a child joined it. ¦ その年、あなたは自分の家庭を持った。二年後、家族に子どもが一人増えた。
+孫子出生 ¦ A grandchild was born ¦ 孫が生まれた
+孩子的孩子出生了。 ¦ Your child's child was born. ¦ 子どもに、子どもが生まれた。
+等你會走路,我帶你去看雪。 ¦ When you can walk, I'll take you to see the snow. ¦ 歩けるようになったら、雪を見に連れていってあげる。
+你把爺爺的徽章放在搖籃旁邊,又收了回來。它還有事情沒做完。 ¦ You set Grandpa's badge beside the cradle, then took it back. It still had something left to do. ¦ 祖父の徽章を揺りかごのそばに置き、また手元に戻した。この徽章には、まだ果たしていない約束がある。
+全球氣溫連年下降 ¦ Global temperatures fall year after year ¦ 世界の気温が年々低下
+國際氣象組織宣布,全球平均氣溫已連續第六年下降,許多高山的雪季正在恢復。 ¦ The World Meteorological Organization says global average temperature has fallen for a sixth year. Snow seasons are returning to many high mountains. ¦ 世界気象機関の発表によると、世界の平均気温は6年連続で低下し、多くの高山で雪の季節が戻りつつあります。
+台灣合歡山今年一月的積雪超過一公尺,是有紀錄以來少見的厚度。 ¦ On Taiwan's Hehuanshan, snow topped one meter this January, a depth rarely seen on record. ¦ 台湾の合歓山では、今年1月の積雪が1メートルを超えました。観測史上でもまれな深さです。
+爺爺,雪回來了。 ¦ Grandpa, the snow's come back. ¦ おじいちゃん、雪が戻ってきたよ。
+被球探發現,成為選手 ¦ Spotted by a scout and became an athlete ¦ スカウトの目にとまり、選手になった
+剛才那趟是你滑的?我在纜車上看了三趟。 ¦ Was that you just now? I watched three of your runs from the lift. ¦ さっき滑っていたのは君かい? リフトの上から三本見せてもらったよ。
+我只是照平常那樣練。 ¦ I was just practicing like I always do. ¦ いつも通り練習していただけです。
+下週有一場選拔,名單上還有一個空位。 ¦ There's a tryout next week, and there's one spot left on the list. ¦ 来週、選考会がある。名簿にはまだ一つ空きがあるんだ。
+救援途中的滑行被拍下,獲邀參賽 ¦ Filmed skiing during a rescue and invited to compete ¦ 救助中の滑りが撮影され、大会に招かれた
+昨天那個受傷的人是我們贊助商的經理。他說你滑得比救護隊還快。 ¦ The one hurt yesterday is a manager at our sponsor. They say you ski faster than the rescue team. ¦ 昨日のけが人は、うちのスポンサーの部長でね。君は救護隊より速かったと言っていたよ。
+下個月有場比賽,我幫你報名。 ¦ There's a race next month. I'll sign you up. ¦ 来月レースがある。エントリーしておくよ。
+我只有工作用的舊雪板。 ¦ All I have is my old work skis. ¦ 仕事用の古い板しか持っていません。
+雪板我們出。 ¦ We'll supply the skis. ¦ 板はこっちで用意する。
+落選培訓隊,回到雪場自己練 ¦ Cut from the team and went back to train alone ¦ 育成チームから外れ、スキー場で自主練習に戻った
+明年的名單沒有你。 ¦ You're not on next year's list. ¦ 来年のメンバーに、あなたは入っていません。
+差多少? ¦ How far off was I? ¦ どれくらい足りなかったんですか?
+零點四秒。你可以自己追回來。 ¦ Four tenths of a second. You can win that back on your own. ¦ 0.4秒です。自分の力で取り戻せますよ。
+壓雪團隊缺人,去幫忙開壓雪機 ¦ The grooming crew was short, so you went to drive groomers ¦ 圧雪チームが人手不足で、圧雪車の運転を手伝うことになった
+老師傅退休了,整座山沒有人會壓那條陡坡。 ¦ The old hand retired. Nobody on the whole mountain can groom that steep pitch. ¦ ベテランが引退してな、あの急斜面を圧雪できる者が山に一人もいないんだ。
+我白天教課,晚上可以來。 ¦ I teach during the day, but I can come at night. ¦ 昼はレッスンがありますが、夜なら来られます。
+那白天就別教了,先救這一季。 ¦ Then drop the lessons. Let's save this season first. ¦ なら昼のレッスンはやめてくれ。まずは今シーズンを救うんだ。
+學員指名要你教,當上教練 ¦ A student asked for you by name, and you became a coach ¦ 生徒から指名を受け、コーチになった
+上次是你把我從樹林裡帶出來的。 ¦ You're the one who got me out of the woods last time. ¦ この前、林の中から連れ出してくれた人ですよね。
+我想學會自己滑出來,可以教我嗎? ¦ I want to learn to ski out by myself. Will you teach me? ¦ 自分で滑って出られるようになりたいんです。教えてもらえませんか?
+先從怎麼停下來開始。 ¦ Let's start with how to stop. ¦ まずは止まり方から始めよう。
+把店交給夥伴,回到雪道教課 ¦ Left the shop to a partner and went back to teaching ¦ 店を仲間に任せ、ゲレンデのレッスンに戻った
+你講得比我的教練還清楚。 ¦ You explain it better than my coach does. ¦ うちのコーチより説明がわかりやすいです。
+那是因為你在店裡,不會摔倒。 ¦ That's because you're in a shop, where you can't fall over. ¦ それは、店の中なら転ばないからだよ。
+隔天,你把店交給夥伴,帶著那個學員上了山。 ¦ The next day, you left the shop to your partner and took that student up the mountain. ¦ 翌日、店を仲間に任せ、あなたはその生徒を連れて山へ上がった。
+頂下一間雪具店 ¦ Took over a ski shop ¦ スキーショップを譲り受けた
+我老了,這間店想找個懂雪板的人接。 ¦ I'm getting old. I want someone who knows skis to take over the shop. ¦ 私も年でね。この店は、板のわかる人に継いでもらいたいんだ。
+我只懂怎麼用,不懂怎麼賣。 ¦ I only know how to use them, not how to sell them. ¦ 使い方はわかりますが、売り方はわかりません。
+懂怎麼用,就會賣了。 ¦ If you know how to use them, you can sell them. ¦ 使い方がわかれば、売れるようになるさ。
+暖冬讓雪具店虧損,回去開壓雪機 ¦ A warm winter left the shop in the red, so back to grooming ¦ 暖冬で店が赤字になり、圧雪車の仕事に戻った
+那年冬天幾乎沒有下雪,倉庫裡的雪板一副也租不出去。 ¦ It barely snowed that winter. Not one pair of skis in the storeroom went out. ¦ その冬はほとんど雪が降らず、倉庫の板は一組も借り手がつかなかった。
+先把店關起來,回去壓雪還錢。 ¦ I'll close the shop for now and go back to grooming to pay it off. ¦ ひとまず店は閉めて、圧雪の仕事で借金を返そう。
+教練,我站上來了! ¦ Coach, I made it up here! ¦ コーチ、表彰台に立てました!
+領獎台旁邊,有人遞了一張名片給你,上面是另一個國家的雪場。 ¦ Beside the podium, someone handed you a card from a ski resort in another country. ¦ 表彰台のそばで、ある人が名刺を差し出した。そこには別の国のスキー場の名があった。
+通知來得很突然:下週出發,行李不要超過三十公斤。 ¦ The notice came out of nowhere: leave next week, luggage no more than thirty kilos. ¦ 知らせは突然だった。来週出発、荷物は30キロまで。
+雪板就佔了一半。 ¦ The skis alone are half of that. ¦ 板だけで半分になる。
+賽道總監點名要你。他說你壓的雪道,邊緣直得像用尺畫的。 ¦ The course director asked for you. They say the edges of your runs look ruled. ¦ コース責任者がお前をご指名だ。お前が圧雪したコースは、端が定規で引いたみたいに真っすぐだとさ。
+那是因為我怕掉下去。 ¦ That's because I'm scared of going over the side. ¦ 落ちるのが怖いだけですよ。
+收到爺爺的信 ¦ A letter from Grandpa arrived ¦ 祖父から手紙が届いた
+我在電視上看到日本下大雪,你的雪板夠寬嗎? ¦ I saw on TV that Japan had heavy snow. Are your skis wide enough? ¦ テレビで日本の大雪を見たよ。板の幅は足りているかい?
+報紙又翻了一次,發現照片後排第三個人就是我。以前都沒跟你說。 ¦ I went through that newspaper again. The third one in the back row of the photo is me. I never told you. ¦ あの新聞をまた開いてみたんだ。写真の後ろの列の三番目は、わたしなんだよ。今まで言わなかったね。
+獲選年度雪上運動人物 ¦ Named snow sports personality of the year ¦ 年間最優秀スノースポーツ人に選ばれた
+你的名字登上了報紙。 ¦ Your name made the newspaper. ¦ あなたの名前が新聞に載った。
+爺爺如果看到,一定會把這一頁剪下來。 ¦ If Grandpa saw this, he'd cut out the page for sure. ¦ おじいちゃんが見たら、きっとこのページを切り抜いただろうな。
+暴風雪中協助疏散遊客 ¦ Helped evacuate visitors in a blizzard ¦ 猛吹雪の中、観光客の避難を手助けした
+暴風雪來得比預報快,纜車停了,山上還有三十幾個人。 ¦ The blizzard came earlier than forecast. The lifts stopped with thirty-odd people still up top. ¦ 吹雪は予報より早く来た。リフトは止まり、山の上にはまだ三十人あまりが残っていた。
+跟著我的燈,一個接一個。 ¦ Follow my light, one behind the other. ¦ 私のライトについてきて。一人ずつ、離れずに。
+最後一個人下山時,天已經亮了。 ¦ By the time the last one got down, it was light. ¦ 最後の一人が山を下りたとき、空はもう明るくなっていた。
+簽下雪具品牌贊助 ¦ Signed a gear brand sponsorship ¦ 用具ブランドとスポンサー契約を結んだ
+我們不找最快的人,找摔倒還會自己站起來的人。 ¦ We're not after the fastest. We want people who fall and get back up on their own. ¦ うちが探しているのは一番速い人じゃない。転んでも自分で立ち上がる人です。
+那我應該合格。 ¦ Then I should qualify. ¦ それなら、合格だと思います。
+店裡的雪板被偷 ¦ Skis were stolen from the shop ¦ 店の板が盗まれた
+早上開門,牆上少了六副雪板。 ¦ When you opened up in the morning, six pairs were missing from the wall. ¦ 朝、店を開けると、壁の板が六組なくなっていた。
+起碼他們挑的是舊款。 ¦ At least they took the old models. ¦ せめて、選んだのが旧型でよかった。
+婉拒,專心做現在的工作 ¦ Decline and focus on your work ¦ 断って今の仕事に専念する
+婉拒了入股邀請 ¦ Turned down the offer to invest ¦ 出資の誘いを断った
+我有錢,可是我不懂雪。董事會裡沒有一個人壓過雪道。 ¦ I have money, but I don't know snow. Not one person on the board has ever groomed a run. ¦ 資金はあるが、雪のことはわからなくてね。役員の中に、圧雪をしたことのある者は一人もいない。
+你出一部分,我出大部分。每年的分紅照股份算。 ¦ You put in part, I put in most. The yearly dividends follow the shares. ¦ 君が一部、私が大部分を出す。毎年の配当は持ち株に応じて分けよう。
+合歡山滑雪場重新開幕 ¦ Hehuanshan ski area reopened ¦ 合歓山スキー場が再開した
+合歡山的積雪已穩定多年。我們希望重新開設滑雪場,誠摯邀請您回來主持。 ¦ Hehuanshan has had steady snow for years. We hope to reopen the ski area and sincerely invite you back to lead it. ¦ 合歓山では長年にわたり安定した積雪が続いております。スキー場を再開したく、ぜひお戻りいただき運営をお任せしたく存じます。
+爺爺的爺爺,真的在那裡滑過雪嗎? ¦ Did your grandpa really ski there? ¦ ひいひいおじいちゃんは、本当にあそこで滑ったの?
+他說雪很重,可是看得到家的方向。 ¦ He said the snow was heavy, but you could look toward home. ¦ 雪は重いけれど、家の方が見えるって言っていたよ。
+走吧,我們去看看。 ¦ Come on, let's go and see. ¦ さあ、見に行こう。
+武嶺的風和當年一樣冷。新的纜車塔架旁邊,留著舊纜車站的水泥牆。 ¦ The wind at Wuling was as cold as it had been back then. Beside the new lift tower stood a concrete wall of the old station. ¦ 武嶺の風は、あのころと同じように冷たかった。新しいリフトの支柱のそばに、古いリフト駅のコンクリート壁が残っていた。
+你從外套內側拿出那枚徽章,別在胸前。 ¦ You took the badge from inside your jacket and pinned it to your chest. ¦ あなたは上着の内側から徽章を取り出し、胸につけた。
+爺爺,我替你來滑這一趟。 ¦ Grandpa, I've come to ski this one for you. ¦ おじいちゃん、代わりに滑りに来たよ。
+滑到坡底,你回頭看了一眼。雪面上只有一道痕跡,旁邊很快又多了一道小的。 ¦ At the bottom you looked back. There was a single track in the snow, and soon a small one appeared beside it. ¦ 斜面の下で、あなたは振り返った。雪の上の跡は一本だけだったが、すぐにその横に小さな跡がもう一本増えた。
+可以再滑一次嗎? ¦ Can we go again? ¦ もう一回滑ってもいい?
+當然,今天才剛開幕。 ¦ Of course. We only opened today. ¦ もちろん。今日開いたばかりだからね。
+隔天的報紙上,是合歡山的雪坡,和一群笑著的人。 ¦ The next day's paper showed the slopes of Hehuanshan and a group of smiling people. ¦ 翌日の新聞には、合歓山の雪の斜面と、笑顔の人々が載っていた。
+有人把它折好,收進抽屜裡,留給下一個孩子。 ¦ Someone folded it and put it in a drawer, for the next child. ¦ 誰かがそれを折りたたみ、次の子どものために引き出しにしまった。
+{0}:{1},第 {2} 名,收入 {3} ¦ {0}: {1}, place {2}, earned {3} ¦ {0}:{1}、{2} 位、収入 {3}
+{0}:{1},收入 {2} ¦ {0}: {1}, earned {2} ¦ {0}:{1}、収入 {2}
+歡迎來到{0}。雙板或單板都可以,選你習慣的就好。 ¦ Welcome to {0}. Skis or snowboard, whichever you're used to. ¦ {0}へようこそ。スキーでもスノーボードでも、慣れている方でいいですよ。
+{0}。那邊的雪好乾,踩下去沒有聲音。 ¦ {0}. The snow there is so dry it makes no sound underfoot. ¦ {0}。あそこの雪はすごく乾いていて、踏んでも音がしないんだ。
+入選 {0} 年冬季奧運代表隊 ¦ Selected for the {0} Winter Olympic team ¦ {0}年冬季オリンピックの代表に選ばれた
+{0} 年冬季奧運,{1}。 ¦ The {0} Winter Olympics, {1}. ¦ {0}年冬季オリンピック、{1}。
+學員奪牌,被挖角到{0} ¦ Your student won a medal and you were recruited to {0} ¦ 生徒がメダルを獲得し、{0}に引き抜かれた
+被派往{0} ¦ Sent to {0} ¦ {0}へ派遣された
+受邀整理{0}的比賽賽道 ¦ Invited to prepare the race courses at {0} ¦ {0}の競技コース整備に招かれた
+投資 {0},成為{1}的股東 ¦ Invested {0} and became a shareholder in {1} ¦ {0}を出資し、{1}の株主になった
+投入 {0},買下較多股份 ¦ Invest {0} for a bigger stake ¦ {0}を出して多めに株式を買う
+投入 {0},先試試看 ¦ Invest {0} to try it out ¦ {0}を出して、まず様子を見る
+{0} 年冬天,你收到一封從台灣寄來的信。 ¦ In the winter of {0}, a letter arrived for you from Taiwan. ¦ {0}年の冬、台湾から一通の手紙が届いた。
+爺爺 ¦ Grandpa ¦ おじいちゃん
+爸爸 ¦ Dad ¦ お父さん
+老闆 ¦ Boss ¦ ボス
+球探 ¦ Scout ¦ スカウト
+另一半 ¦ Partner ¦ パートナー
+新聞主播 ¦ News anchor ¦ キャスター
+投資人 ¦ Investor ¦ 投資家
+政府來信 ¦ Government letter ¦ 政府の手紙
+孫子 ¦ Grandchild ¦ 孫
+點一下或按空白鍵繼續 ¦ Click or press Space ¦ クリックかスペースで次へ
+略過 (Esc) ¦ Skip (Esc) ¦ スキップ (Esc)
+開發者模式:全部雪場開放 ¦ Developer mode: all resorts open ¦ 開発者モード:全スキー場開放
+未解鎖的雪場 ¦ Locked resorts ¦ 未解放のスキー場
+等待解鎖 ¦ Waiting to unlock ¦ 解放待ち
+故事模式解鎖 ¦ Unlock in story mode ¦ ストーリーモードで解放
+已滑 {0} km,完成 {1} 條雪道 ¦ {0} km skied, {1} runs completed ¦ 滑走 {0} km、{1} コース完走
+{0}:{1},中途放棄 ¦ {0}: {1}, gave up partway ¦ {0}:{1}、途中で棄権
+已蓋章 ¦ Stamped ¦ スタンプ済み
+滑 ¦ SKI ¦ 滑
+雪道圖鑑 ¦ Run album ¦ コース図鑑
+滑完一條雪道就蓋一個章。每座雪場都挑了 5 條最值得滑的。 ¦ Every run you finish earns a stamp. Five runs are picked out at each resort. ¦ コースを滑り切るとスタンプがひとつ。各スキー場のおすすめは 5 本です。
+全制霸 ¦ Every run skied ¦ 全コース制覇
+精選達成 ¦ All five picks skied ¦ おすすめ達成
+再滑一次 ¦ Ski again ¦ もう一度滑る
+去滑 ¦ Ski it ¦ 滑る
+回圖鑑 ¦ Back to the album ¦ 図鑑に戻る
+{0} 個章,再 {1} 個成為「{2}」 ¦ Stamps: {0}. {1} more to become “{2}” ¦ スタンプ {0} 個。あと {1} 個で「{2}」
+{0} 個章 ¦ Stamps: {0} ¦ スタンプ {0} 個
+精選 {0} 條,五條精選都滑過的雪場 {1} 座,全制霸 {2} 座 ¦ Picks skied: {0}. Resorts with all five: {1}. Resorts with every run: {2} ¦ おすすめ {0} 本、5 本とも滑ったスキー場 {1}、全コース制覇 {2}
+還有 {0} 座雪場沒有解鎖。 ¦ Resorts still locked: {0}. ¦ まだ開放されていないスキー場が {0} か所あります。
+蓋章 {0} / {1},精選 {2} / 5 ¦ Stamps {0} / {1}, picks {2} / 5 ¦ スタンプ {0} / {1}、おすすめ {2} / 5
+{0} m,落差 {1} m,最大 {2}° ¦ {0} m, drop {1} m, max {2}° ¦ {0} m、標高差 {1} m、最大 {2}°
+其他滑過的雪道 {0} 條 ¦ Other runs skied: {0} ¦ ほかに滑ったコース {0} 本
+這不是雪稜的存檔檔案 ¦ This is not a Snow Ridge save file ¦ 雪稜のセーブファイルではありません
+這個存檔來自更新的版本,請先更新遊戲 ¦ This save comes from a newer version. Please update the game first ¦ 新しいバージョンのセーブです。先にゲームを更新してください
+存檔內容已損壞,沒有匯入任何資料 ¦ The save is damaged. Nothing was imported ¦ セーブが壊れています。何も読み込んでいません
+這個檔案裡沒有任何進度 ¦ There is no progress in this file ¦ このファイルには進行状況がありません
+瀏覽器的儲存空間不足,已保留原本的進度 ¦ The browser is out of storage space. Your progress was kept as it was ¦ ブラウザーの保存容量が足りません。元の進行状況はそのままです
+雪地新手 ¦ New to snow ¦ 雪の初心者
+週末滑雪客 ¦ Weekend skier ¦ 週末スキーヤー
+雪場常客 ¦ Resort regular ¦ ゲレンデの常連
+走線行家 ¦ Line reader ¦ ライン取りの名手
+山岳老手 ¦ Mountain veteran ¦ 山のベテラン
+雪稜行者 ¦ Ridge traveller ¦ 雪稜を行く者
+雪山傳說 ¦ Snow legend ¦ 雪山の伝説
+世界雪場通 ¦ Resort scholar of the world ¦ 世界のゲレンデ通
+能解鎖的雪場都打開了,只剩合歡山要從故事模式的結局抵達。接下來收集雪道印章 ¦ Every resort of this mode is open. Only Hehuanshan is left, and it waits at the end of the story. Now collect the stamps ¦ このモードのスキー場はすべて開放済み。残る合歓山はストーリーの結末で行けます。次はスタンプ集め
+滑過一條雪道,蓋章! ¦ Run skied, stamped! ¦ コースを滑走、スタンプ獲得！
+{0}:4 個檢查點都經過了。圖鑑 {1} / {2} ¦ {0}: all 4 checkpoints passed. Album {1} / {2} ¦ {0}：チェックポイント 4 か所を通過。図鑑 {1} / {2}
+教學中只能看地圖,不能移動位置 ¦ During the lesson the map is only for looking ¦ チュートリアル中は地図を見るだけで、移動はできません
+精選 ¦ Picks ¦ おすすめ
+精選雪道,蓋章! ¦ A picked run, stamped! ¦ おすすめコース、スタンプ!
+新雪道,蓋章! ¦ A new run, stamped! ¦ 新しいコース、スタンプ!
+這條已經蓋過章 ¦ Already stamped ¦ スタンプ済みのコース
+下一條精選: ¦ Next pick: ¦ 次のおすすめ:
+新稱號 ¦ New title ¦ 新しい称号
+平手 ¦ Even ¦ 同タイム
+和幽靈比 ¦ Against the ghost ¦ ゴーストとの差
+幽靈 ¦ Ghost ¦ ゴースト
+碎石 ¦ Rubble ¦ 砕石
+濕重雪 ¦ Heavy wet snow ¦ 重い湿雪
+冰面 ¦ Ice ¦ アイスバーン
+新雪 ¦ New snow ¦ 新雪
+濕軟雪 ¦ Slush ¦ ざらめ雪
+硬雪 ¦ Hard snow ¦ 硬い雪
+板子放太平容易卡刃:按住 A 或 D 立起一點刃 ¦ A flat board can catch an edge: hold A or D to tip it a little ¦ 板が平らだと逆エッジになりやすいです。A か D で少し立てます
+板子放太平,卡刃了 ¦ The board ran flat and caught an edge ¦ 板が平らになり逆エッジ
+在冰面上滑掉了 ¦ Slipped out on the ice ¦ アイスバーンで滑った
+舊版物理的紀錄 ¦ Record from the older physics ¦ 旧バージョンの記録
+通過所有旗門才會記下 ¦ Recorded only when every gate is passed ¦ すべての旗門を通ると記録
+已記下這一趟 ¦ This run was recorded ¦ この滑りを記録しました
+終點 ¦ Finish ¦ ゴール
+幽靈在旁邊,出發後開始計時 ¦ Your ghost is beside you. The clock starts when you go ¦ となりにゴーストがいます。滑り出すと計時開始
+幽靈: ¦ Ghost: ¦ ゴースト:
+圖鑑 {0} / {1},精選 {2} / 5 ¦ Album {0} / {1}, picks {2} / 5 ¦ 図鑑 {0} / {1}、おすすめ {2} / 5
+快 {0} 秒 ¦ {0} s ahead ¦ {0} 秒速い
+慢 {0} 秒 ¦ {0} s behind ¦ {0} 秒遅い
+新手教學 ¦ Lesson for beginners ¦ チュートリアル
+存檔備份 ¦ Back up progress ¦ セーブのバックアップ
+故事 ¦ Story ¦ ストーリー
+沒有 ¦ None ¦ なし
+雪道印章 ¦ Run stamps ¦ コースのスタンプ
+滑行距離 ¦ Distance skied ¦ 滑走距離
+進度存在這個瀏覽器裡,清除瀏覽資料就會消失。匯出成檔案可以留底,也能搬到另一台電腦。 ¦ Your progress is kept in this browser and is lost when its data is cleared. An exported file is a copy, and it can move to another computer. ¦ 進行状況はこのブラウザーに保存され、閲覧データを消すと失われます。ファイルに書き出せば控えになり、別のパソコンにも移せます。
+目前的進度 ¦ Present progress ¦ 現在の進行状況
+匯出存檔 ¦ Export save ¦ 書き出す
+已匯出,檔案在瀏覽器的下載資料夾。 ¦ Exported. The file is in the download folder of the browser. ¦ 書き出しました。ブラウザーのダウンロードフォルダーにあります。
+匯入存檔 ¦ Import save ¦ 読み込む
+用這個存檔取代目前的進度? ¦ Replace your present progress with this save? ¦ 現在の進行状況をこのセーブに置き換えますか?
+檔案裡的進度 ¦ Progress in the file ¦ ファイルの進行状況
+取代後無法復原。需要的話,先把目前的進度匯出。 ¦ This cannot be undone. Export your present progress first if you may want it back. ¦ 置き換えると元に戻せません。必要なら先に現在の進行状況を書き出してください。
+取代並重新載入 ¦ Replace and reload ¦ 置き換えて再読み込み
+先匯出目前進度 ¦ Export present progress first ¦ 先に現在の分を書き出す
+取消 ¦ Cancel ¦ キャンセル
+匯出時間:{0} ¦ Exported: {0} ¦ 書き出し日時:{0}
+按住滑鼠拖曳可以看四周。再按 C 切換視角,共有三種,按三次會回到原本的視角。 ¦ Hold the mouse button and drag to look around. Then press C to change the view. There are three; the third press brings you back to the first. ¦ マウスを押したまま動かすと周りを見渡せます。次に C で視点を切り替えましょう。3 種類あり、3 回押すと元の視点に戻ります。
+視角 {0} / 3 ¦ View {0} / 3 ¦ 視点 {0} / 3
+再按住滑鼠拖曳看看四周 ¦ Now hold the mouse button and drag to look around ¦ 次はマウスを押したまま動かして見渡しましょう
+跟隨視角 ¦ Follow view ¦ 追従視点
+遠景視角 ¦ Wide view ¦ 遠景視点
+第一人稱視角 ¦ First-person view ¦ 一人称視点
+按住 W 蹲低並推進,滑到時速 15 公里。平地也是這樣前進。 ¦ Hold W to crouch and push until you reach 15 km/h. This is also how you move on the flat. ¦ W を押し続けるとしゃがんで進みます。時速 15 km まで加速。平地でも同じです。
+按住 S 橫過板子,一直到完全停下來。 ¦ Hold S to turn the skis or board across the slope until you stand still. ¦ S を押し続けて板を横に向け、完全に止まります。
+轉彎 ¦ Turning ¦ ターン
+一左一右輪流轉,完成 6 個彎。板子要一點時間才咬住雪,所以提早按。 ¦ Make 6 turns, left and right in turn. The edge needs a moment to bite, so press early. ¦ 左右交互に 6 回ターン。板が雪をとらえるまで少しかかるので、早めに押します。
+用轉彎控速 ¦ Turning to control speed ¦ ターンで速度を抑える
+連續轉彎,把時速維持在 15 到 35 公里,累計 8 秒。直衝太快時「穩定度」會下降,歸零就摔倒。 ¦ Keep turning and stay between 15 and 35 km/h for 8 seconds in all. Going straight too fast drains your balance, and at zero you fall. ¦ ターンを続けて時速 15~35 km を合計 8 秒保ちます。直滑降で速すぎるとバランスが減り、ゼロで転倒します。
+太快了,轉大一點或按 S ¦ Too fast: turn wider or press S ¦ 速すぎます。大きく曲がるか S を
+先按住 W 起步,滑動後再轉彎 ¦ Hold W to get moving, then turn ¦ まず W を押して滑り出し、それから曲がりましょう
+繼續左右轉彎 ¦ Keep turning left and right ¦ 左右のターンを続けてください
+站穩之後再按 F 搭纜車 ¦ Get steady on the snow first, then press F for the lift ¦ 体勢が整ってから F でリフトに乗ります
+現在按 F ¦ Press F now ¦ 今 F を押してください
+距離搭乘處還有 {0} m ¦ {0} m to the boarding point ¦ 乗り場まであと {0} m
+太慢了,按一下 W ¦ Too slow: press W for a moment ¦ 遅すぎます。W を少し
+刻滑 ¦ Carving ¦ カービング
+時速 20 公里以上,按住 W 再轉彎,板子會立刃切過雪面,幾乎不掉速。累計 4 秒。 ¦ Above 20 km/h, hold W and turn: the edge cuts through the snow and you lose almost no speed. 4 seconds in all. ¦ 時速 20 km 以上で W を押しながらターン。エッジが雪を切り、ほとんど減速しません。合計 4 秒。
+先加速到時速 20 公里 ¦ Get up to 20 km/h first ¦ まず時速 20 km まで
+緊急煞車 ¦ Emergency stop ¦ 急停止
+先加速到時速 30 公里,再按住 S 停下來,看看需要多少距離。 ¦ Get up to 30 km/h, then hold S and see how far it takes to stop. ¦ 時速 30 km まで加速し、S を押し続けて停止。何 m 必要か見てみましょう。
+現在按住 S ¦ Now hold S ¦ ここで S を押し続ける
+滑行時按住空白鍵蓄力,放開就起跳。落地前保持板子朝前。 ¦ While moving, hold Space to load up and let go to jump. Land with the skis or board pointing forward. ¦ 滑りながらスペースを押してため、離すとジャンプ。板を前に向けたまま着地します。
+重生 ¦ Respawn ¦ リスポーン
+© 2026 雪稜,保留所有權利 ¦ © 2026 Snow Ridge. All rights reserved ¦ © 2026 雪稜 無断転載・複製を禁じます
+這裡無法顯示 3D 畫面 ¦ 3D graphics are not available here ¦ 3D 画面を表示できません
+遊戲需要 WebGL 2。請更新瀏覽器(建議 Chrome 或 Edge),並在瀏覽器設定裡開啟「使用圖形加速」,再重新開啟這個網頁。 ¦ The game needs WebGL 2. Update your browser (Chrome or Edge works best), turn on graphics acceleration in its settings, and open this page again. ¦ このゲームには WebGL 2 が必要です。ブラウザーを更新し(Chrome か Edge を推奨)、設定でグラフィックアクセラレーションを有効にしてから、もう一度開いてください。
+遊戲檔案沒有全部下載完成。請檢查網路連線,再試一次。 ¦ Not all of the game's files arrived. Check your connection and try again. ¦ ゲームのファイルをすべて読み込めませんでした。接続を確認して、もう一度お試しください。
+請用電腦開啟 ¦ Please open this on a computer ¦ パソコンで開いてください
+這個遊戲目前需要鍵盤和滑鼠,手機和平板還不能操作。如果已經接上鍵盤,可以繼續。 ¦ The game needs a keyboard and mouse for now and cannot be played by touch. If a keyboard is connected, you can go on. ¦ 現在はキーボードとマウスが必要で、タッチ操作には対応していません。キーボードを接続済みなら続けられます。
+還沒匯出過 ¦ never exported ¦ 未書き出し
+{0} 天前匯出 ¦ last exported: {0} d ago ¦ {0} 日前に書き出し
+今天匯出過 ¦ exported today ¦ 本日書き出し済み
+資料來源與授權 ¦ Data sources and licences ¦ データの出典とライセンス
+目前用內建顯示卡執行,會依速度自動調整解析度。電腦有獨立顯示卡的話,到 Windows 設定的「系統 > 顯示器 > 圖形」把這個瀏覽器設成「高效能」,再重開瀏覽器。 ¦ Running on the built-in graphics chip; the resolution adjusts itself to keep things smooth. If this computer has a separate graphics card, open Windows Settings > System > Display > Graphics, set this browser to High performance, and restart it. ¦ 内蔵グラフィックスで動作中です。速度に合わせて解像度を自動調整します。専用グラフィックカードがある場合は、Windows の「設定 > システム > ディスプレイ > グラフィック」でこのブラウザーを「高パフォーマンス」にして、開き直してください。
+少滑 {0} m ¦ {0} m left out ¦ {0} m 分を省略
+少滑的路段 ¦ Left out ¦ 省略した区間
+{0} m,+{1} 秒 ¦ {0} m, +{1} s ¦ {0} m、+{1} 秒
+印章 ¦ Stamp ¦ スタンプ
+少滑超過一半,這趟不蓋章 ¦ More than half was left out, so no stamp this time ¦ 半分以上を滑っていないため、今回はスタンプなし
+途中換過板,不列入紀錄 ¦ Gear was changed on the way: not counted as a record ¦ 途中で板を替えたため記録になりません
+{0}:途中換板,這一趟不列入紀錄 ¦ {0}: gear changed on the way, this run will not count as a record ¦ {0}:途中で板を替えたので、この 1 本は記録になりません
+畫面中斷了 ¦ The picture was lost ¦ 画面が途切れました
+顯示卡剛剛重置,需要重新載入畫面。紀錄和故事進度都已存檔,只有正在滑的這一趟要重來。 ¦ The graphics card was just reset, and the page has to be loaded again. Records and story progress are saved; only the run you were on starts over. ¦ グラフィックカードがリセットされたため、再読み込みが必要です。記録とストーリーの進行は保存済みで、滑っていた 1 本だけやり直しになります。
+重新載入 ¦ Reload ¦ 再読み込み
+卡住出不去時按 G,會回到附近的雪道上。現在按一次。 ¦ When you are stuck, G puts you back on a run nearby. Press it once now. ¦ 動けなくなったら G で近くのコースに戻ります。一度押してみましょう。
+按 M 打開地圖,遊戲會暫停。看完再按一次 M 回來。自由滑行時,點雪道就能移動過去。 ¦ M opens the map and pauses the game; M again closes it. In free skiing, clicking a run takes you there. ¦ M で地図が開き、ゲームは一時停止。もう一度 M で戻ります。自由滑走中はコースをクリックすると移動できます。
+搭纜車 ¦ Taking the lift ¦ リフトに乗る
+滑到藍色「搭乘處」附近,減速後按 F。搭乘中按住 W 快轉,再按 F 直接到站。 ¦ Ski to the blue boarding sign, slow down and press F. On the lift, hold W to go faster or press F again to arrive at once. ¦ 青い「乗り場」の近くまで滑り、減速して F。乗車中は W で早送り、もう一度 F ですぐ到着します。
+第一次滑嗎? ¦ First time here? ¦ はじめてですか?
+在 GALA湯澤的緩坡上學 11 個動作,大約 5 到 10 分鐘。每一步都可以跳過,隨時能離開。 ¦ Eleven short exercises on an easy slope at GALA Yuzawa, 5 to 10 minutes. You can skip any step and leave at any time. ¦ GALA湯沢の緩斜面で 11 の動作を練習します。5~10 分ほど。どのステップも飛ばせて、いつでもやめられます。
+先選裝備: ¦ Choose your gear: ¦ まず道具を選びます:
+不用,直接開始 ¦ No thanks, just start ¦ 飛ばしてすぐ始める
+N 跳過這一步,Esc 離開教學 ¦ N skips this step, Esc leaves the lesson ¦ N でこのステップを飛ばす、Esc で終了
+完成! ¦ Done! ¦ できました!
+教學中先不能換裝備或開車 ¦ No changing gear or driving during the lesson ¦ チュートリアル中は道具の変更や運転はできません
+回到坡頂 ¦ Back to the top ¦ 斜面の上に戻る
+離開教學 ¦ Leave the lesson ¦ チュートリアルを終了
+教學完成 ¦ Lesson finished ¦ チュートリアル完了
+時速 65 公里以下正常轉彎很穩,坡愈陡就要滑得愈慢。 ¦ Below 65 km/h ordinary turns are steady. The steeper the slope, the slower you should go. ¦ 時速 65 km 以下なら普通のターンは安定。急な斜面ほどゆっくり滑ります。
+滑完一條雪道會在圖鑑蓋章,也會留下你最快一次的幽靈,下次可以跟它比。 ¦ A finished run earns a stamp in the album and leaves a ghost of your fastest attempt to race next time. ¦ コースを滑り切ると図鑑にスタンプが押され、最速の滑りがゴーストとして残ります。次はそれと競えます。
+完整按鍵表在雪場選單的「操作說明」。 ¦ The full list of keys is under Controls in the resort menu. ¦ すべてのキーはスキー場メニューの「操作方法」にあります。
+開始探索 ¦ Start exploring ¦ 探索を始める
+{0} / 6 個彎 ¦ {0} / 6 turns ¦ {0} / 6 ターン
+{0} / 8 秒 ¦ {0} / 8 s ¦ {0} / 8 秒
+{0} / 4 秒 ¦ {0} / 4 s ¦ {0} / 4 秒
+{0} m 停下來 ¦ Stopped in {0} m ¦ {0} m で停止
+從時速 {0} 公里 ¦ from {0} km/h ¦ 時速 {0} km から
+時速 {0} / 30 公里 ¦ {0} / 30 km/h ¦ 時速 {0} / 30 km
+{0} 個雪道印章 ¦ Run stamps: {0} ¦ コースのスタンプ {0} 個
+最佳紀錄的幽靈 ¦ Ghost of your best run ¦ 自己ベストのゴースト
+顯示 ¦ Show ¦ 表示
+隱藏 ¦ Hide ¦ 非表示
+大雪 ¦ Blizzard ¦ 大雪
+大雪不停,雪道上一直積著新雪 ¦ Snowing hard, fresh snow keeps piling up on the runs ¦ 大雪が続き、コースに新雪が積もり続けている
+幫網美拍照 ¦ Influencer photo shoot ¦ インフルエンサーの撮影
+失控的雪板 ¦ Runaway board ¦ 流れたボード
+跟著網美滑到三個地方,照對方要的構圖拍照,每個地方留最好的一張 ¦ Follow the influencer to three places and take the pictures they ask for. The best one of each place counts ¦ インフルエンサーについて3か所を回り、頼まれた構図で撮影。場所ごとに一番良い1枚が残る
+兩片雪板先後從雪道上方滑走,在撞到人之前追上去抓住,或吹哨讓人閃開 ¦ Two boards get away at the top, one after the other. Catch each before it hits somebody, or blow the whistle so that people step aside ¦ ボードが2枚、順番に上から流れ出す。人に当たる前に追いついてつかむか、笛を吹いてよけてもらう
+有位網美想拍一組滑雪照片,指定要會滑雪的人來掌鏡。拍得越好,越多人看到你的名字 ¦ An influencer wants a set of ski pictures, taken by somebody who can ski. The better they are, the more people see your name ¦ インフルエンサーがスキー写真を撮りたがっていて、滑れる人に撮影を頼みたいという。出来が良いほど名前が広まる
+沒綁好的雪板會自己往下衝,雪場的人叫它魚雷。在撞到人之前把它攔下來 ¦ A board nobody holds shoots down the hill by itself. The staff call it a torpedo. Stop it before it hits somebody ¦ 手を離れたボードはひとりでに滑り落ちる。スキー場の人は「魚雷」と呼ぶ。人に当たる前に止めよう
+網美 ¦ Influencer ¦ インフルエンサー
+全身照,站在正中間 ¦ Full body, standing in the middle ¦ 全身、真ん中に立つ
+半身照,人站右邊,左邊留給雪山 ¦ Upper body on the right, mountains on the left ¦ 上半身を右に、左側は雪山
+人小小的站左邊,拍出很大的山 ¦ Small person on the left, huge mountains ¦ 人は左に小さく、山を大きく
+跳起來的瞬間,全身都要拍到 ¦ The moment of the jump, with the whole body ¦ ジャンプの瞬間、全身を入れて
+大小 ¦ Size ¦ 大きさ
+位置 ¦ Position ¦ 位置
+光線 ¦ Light ¦ 光
+姿勢 ¦ Pose ¦ ポーズ
+拖曳或 A D W S 移動畫面,滾輪或 Q E 變焦,空白鍵拍照,F 放下手機 ¦ Drag or A D W S to aim, wheel or Q E to zoom, Space to shoot, F to put the phone away ¦ ドラッグか A D W S で構図、ホイールか Q E でズーム、スペースで撮影、F でスマホをしまう
+滑到對方旁邊停下來,按 F 拿起手機 ¦ Stop next to them and press F to raise the phone ¦ 近くで止まり、F でスマホを構える
+你滑過頭了,對方會到下面一點的地方等你 ¦ You went too far. They will wait for you a bit further down ¦ 行き過ぎました。相手は少し下で待ちます
+對方還在往下滑,跟上去 ¦ They are still skiing down. Follow them ¦ 相手はまだ滑っています。ついて行きましょう
+太近了,退開一點 ¦ Too close, move back a little ¦ 近すぎます。少し離れて
+先停下來再拿手機 ¦ Stop before you take out the phone ¦ 止まってからスマホを出しましょう
+再靠近一點,距離 16 公尺以內 ¦ Get closer, within 16 metres ¦ もう少し近くへ、16メートル以内に
+人不在畫面裡 ¦ Nobody is in the picture ¦ 人が写っていません
+就是這張! ¦ That's the one! ¦ これが一番!
+人太小了,放下手機走近一點 ¦ Too small. Put the phone away and get closer ¦ 小さすぎます。スマホをしまって近づいて
+人太小了,拉近一點 ¦ Too small, zoom in ¦ 小さすぎます。ズームして
+人太大了,放下手機退後一點 ¦ Too large. Put the phone away and move back ¦ 大きすぎます。スマホをしまって離れて
+人太大了,拉遠一點 ¦ Too large, zoom out ¦ 大きすぎます。引いて
+頭被切到了 ¦ The head is cut off ¦ 頭が切れています
+腳沒有拍到 ¦ The feet are missing ¦ 足が入っていません
+人再往右邊一點 ¦ The person should be further right ¦ 人をもう少し右に
+人再往左邊一點 ¦ The person should be further left ¦ 人をもう少し左に
+要在跳到最高的時候按 ¦ Press at the top of the jump ¦ 一番高い瞬間に押しましょう
+正在換動作,等擺好再拍 ¦ They were changing the pose. Wait until they hold still ¦ ポーズを変えている途中です。決まってから撮りましょう
+臉太暗了,換到有陽光的那一側 ¦ The face is too dark, go to the sunny side ¦ 顔が暗いです。日の当たる側へ
+跟著往下滑,還有別的地方要拍 ¦ Follow them down, there are more places ¦ ついて行きましょう。まだ撮る場所があります
+按 F 拿起手機 ¦ Press F to raise the phone ¦ F でスマホを構える
+{0}。這裡先這樣,換下一個地方 ¦ {0}. That will do here, on to the next place ¦ {0}。ここはこのくらいで、次の場所へ
+{0}(還能拍 {1} 張) ¦ {0} ({1} shots left) ¦ {0}(あと {1} 枚)
+第 {0} 個地方拍好了 ¦ Place {0} done ¦ {0}か所目、撮影完了
+第 {0} / {1} 個地方 ¦ Place {0} / {1} ¦ {0} / {1} か所目
+跟著對方往下滑,距離 {0} m ¦ Follow them down, {0} m away ¦ ついて行く、距離 {0} m
+滑到旁邊,距離 {0} m ¦ Ski over to them, {0} m away ¦ 近くへ、距離 {0} m
+下載這張照片 ¦ Download this picture ¦ この写真をダウンロード
+第 {0} 個地方的照片 ¦ Picture of place {0} ¦ {0}か所目の写真
+又有一片板子滑走了! ¦ Another board got away! ¦ また1枚流れた!
+雪板滑走了! ¦ A board got away! ¦ ボードが流れた!
+追上去按 F 抓住,來不及就按 E 吹哨,叫前面的人閃開 ¦ Catch up and press F to grab it. Too late? Press E to blow the whistle so that people step aside ¦ 追いついて F でつかむ。間に合わなければ E で笛を吹き、前の人によけてもらう
+按住 W 加速追上去 ¦ Hold W to speed up and catch it ¦ W を押し続けて加速し、追いつく
+雪板撞進終點的防護網,停住了 ¦ The board ran into the safety net at the bottom and stopped ¦ ボードは下の防護ネットに当たって止まりました
+他們已經聽到了 ¦ They have heard you already ¦ もう聞こえています
+小心雪板! ¦ Watch out, board! ¦ ボードが来ます!
+前面的人聽到了,正在閃開 ¦ The people ahead heard it and step aside ¦ 前の人が気づき、よけています
+人群閃開了,雪板還在往下滑 ¦ They got out of the way, but the board is still going ¦ みんなよけました。ボードはまだ滑っています
+雪板撞到人了 ¦ The board hit somebody ¦ ボードが人に当たりました
+巡邏隊正在趕過去 ¦ The ski patrol is on the way ¦ パトロールが向かっています
+差一點,再靠近 ¦ Almost, get closer ¦ あと少し、もっと近くへ
+板子彈起來了,等它落下 ¦ It bounced up, wait for it to land ¦ 跳ねています。落ちるのを待って
+速度差太多,抓不穩 ¦ Your speeds differ too much to grab it ¦ 速度が違いすぎてつかめません
+抓到了! ¦ Got it! ¦ つかまえた!
+沒有人受傷 ¦ Nobody was hurt ¦ けが人はいません
+在碰到任何人之前就攔下來 ¦ Stopped before it reached anybody ¦ 誰かに届く前に止めました
+攔到了 ¦ Caught ¦ 止めた
+沒有攔到 ¦ Not caught ¦ 止められなかった
+板子滑過的人群 ¦ Groups it passed ¦ 通り過ぎたグループ
+攔下的雪板 ¦ Boards caught ¦ 止めたボード
+受傷的人 ¦ People hurt ¦ けが人
+總時間 ¦ Total time ¦ 合計時間
+雪板正要滑走 ¦ The board is about to go ¦ ボードが滑り出しそう
+抓到了 ¦ Got it ¦ つかまえた
+有人被撞到 ¦ Somebody was hit ¦ 人に当たった
+雪板停住了 ¦ The board has stopped ¦ ボードが止まった
+按 F 抓住! ¦ Press F to grab it! ¦ F でつかめ！
+等板子落下 ¦ Wait for it to land ¦ 着地するまで待って
+速度差太多,跟上它 ¦ Match its speed ¦ 速度を合わせて
+板子在後面,慢一點 ¦ It is behind you, slow down ¦ ボードは後ろ。減速して
+再靠近 {0} m 就按 F ¦ {0} m closer, then press F ¦ あと {0} m 近づいたら F
+按 E 吹哨 ¦ Press E to whistle ¦ E で笛を吹く
+按 F 抓住 ¦ Press F to grab it ¦ F でつかむ
+人群正在閃開 ¦ people are stepping aside ¦ 人がよけています
+雪板 ¦ Board ¦ ボード
+太遠了,聽不到。離人群 {0} 公尺以內再吹哨 ¦ Too far to hear. Blow the whistle within {0} metres of the people ¦ 遠くて聞こえません。人から {0} メートル以内で吹きましょう
+還差 {0} 公尺 ¦ {0} metres to go ¦ あと {0} メートル
+{0} 群 ¦ {0} ¦ {0} 組
+{0} 人 ¦ {0} ¦ {0} 人
+第 {0} / {1} 片 ¦ Board {0} / {1} ¦ {0} / {1} 枚目
+雪板在前方 {0} m ¦ Board {0} m ahead ¦ ボードまで {0} m
+離人群 {0} m,按 E 吹哨 ¦ {0} m to the people, press E to whistle ¦ 人まで {0} m、E で笛
+離人群 {0} m ¦ {0} m to the people ¦ 人まで {0} m
+在對方旁邊停下來,按 F 拿起手機。滑鼠拖曳或 A D W S 取景,滾輪或 Q E 變焦,空白鍵拍照 ¦ Stop next to them and press F to raise the phone. Drag or A D W S to aim, wheel or Q E to zoom, Space to shoot ¦ 近くで止まり F でスマホを構える。ドラッグか A D W S で構図、ホイールか Q E でズーム、スペースで撮影
+W 加速追上雪板,靠近後按 F 抓住。離人群不遠時按 E 吹哨,叫他們閃開 ¦ W to speed up and catch the board, F to grab it when close. Near people, E blows the whistle so that they step aside ¦ W で加速してボードを追い、近づいたら F でつかむ。人の近くでは E で笛を吹き、よけてもらう
+我要三種感覺的照片,全身、半身,還有一張人小小的、山很大的。 ¦ I want three kinds of pictures: full body, half body, and one with a tiny me and a huge mountain. ¦ 雰囲気の違う写真が3枚ほしいの。全身、上半身、それと小さい私と大きな山。
+你先滑,找到喜歡的地方就停下來,我跟在後面。 ¦ You go first and stop where you like it. I'll be right behind. ¦ 先に滑って、気に入った場所で止まって。後ろからついて行くよ。
+有人綁雪板的時候沒抓住,板子自己衝下去了。我們都叫它魚雷。 ¦ Somebody let go of a board while strapping in, and off it went. We call that a torpedo. ¦ 誰かがボードを着けるときに手を離して、板だけ滑っていった。ここじゃ魚雷って呼んでる。
+下面還有人在休息,我去追。 ¦ There are people resting down there. I'm going after it. ¦ 下で休んでいる人がいる。追いかけます。
+這張我要放在第一張。山和我都很好看! ¦ This one goes first. The mountain and I both look great! ¦ これを1枚目にする。山も私もきれい!
+下次換你幫我拍。 ¦ Next time you take one of me. ¦ 次は私を撮ってね。
+嗯……我回去再修一下圖好了。 ¦ Hm... I'll touch them up at home. ¦ うーん……帰ってから少し直そうかな。
+抱歉,我比較會滑,不太會拍。 ¦ Sorry, I'm better at skiing than at taking pictures. ¦ ごめん、滑るのは得意だけど、撮るのは苦手で。
+傷者送下山了,腳踝扭傷,休息幾個星期就會好。 ¦ They've been taken down. A sprained ankle, fine again in a few weeks. ¦ けが人は下まで運んだ。足首の捻挫で、数週間休めば治るそうだ。
+以後每一片板子,我都要看到繫上安全繩。 ¦ From now on I want to see a leash on every single board. ¦ これからは、どのボードにも流れ止めが付いているか確かめます。
+下面的人到現在還在聊天,完全不知道剛才發生什麼事。 ¦ The people down there are still chatting. They have no idea what just happened. ¦ 下の人たちはまだおしゃべりしてるよ。何が起きたか全然知らない。
+不知道最好。 ¦ Better that way. ¦ 知らないのが一番です。
+`;
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>
+緊急通話 ¦ Emergency call ¦ 緊急通話
+按住紅鈕說話 ¦ Hold the red button to talk ¦ 赤いボタンを押しながら話す
+雪場控制室 ¦ Resort control room ¦ スキー場管理室
+24 小時 ¦ 24 hours ¦ 24 時間
+乘車須知 ¦ Cabin rules ¦ ご乗車の際に
+請勿搖晃車廂 ¦ Do not rock the cabin ¦ 客車を揺らさないでください
+請勿開啟車門 ¦ Do not open the door ¦ ドアを開けないでください
+禁止吸菸 ¦ No smoking ¦ 禁煙
+請勿丟棄物品 ¦ Do not throw anything out ¦ 物を投げ捨てないでください
+⚠ 自動車門,請勿倚靠 ¦ ⚠ Automatic door, do not lean ¦ ⚠ 自動ドア 寄りかからないでください
+緊急開門 ¦ Emergency release ¦ 非常開扉
+僅限工作人員 ¦ Staff only ¦ 係員専用
+座椅加熱中 ¦ Seats are heated ¦ シートヒーター作動中
+慢慢滑,看看風景 ¦ Take it slowly, enjoy the view ¦ ゆっくり滑って、景色も楽しんで
+目前海拔 ¦ Altitude now ¦ 現在の標高
+抵達山頂站 ¦ Arriving at the top ¦ 山頂駅に到着
+即將到站 ¦ Arriving shortly ¦ まもなく到着
+限乘 {0} 人 ・ {1} kg ¦ Max {0} persons ・ {1} kg ¦ 定員 {0} 名 ・ {1} kg
+約 {0} 分 ¦ About {0} min ¦ 約 {0} 分
+大禹嶺・關原 ¦ Dayuling / Guanyuan ¦ 大禹嶺・関原
+碧綠・洛韶 ¦ Bilu / Luoshao ¦ 碧緑・洛韶
+太魯閣峽谷 ¦ Taroko Gorge ¦ 太魯閣峡谷
+抵達太魯閣! ¦ You have reached Taroko! ¦ 太魯閣に到着!
+東西橫貫公路牌樓 ¦ The gate of the Cross-Island Highway ¦ 東西横貫公路の牌楼
+下一段地圖沒有讀到,往回滑一點再試一次 ¦ The next part of the map did not load. Ski back a little and try again ¦ 次の区間の地図を読み込めませんでした。少し戻ってもう一度お試しください
+從合歡山一路滑下來,{0} km,{1} 分鐘 ¦ All the way down from Hehuanshan: {0} km, {1} minutes ¦ 合歓山から滑り続けて {0} km、{1} 分
+撞到人了 ¦ You hit someone ¦ 人にぶつかりました
+雪場導覽圖 ¦ Trail map ¦ コースマップ
+在此等候 ¦ Wait here ¦ ここでお待ちください
+在此上車 ¦ Board here ¦ ここで乗車
+營運時間 ¦ Operating hours ¦ 営業時間
+請出示雪票 ¦ Please show your lift ticket ¦ リフト券をご提示ください
+開放中 ¦ Open ¦ 営業中
+風速 4 m/s  能見度 良好 ¦ Wind 4 m/s  Visibility good ¦ 風速 4 m/s  視界 良好
+出口 ¦ Exit ¦ 出口
+`,GSI='地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,'+A('https://maps.gsi.go.jp/development/ichiran.html','https://maps.gsi.go.jp/development/ichiran.html')+')',COP='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',OSM=A('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'),ODB=A('https://opendatacommons.org/licenses/odbl/1-0/','Open Database License (ODbL)'),LO=A('https://github.com/etalab/licence-ouverte/blob/master/open-licence.md','Licence Ouverte 2.0'),ESA='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',CC=A('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
+// data credits: the wording that each licence asks for stays as it is in every language
+export const CREDIT={
+en:`Terrain and forest in Japan: ${GSI}. Terrain of Jiangjunshan, Hehuanshan, Yangmingshan, Chongli, Pyeongchang, High1, Muju, Valle Nevado, Cerro Catedral, Gulmarg and most of Whistler, the distant view of the resorts abroad and the Italian side of Zermatt: ${COP}. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Runs, lifts, buildings and summits: ${OSM}, data available under the ${ODB}, sorted and converted. Zermatt, Verbier, Wengen and the Swiss side of Avoriaz: swisstopo swissALTI3D. Chamonix, Alpe d'Huez, Courchevel and Avoriaz: IGN – RGE ALTI®, data updated 2026-10-01, modified, ${LO}. St. Anton: © BEV, ALS DTM 15.09.2024, modified, ${CC}. Cortina d'Ampezzo and Mount Etna: ${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')} (Tarquini et al. 2023, INGV), modified, CC BY 4.0. Narvik: ${A('https://www.kartverket.no/','© Kartverket')}, digital terrain model, modified, CC BY 4.0. Treble Cone: sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}, modified, CC BY 4.0. Part of Whistler: Natural Resources Canada HRDEM. Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}. Resorts in the USA: USGS 3DEP. People and props in the story scenes: MakeHuman and Poly Haven (CC0), modified. World map: Natural Earth. Forest at Hehuanshan and Yangmingshan: read from orthophotos of the National Land Surveying and Mapping Center, Ministry of the Interior, Taiwan (內政部國土測繪中心). Land cover: ${ESA}, modified, ${CC}. ${A('data/LICENSE.txt','Full licence notes')}. An unofficial work. For opening and closures see the notices of each resort.`,
+ja:`日本の地形と森林:${GSI}。将軍山、合歓山、陽明山、崇礼、平昌、High1、茂朱、バジェネバド、セロ・カテドラル、グルマルグとウィスラーの大部分の地形、海外スキー場の遠景とツェルマットのイタリア側:${COP}。コペルニクス計画を法律または委託により担当する機関は、Copernicus WorldDEM-30 のいかなる利用についても責任を負いません。コース、リフト、建物、山頂:${OSM}、データは ${ODB} の下で利用でき、整理・変換しています。ツェルマット、ヴェルビエ、ウェンゲン、アヴォリアーズのスイス側:swisstopo swissALTI3D。シャモニー、ラルプ・デュエズ、クールシュヴェル、アヴォリアーズ:IGN – RGE ALTI®、データ更新日 2026-10-01、加工、${LO}。サンアントン:© BEV、ALS DTM 15.09.2024、加工、${CC}。コルティナ・ダンペッツォ、エトナ火山:${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')}(Tarquini et al. 2023、INGV)、加工、CC BY 4.0。ナルビク:${A('https://www.kartverket.no/','© Kartverket')}、数値地形モデル、加工、CC BY 4.0。トレブルコーン:Sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}、加工、CC BY 4.0。ウィスラーの一部:Natural Resources Canada HRDEM、Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}。米国の各スキー場:USGS 3DEP。物語の人物と小道具:MakeHuman、Poly Haven(CC0)、加工。世界地図:Natural Earth。合歓山、陽明山の森林判読:内政部國土測繪中心の正射画像。土地被覆:${ESA}、加工、${CC}。${A('data/LICENSE.txt','ライセンスの詳細')}。非公式の作品です。実際の営業や閉鎖の状況は各スキー場の案内をご確認ください。`};

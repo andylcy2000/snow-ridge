@@ -1,0 +1,77 @@
+﻿雪稜:地圖資料授權說明 / Map data licences
+============================================
+
+一、OpenStreetMap(雪道、纜車、建物、山峰、道路、水域)
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+
+本資料夾各雪場 meta.json 內取自 OpenStreetMap 的資料,依 Open Database License (ODbL) 1.0 授權提供:
+https://opendatacommons.org/licenses/odbl/1-0/
+原始資料經過選取、簡化、換算成當地座標,並翻譯部分名稱。任何人都可以依 ODbL 使用、修改和再散布這些資料。
+檔案是一般的 JSON 文字檔,沒有加密。遊戲程式與下列其他來源的資料不屬於這項授權。
+
+The data derived from OpenStreetMap in the meta.json files of this folder is made available under the
+Open Database License (ODbL) 1.0. It was selected, simplified, converted to local coordinates and partly translated.
+
+二、Copernicus DEM GLO-30(將軍山、合歡山、陽明山、崇禮、平昌、High1、茂朱、內瓦多山谷、卡特德拉爾山、古爾馬爾格地形,惠斯勒大部分地形,海外雪場遠景,策馬特義大利側)
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+依法或受託負責哥白尼計畫的機構,對 Copernicus WorldDEM-30 的任何使用不承擔任何責任。
+再散布這些地形資料的人,也必須保留以上聲明。
+Anyone who redistributes this elevation data must keep the notices above.
+
+三、IGN RGE ALTI(霞慕尼、阿爾普迪埃、庫雪維爾・美麗貝爾、阿沃里亞地形)
+IGN (Institut national de l'information géographique et forestière) - RGE ALTI®
+資料更新日 / Last update: 2026-10-01
+https://www.data.gouv.fr/datasets/rge-alti-r
+Licence Ouverte / Open Licence 2.0: https://github.com/etalab/licence-ouverte/blob/master/open-licence.md
+資料經過重新取樣與加工。 Resampled and modified.
+
+四、ESA WorldCover 2021(地表覆蓋)
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+Zanaga, D., et al. 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+資料經過重新取樣,並與其他資料混合。 Resampled, modified and combined with other data.
+
+五、BEV 數值地形模型(聖安東地形)
+© BEV (Bundesamt für Eich- und Vermessungswesen), ALS DTM Höhenraster 1 m, Stichtag 15.09.2024
+https://data.bev.gv.at/
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+資料經過重新取樣與加工。 Resampled and modified.
+
+六、TINITALY 1.1(柯蒂納丹佩佐、埃特納火山地形)
+Tarquini S., I. Isola, M. Favalli, A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+資料經過重新取樣與加工。 Resampled and modified.
+
+七、加拿大 HRDEM Mosaic(惠斯勒部分地形)
+Natural Resources Canada, High Resolution Digital Elevation Model Mosaic - CanElevation Series
+Contains information licensed under the Open Government Licence – Canada.
+https://open.canada.ca/en/open-government-licence-canada
+
+八、挪威數值地形模型(納爾維克地形)
+© Kartverket, Nasjonal høydemodell (DTM). https://hoydedata.no/
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+資料經過重新取樣與加工。 Resampled and modified.
+
+九、紐西蘭數值地形模型(三錐山地形)
+Sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0. https://data.linz.govt.nz/
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+資料經過重新取樣與加工。 Resampled and modified.
+
+十、過場動畫的人物與道具(web/data/people、web/data/sets)
+人物的基本體型、皮膚與部分衣物:MakeHuman 的素材,CC0 1.0(公有領域貢獻),http://www.makehumancommunity.org/
+家具、材質與環境光:Poly Haven,CC0 1.0,https://polyhaven.com/
+CC0:https://creativecommons.org/publicdomain/zero/1.0/
+都經過修改。頭髮、臉部細節、雪具與房間是為本遊戲另外製作的。故事中的人物都是虛構的。
+
+十一、其他來源
+日本地形與林相:地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,https://maps.gsi.go.jp/development/ichiran.html)
+策馬特、韋爾比耶、溫根・格林德瓦、阿沃里亞(瑞士側)地形:© swisstopo (Federal Office of Topography swisstopo), swissALTI3D
+傑克遜霍爾、帕利塞茲太浩、韋爾、亞斯本雪堆山、阿爾塔・雪鳥、大天空地形:U.S. Geological Survey, 3DEP
+合歡山、陽明山林相判讀:內政部國土測繪中心正射影像
+世界地圖:Made with Natural Earth
+
+本遊戲不是上述任何機構的官方作品,也未獲其認可或背書。
+This game is not an official product of, nor endorsed by, any of the organisations above.

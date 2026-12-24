@@ -1,0 +1,9 @@
+// Reads what the browser has kept from earlier visits. Saves of every older version stay valid: what they lack is filled in.
+// Whatever cannot be read, or is not what it should be, is dropped, and that part of the progress starts afresh instead of stopping the game.
+export const num=Number.isFinite,obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),strs=a=>Array.isArray(a)&&a.every(k=>typeof k==='string'),/* a list of numbers by name; single entries that are no numbers are left out */sums=o=>obj(o)?Object.fromEntries(Object.entries(o).filter(([,v])=>num(v))):undefined;
+// `fix` gets the value that was kept (undefined when there is none) and gives back what is to be used, or undefined when the value is broken
+export function keep(key,fix){let t=null;try{t=localStorage.getItem(key);}catch{}if(t!==null){try{const q=JSON.parse(t),r=q===undefined||q===null?undefined:fix(q);if(r!==undefined)return r;}catch{}console.warn('unreadable save dropped:',key);try{localStorage.removeItem(key);}catch{}}return fix(undefined);}
+// a life in story mode: `F` is a fresh one, which says what every field has to look like
+const kind=v=>Array.isArray(v)?'array':v===null?'null':typeof v;
+export function life(q,F){if(!obj(q)||!obj(q.s)||q.s.v!==1||!q.s.step||typeof q.s.step!=='string'||!num(q.s.year)||q.s.year<1990||q.s.year>2300)return null;const s={...F,...q.s};for(const k in F)if(kind(s[k])!==kind(F[k])||typeof s[k]==='number'&&!num(s[k]))return null;
+  if(!strs(s.un)||!s.log.every(l=>Array.isArray(l)&&l.length===2)||!s.off.every(o=>obj(o)&&typeof o.k==='string'&&typeof o.r==='string')||!s.shares.every(h=>obj(h)&&num(h.v)))return null;if(s.fresh!==undefined&&!strs(s.fresh)||s.ev!==undefined&&!strs(s.ev)||s.first!==undefined&&(!obj(s.first)||typeof s.first.r!=='string'))return null;return {...q,s};}
