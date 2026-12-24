@@ -15,7 +15,7 @@ English: [README](../README.md)
 python tools/publish.py --url https://snow-ridge.pages.dev
 ```
 
-結果在 `dist/ski-web/`(約 760 個檔案、524 MB)。`--url` 只用來讓分享連結帶封面圖,還不知道網址時可以省略。每次改過遊戲都要重新產生再上傳。
+結果在 `dist/ski-web/`(約 805 個檔案、573 MB)。`--url` 只用來讓分享連結帶封面圖,還不知道網址時可以省略。每次改過遊戲都要重新產生再上傳。
 
 以 Cloudflare Pages 為例(拖放上傳一次最多 1,000 個檔案、單檔 25 MB):
 1. 註冊並登入 Cloudflare,打開 https://dash.cloudflare.com/?to=/:account/pages/new/upload 。選單裡的「Upload your static files」建立的是 Worker,網址會是 `.workers.dev`,不要用那個。

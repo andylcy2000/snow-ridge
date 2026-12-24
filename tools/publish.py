@@ -6,6 +6,7 @@ import pathlib,re,shutil,sys,html
 ROOT=pathlib.Path(__file__).resolve().parent.parent;W=ROOT/'web';OUT=ROOT/'dist'/'ski-web'
 LIMIT=dict(files=1000,size=25*1024*1024)  # Cloudflare Pages, upload by drag and drop
 SKIP={'js/check.js','js/shots.js'}
+REPO=b'https://github.com/andylcy2000/snow-ridge'  # the link on the home page
 def modules():
     """every code file the game loads at the start, in the order they are met"""
     seen=[];Q=['js/boot.js','js/main.js']
@@ -23,7 +24,7 @@ def private():
     bad=re.compile(rb'[A-Za-z]:[\\/]+(?:Users|D)[\\/]|localhost|AppData|'+re.escape(pathlib.Path.home().name.encode()),re.I)
     for f in OUT.rglob('*'):
         if f.is_file() and f.suffix in('.js','.json','.html','.css','.txt') or f.name=='_headers':
-            m=bad.search(f.read_bytes())
+            m=bad.search(f.read_bytes().replace(REPO,b''))
             if m: raise SystemExit(f'{f}: {m[0]!r} should not be published')
 def main():
     url=sys.argv[sys.argv.index('--url')+1].rstrip('/') if '--url' in sys.argv else ''
