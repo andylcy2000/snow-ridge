@@ -55,7 +55,7 @@ ${SKIS}${RELIEF}
 #ifdef PARK
 varying vec2 vSl;varying float vPt;
 #endif
-varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec3 uMarb;
+varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec3 uMarb;uniform vec4 uWood;
 float rg(float g){return 1.-min(1.,abs(g-.5)*4.6);}
 // ribs and gullies: noise stretched down the fall line on each vertical face
 float ribs(float u,float y,float o,vec2 a,vec2 b){vec2 q=vec2(u,y*.30);a.y*=.30;b.y*=.30;return rg(textureGrad(tNoise,q/1900.+o,a/1900.,b/1900.).g)*.44+rg(textureGrad(tNoise,q/640.+o*2.,a/640.,b/640.).g)*.33+rg(textureGrad(tNoise,q/210.-o,a/210.,b/210.).g)*.23;}
@@ -99,7 +99,7 @@ void main(){
   // groomer passes and corduroy follow the run edge
   gro=mix(gro*(1.-gu),1.,gr);float la=textureLod(tLat,q,0.).r;if(gr>.3)la=gm.y;float px=max(fwidth(la),1e-4),crisp=1.-smoothstep(0.,.45,uCord);gro*=1.-uPow*(1.-gr);
   if(gro>.004){vec2 lg=gr>.3?vec2(grm(p+vec2(.3,0.)).y-la,grm(p+vec2(0.,.3)).y-la)/.3:vec2(textureLod(tLat,guv(p+vec2(2.,0.)),0.).r-la,textureLod(tLat,guv(p+vec2(0.,2.)),0.).r-la)*.5;float lk=length(lg); vec3 T=vec3(lg.x,0.,lg.y)/max(lk,.2); float okd=smoothstep(.6,.85,lk)*smoothstep(1.6,1.2,lk); gro*=okd;
-  if(px<1.6){float c1=gro*smoothstep(.030,.009,px); float ph=la*70.; /* how much of the corduroy is left */ float skied=max(gr,smoothstep(.50,.66,TG(p/37.+nA.rg*.3,37.).g*.6+nA.g*.45-(uCord-.45)*.62)); N+=T*sin(ph)*(.075+max(.085*gr,.075*crisp))*c1*skied; ao*=1.-.26*uFlat*c1*skied*(.5-.5*cos(ph));
+  if(px<1.6){float c1=gro*smoothstep(.030,.009,px)*(1.-.5*uSnowing);/* falling snow fills it up */ float ph=la*70.; /* how much of the corduroy is left */ float skied=max(gr,smoothstep(.50,.66,TG(p/37.+nA.rg*.3,37.).g*.6+nA.g*.45-(uCord-.45)*.62)); N+=T*sin(ph)*(.075+max(.085*gr,.075*crisp))*c1*skied; ao*=1.-.20*uFlat*c1*skied*(.5-.5*cos(ph));
   float pass=abs(fract(la/4.6)-.5)*2.; float seam=smoothstep(1.-.05-px*.35,1.,pass)*gro*smoothstep(1.6,.2,px)*skied; alb*=1.-.02*seam; N+=T*seam*.03;}}
   // loose crumbs thrown up by edges
   if(d<38.){float cl=smoothstep(.50,.72,TG(p/9.+.2,9.).g)*smoothstep(38.,8.,d);if(cl>.01){float g=TG(p/2.3,2.3).b,g1=TG((p+vec2(.012,0.))/2.3,2.3).b,g2=TG((p+vec2(0.,.012))/2.3,2.3).b;N+=vec3(smoothstep(.55,.8,g)-smoothstep(.55,.8,g1),0.,smoothstep(.55,.8,g)-smoothstep(.55,.8,g2))*cl*.18;ao*=1.-.11*uFlat*cl*(smoothstep(.46,.60,g)-smoothstep(.60,.74,g));alb*=1.+.05*uFlat*cl*smoothstep(.62,.76,g);}}
@@ -107,8 +107,8 @@ void main(){
   if(d<170.){N+=(nz(p,3.1,.42)*(.35+.65*un)+nz(wp,9.,.75)*(.20+.80*un))*nfz; if(d<45.)N+=nz(p,.93,.20)*smoothstep(45.,5.,d);}
   alb=mix(alb,alb*vec3(.90,.95,1.02),smoothstep(.55,.75,nB.g)*on*(.6-.5*uFlat));
   if(un>.02){float fw=smoothstep(${(FAR*.75).toFixed(1)},${FAR.toFixed(1)},vm);if(fw>0.)N+=nz(p,31.,1.1)*(un*(1.-m1.r)*fw);}
-  // grey weather: the eye finds no shadows, only the grain of the snow close by
-  if(uFlat>.5&&d<110.){float w=smoothstep(110.,10.,d)*(1.-.45*max(gr,crisp*gro)),g1=TG(p/3.7+.2,3.7).b-.5,g2=TG(p/1.31,1.31).b-.5,g3=d<30.?(TG(p/.47+.6,.47).b-.5)*smoothstep(30.,4.,d):0.,g4=TG(vec2(p.x*.8+p.y*.6,(p.y*.8-p.x*.6)*.42)/11.,11.).g-.5,h=g1*.40+g2*.50+g3*.70+g4*.55;ao*=1.-w*.55*max(-h,0.);alb*=1.+w*.10*max(h,0.);}
+  // grey weather: no shadows; what the eye finds is soft and wide: shallow swells and drifts, a little cooler where they are low, and hardly any grain right at the skis
+  if(uFlat>.5&&d<260.){float w=smoothstep(260.,25.,d)*(1.-.35*max(gr,crisp*gro)),g1=TG(p/5.3+.2,5.3).g-.5,g2=TG(vec2(p.x*.8+p.y*.6,(p.y*.8-p.x*.6)*.42)/19.,19.).g-.5,g3=d<14.?(TG(p/1.9,1.9).b-.5)*smoothstep(14.,2.,d):0.,h=(g1*.50+g2*1.10+g3*.16)*w;alb*=1.+vec3(.21,.18,.135)*h;}
   // player tracks
   vec2 w0=abs(p-uTrk0.xy)/uTrk0.z,w1=abs(p-uTrk1.xy)/uTrk1.z; float tk=0.;
   float dye=0.;
@@ -119,7 +119,7 @@ void main(){
   #if defined(CORE)&&!defined(PARK)
   if(uSkC[0].z+uSkC[1].z>.01&&max(abs(p.x-uSkA[0].x),abs(p.y-uSkA[0].z))<3.){float e=.022,a=skiD(p);N-=vec3(skiD(p+vec2(e,0.))-a,0.,skiD(p+vec2(0.,e))-a)/e*.80;tk=min(tk,0.)+a;}
   #endif
-  ao*=1.-clamp(-tk*(3.2+2.6*uFlat),0.,.45+.10*uFlat);
+  ao*=1.-clamp(-tk*(3.2+2.6*uFlat),0.,.45-.07*uFlat);
   tree=m1.r; ao*=1.-.42*tree*smoothstep(.1,.7,tree);
   float road=smoothstep(.35,.7,m2.r); alb=mix(alb,vec3(.50,.52,.55)*(.85+.3*nB.g),road*.8); spark*=1.-road;
   float wat=smoothstep(.45,.75,m2.g); alb=mix(alb,mix(vec3(.055,.085,.11),vec3(.40,.48,.52),uGeo),wat*(1.-uSnowing*.4)*smoothstep(.02,.0,steep-.12)); spark*=1.-wat;
@@ -151,7 +151,7 @@ void main(){
   if(abs(dye)>.02){float da=min(1.,abs(dye));alb=mix(alb,dye<0.?vec3(.74,.08,.07):vec3(.045,.20,.74),da*(.70+.26*smoothstep(.3,.7,TG(p/1.7,1.7).g)));spark*=1.-.7*da;}
   if(fx.w>.05){float pt=smoothstep(.25,.6,fx.w)*smoothstep(.10,.35,TG(p/2.1,2.1).g+.12);alb=mix(alb,vec3(.10,.30,.78),pt*.8);spark*=1.-pt;}
   float bu=m2.b; alb*=1.-.10*bu*smoothstep(.45,.7,nB.g);
-  vec3 fc=mix(vec3(.30,.27,.25),vec3(.075,.105,.085),smoothstep(.25,.7,m1.g)); fc=mix(fc,vec3(.72,.76,.82),.16+.55*smoothstep(uForestEl-250.,uForestEl+150.,vP.y));
+  vec3 fc=mix(mix(vec3(.30,.27,.25),vec3(.40,.375,.35),uWood.w),mix(vec3(.075,.105,.085),vec3(.235,.175,.12),uWood.z),smoothstep(.25,.7,clamp(m1.g,uWood.x,uWood.y))); fc=mix(fc,vec3(.72,.76,.82),.16+.55*smoothstep(uForestEl-250.,uForestEl+150.,vP.y));
   if(uGeo>.5)fc=mix(vec3(.050,.082,.040),vec3(.60,.65,.68),.20+.24*smoothstep(350.,1000.,vP.y));
   // evergreen canopy seen from afar: individual crowns with dark gaps and snow on their tops
   #ifdef GEO
@@ -171,7 +171,7 @@ void main(){
   cv.g=max(cv.g,smoothstep(5.,2.,abs(vP.y+dot(p,p)/14.8e6-LAKE))*smoothstep(.03,.008,steep)); tree*=1.-cv.g; // one big lake with a level of its own, also beyond the land cover map
   #endif
   float cn=texture2D(tNoise,p/230.).g*.45+texture2D(tNoise,p/71.).g*.35+texture2D(tNoise,p/160.+.4).b*.2; tree*=smoothstep(uForestEl+500.,uForestEl-200.,vP.y+nA.r*150.);
-  vec3 fc=mix(vec3(.21,.185,.175),vec3(.06,.085,.075),smoothstep(.35,.65,nA.r)); fc=mix(fc,vec3(.72,.76,.82),.13+.5*smoothstep(uForestEl-500.,uForestEl+100.,vP.y));
+  vec3 fc=mix(mix(vec3(.21,.185,.175),vec3(.29,.265,.25),uWood.w),mix(vec3(.06,.085,.075),vec3(.165,.125,.09),uWood.z),smoothstep(.35,.65,nA.r+(uWood.x+uWood.y-1.3)*.45)); fc=mix(fc,vec3(.72,.76,.82),.13+.5*smoothstep(uForestEl-500.,uForestEl+100.,vP.y));
   // below the snow line: bare forest and brown-green hills
   if(uGeo>.5)fc=mix(vec3(.043,.072,.036),vec3(.60,.65,.68),.03+.30*smoothstep(300.,1000.,vP.y));
   // crowns of the evergreen forest: dark gaps and lightly snowed tops
@@ -213,7 +213,7 @@ float fk=smoothstep(520.,180.,d)*mb;if(fk>.01){vec3 W=rubW(N),P=vP;P.y+=dot(p,ve
 rk=max(rk,smoothstep(1.25,1.9,steep)*(.86-.5*tree)*mb);}} alb=mix(alb,rc,rk*.94); ao*=mix(1.,.50+.50*smoothstep(.15,.75,r0),cA*.8); spark*=1.-rk;}
   #ifdef CORE
   // small dents hardly tilt the light of a grey sky
-  if(uFlat>.5)N=mix(normalize(N),normalize(vec3(-sl.x,1.,-sl.y)),.35*clamp(spark,0.,1.));
+  if(uFlat>.5)N=mix(normalize(N),normalize(vec3(-sl.x,1.,-sl.y)),.12*clamp(spark,0.,1.));
   #endif
   N=normalize(N); float ndl=dot(N,uSunDir);
   vec3 c=lit(alb,N,vP,sh,.10,ao);
@@ -236,7 +236,7 @@ rk=max(rk,smoothstep(1.25,1.9,steep)*(.86-.5*tree)*mb);}} alb=mix(alb,rc,rk*.94)
   #ifdef CORE
   // contour lines every 3 m while their key is held; every fifth is heavier. Widths are in pixels
   if(uCtr>.001&&d<460.){
-  #if defined(PARK)||defined(GEO)
+  #if defined(PARK)||defined(GEO)||defined(MARB)
   float e3=vP.y/3.; // the ground of the warm mountains (GEO) leaves no texture unit for the height map (16 at most)
   #else
   float e3=hCubic(p)/3.;

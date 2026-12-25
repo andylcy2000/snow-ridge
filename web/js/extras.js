@@ -1,7 +1,8 @@
 // The people at the lifts: many figures for little work. A figure is posed once, its skin is worked out for good, and then it is drawn as often as needed;
 // the card itself lets them shift their weight, step and breathe. Colours of clothes come with each figure.
 import * as THREE from 'three';
-import {Rider,SUITS,BODY} from './rider.js';
+import {Rider,SUITS,BODY,BODY2} from './rider.js';
+import {share} from './wear.js';
 import {MB,lightVP} from './mb.js';
 import {COMMON,mat} from './glsl.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),E3=(x,y=0,z=0)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z,'YXZ'));
@@ -36,31 +37,31 @@ export const EYE={1:[0,2.20,-.50],2:[-.40,2.62,1.72]};
 // ---------- skin worked out for one pose
 const TOOLC=[[.62,.10,.09],[.80,.80,.78],[.50,.52,.55],[.45,.33,.20],[.16,.30,.52]];
 function bake(name,lod){const [gear,fn,kit]=POSES[name],r=new Rider(gear,0,lod);r.root.position.set(0,0,0);r.root.quaternion.identity();fn(r);r.root.position.set(0,0,0);r.root.quaternion.identity();r.root.updateMatrixWorld(true);
-  const g=r.parts.body.geometry.attributes,n=g.position.count,B=r.u.uB.value.map(m=>m.elements),P=[],N=[],R=[],P0=[],N0=[],I=[];
-  for(let i=0;i<n;i++){const x=g.position.getX(i),y=g.position.getY(i),z=g.position.getZ(i),a=g.normal.getX(i),b=g.normal.getY(i),c=g.normal.getZ(i);let X=0,Y=0,Z=0,A=0,D=0,C=0;for(let k=0;k<4;k++){const w=g.aW.array[i*4+k];if(!w)continue;const m=B[g.aB.array[i*4+k]];X+=w*(m[0]*x+m[4]*y+m[8]*z+m[12]);Y+=w*(m[1]*x+m[5]*y+m[9]*z+m[13]);Z+=w*(m[2]*x+m[6]*y+m[10]*z+m[14]);A+=w*(m[0]*a+m[4]*b+m[8]*c);D+=w*(m[1]*a+m[5]*b+m[9]*c);C+=w*(m[2]*a+m[6]*b+m[10]*c);}
-    const l=Math.hypot(A,D,C)||1;P.push(X,Y,Z);N.push(A/l,D/l,C/l);R.push(g.aR.array[i]);P0.push(x,y,z);N0.push(a,b,c);}
+  const g=r.parts.body.geometry.attributes,n=g.position.count,B=r.u.uB.value.map(m=>m.elements),P=[],N=[],R=[],P0=[],N0=[],AO=[],I=[],nw=r.parts.body.geometry.wear,fx=r.u.uFx.value.toArray();
+  for(let i=0;i<n;i++){let x=g.position.getX(i),y=g.position.getY(i),z=g.position.getZ(i),a=g.normal.getX(i),b=g.normal.getY(i),c=g.normal.getZ(i),bx=x,by=y,bz=z,ao=1;if(nw){bx=g.aC.getX(i);by=g.aC.getY(i);bz=g.aC.getZ(i);const k=share(g.aR.array[i],bx,by,fx),m=(p,q)=>p+(q-p)*k;ao=m(g.aO.getX(i),g.aO.getY(i));if(k){x=m(x,g.aD.getX(i));y=m(y,g.aD.getY(i));z=m(z,g.aD.getZ(i));a=m(a,g.aN1.getX(i));b=m(b,g.aN1.getY(i));c=m(c,g.aN1.getZ(i));}}let X=0,Y=0,Z=0,A=0,D=0,C=0;for(let k=0;k<4;k++){const w=g.aW.array[i*4+k];if(!w)continue;const m=B[g.aB.array[i*4+k]];X+=w*(m[0]*x+m[4]*y+m[8]*z+m[12]);Y+=w*(m[1]*x+m[5]*y+m[9]*z+m[13]);Z+=w*(m[2]*x+m[6]*y+m[10]*z+m[14]);A+=w*(m[0]*a+m[4]*b+m[8]*c);D+=w*(m[1]*a+m[5]*b+m[9]*c);C+=w*(m[2]*a+m[6]*b+m[10]*c);}
+    const l=Math.hypot(A,D,C)||1;P.push(X,Y,Z);N.push(A/l,D/l,C/l);R.push(g.aR.array[i]);P0.push(bx,by,bz);N0.push(a,b,c);AO.push(ao);}
   I.push(...r.parts.body.geometry.index.array);
   // skis, poles, boards and tools: their colour travels where the bind position of the cloth would be. Colours of the first suit become numbers of the clothes
   const add=(q,M)=>{const o=P.length/3,v=V(),nm=new THREE.Matrix3().getNormalMatrix(M);for(let i=0;i<q.position.count;i++){v.fromBufferAttribute(q.position,i).applyMatrix4(M);P.push(v.x,v.y,v.z);v.fromBufferAttribute(q.normal,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);R.push(9);P0.push(q.color.getX(i),q.color.getY(i),q.color.getZ(i));N0.push(0,1,0);}return o;};
   for(const k of['skL','skR','poL','poR','bd']){const m=r.parts[k];if(!m||!m.visible)continue;const o=add(m.geometry.attributes,m.matrixWorld);for(const i of m.geometry.index.array)I.push(i+o);}
   if(kit){const L=[];kit(L);const b=new MB();for(const q of L)q.k==='box'?b.box(...q.a,...q.s,TOOLC[q.c],0,0):b.cyl(V(...q.a),V(...q.e),q.r,q.r,TOOLC[q.c],6);const h=b.geo(),o=add(h.attributes,new THREE.Matrix4());for(const i of h.index.array)I.push(i+o);}
   for(const [a] of r.pairs)if(a!==r.parts.body)a.geometry.dispose();r.mat.dispose();r.sm.dispose();r.bm.dispose();r.bsm.dispose();
-  const G=new THREE.BufferGeometry(),n8=a=>{const m=a.length/3,o=new Int8Array(m*4);for(let i=0;i<m;i++)for(let k=0;k<3;k++)o[i*4+k]=Math.round(Math.max(-1,Math.min(1,a[i*3+k]))*127);return new THREE.BufferAttribute(o,4,true);};G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));G.setAttribute('normal',n8(N));G.setAttribute('aR',new THREE.BufferAttribute(new Uint8Array(R),1));G.setAttribute('aP0',new THREE.BufferAttribute(new Float32Array(P0),3));G.setAttribute('aN0',n8(N0));G.setIndex(I);return G;}
-const VS=sh=>/*glsl*/`${COMMON}attribute float aR;attribute vec3 aP0,aN0;attribute vec4 aS;uniform mat4 uLVP;uniform vec3 uCol[${COL.length*5}];uniform float uMode;varying vec3 vP,vN,vB,vM;varying float vR,vH,vF;varying vec3 cJ,cK,cL,cH,cG;
+  const G=new THREE.BufferGeometry(),n8=a=>{const m=a.length/3,o=new Int8Array(m*4);for(let i=0;i<m;i++)for(let k=0;k<3;k++)o[i*4+k]=Math.round(Math.max(-1,Math.min(1,a[i*3+k]))*127);return new THREE.BufferAttribute(o,4,true);};G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));G.setAttribute('normal',n8(N));G.setAttribute('aR',new THREE.BufferAttribute(new Uint8Array(R),1));G.setAttribute('aP0',new THREE.BufferAttribute(new Float32Array(P0),3));const n0=n8(N0);for(let i=0;i<n0.count;i++)n0.array[i*4+3]=Math.round(Math.max(0,Math.min(1,AO[i]??1))*127);G.setAttribute('aN0',n0);G.wear=nw;G.setIndex(I);return G;}
+const VS=sh=>/*glsl*/`${COMMON}attribute float aR;attribute vec3 aP0;attribute vec4 aN0;attribute vec4 aS;uniform mat4 uLVP;uniform vec3 uCol[${COL.length*5}];uniform float uMode;varying vec3 vP,vN,vB,vM;varying float vR,vH,vF,vA;varying vec3 cJ,cK,cL,cH,cG;
 void main(){float wz=fract(aS.z*.5)*2.;vF=step(1.99,aS.z)*.32;vec3 p=position,n=normal;float t=uTime,ph=aS.y*6.283,h=max(p.y-.15,0.),leg=1.-smoothstep(.74,.90,p.y);
 // steps: the legs swing about the hips, the arms a little against them
-if(aS.w>.001&&aR<9.){float s=sign(aP0.x),a=sin(t*7.5+ph)*s*aS.w*.42*leg,c=cos(a),q=sin(a),y=p.y-.86;float z=p.z;p.y=.86+y*c-z*q*.0;p.z=z*c-y*q;p.y+=max(0.,-cos(t*7.5+ph)*s)*.05*aS.w*(1.-smoothstep(.0,.4,p.y))+.015*aS.w*abs(sin(t*7.5+ph));}
+if(aS.w>.001&&aR!=9.){float s=sign(aP0.x),a=sin(t*7.5+ph)*s*aS.w*.42*leg,c=cos(a),q=sin(a),y=p.y-.86;float z=p.z;p.y=.86+y*c-z*q*.0;p.z=z*c-y*q;p.y+=max(0.,-cos(t*7.5+ph)*s)*.05*aS.w*(1.-smoothstep(.0,.4,p.y))+.015*aS.w*abs(sin(t*7.5+ph));}
 // weight from one leg to the other, breath
 p.x+=(.013*sin(t*.63+ph)+.006*sin(t*1.7+ph*2.))*h*wz;p.z+=.009*sin(t*.47+ph*1.7)*h*wz;
 // beckoning with the raised right arm
-if(uMode>1.5&&aP0.x<-.30&&aR<9.){float a=.35*sin(t*4.2+ph)*step(.0,sin(t*.5+ph)+.45);vec2 d=vec2(p.x+.26,p.y-1.18);float w=smoothstep(.0,.12,length(d))*smoothstep(-.42,-.50,aP0.x);p.x=-.26+d.x*cos(a*w)-d.y*sin(a*w);p.y=1.18+d.x*sin(a*w)+d.y*cos(a*w);}
-mat4 M=modelMatrix*instanceMatrix;vec4 w=M*vec4(p,1.);vP=w.xyz;vN=normalize(mat3(M)*n);vB=aP0;vM=aN0;vR=aR;vH=0.;int k=int(aS.x+.5)*5;cJ=uCol[k];cK=uCol[k+1];cL=uCol[k+2];cH=uCol[k+3];cG=uCol[k+4];gl_Position=${sh?'uLVP*w':'projectionMatrix*viewMatrix*w'};}`;
+if(uMode>1.5&&aP0.x<-.30&&aR!=9.){float a=.35*sin(t*4.2+ph)*step(.0,sin(t*.5+ph)+.45);vec2 d=vec2(p.x+.26,p.y-1.18);float w=smoothstep(.0,.12,length(d))*smoothstep(-.42,-.50,aP0.x);p.x=-.26+d.x*cos(a*w)-d.y*sin(a*w);p.y=1.18+d.x*sin(a*w)+d.y*cos(a*w);}
+mat4 M=modelMatrix*instanceMatrix;vec4 w=M*vec4(p,1.);vP=w.xyz;vN=normalize(mat3(M)*n);vB=aP0;vM=aN0.xyz;vA=aN0.w;vR=aR;vH=0.;int k=int(aS.x+.5)*5;cJ=uCol[k];cK=uCol[k+1];cL=uCol[k+2];cH=uCol[k+3];cG=uCol[k+4];gl_Position=${sh?'uLVP*w':'projectionMatrix*viewMatrix*w'};}`;
 const N_=48,FAR=170,NEAR=17;
 export class Extras{
   constructor(E){this.E=E;this.M=new Map();this.cv={value:COL.flatMap(c=>[c.j,c.j2,c.p,c.h,c.g].map(h=>V(...hex(h))))};this.n=0;this.o=V();this.m=new THREE.Matrix4();this.at=[];}
   // the drawing set of one pose, made when it is first needed
-  set(name,lod){const k=name+lod;let s=this.M.get(k);if(s)return s;const G=bake(name,lod),bd=POSES[name][0]==='board'?1:0,u={uCol:this.cv,uMode:{value:POSES[name][3]},uBoard:{value:bd},uLVP:lightVP};
-    const frag=BODY.replace('uniform vec3 cJ,cK,cL,cH,cG;','varying vec3 cJ,cK,cL,cH,cG;varying float vF;').replace('gl_FragColor=vec4(fog(c,vP),1.);}','c+=a*vF;gl_FragColor=vec4(fog(c,vP),1.);}').replace('if(vR<.5){cloth=1.;a=cL;','if(vR>8.5){a=vB;gl=.4;pw=60.;}else if(vR<.5){cloth=1.;a=cL;');
+  set(name,lod){const k=name+lod;let s=this.M.get(k);if(s)return s;const G=bake(name,lod),bd=POSES[name][0]==='board'?1:0,u={uCol:this.cv,uMode:{value:POSES[name][3]},uBoard:{value:bd},uPack:{value:1},uLVP:lightVP};
+    const frag=(G.wear?BODY2:BODY).replace('uniform vec3 cJ,cK,cL,cH,cG;','varying vec3 cJ,cK,cL,cH,cG;varying float vF;').replace('gl_FragColor=vec4(fog(c,vP),1.);}','c+=a*vF;gl_FragColor=vec4(fog(c,vP),1.);}').replace('if(vR<.5){cloth=1.;a=cL;','if(vR>8.5&&vR<9.5){a=vB;gl=.4;pw=60.;}else if(vR<.5){cloth=1.;a=cL;');
     const m=mat({vertexShader:VS(0),fragmentShader:frag,uniforms:u,side:THREE.DoubleSide}),q=mat({vertexShader:VS(1),fragmentShader:'void main(){gl_FragColor=vec4(1.);}',uniforms:u,side:THREE.DoubleSide,colorWrite:false});
     const a=new THREE.InstancedMesh(G,m,N_),b=new THREE.InstancedMesh(G,q,N_);b.instanceMatrix=a.instanceMatrix;a.instanceMatrix.setUsage(THREE.DynamicDrawUsage);const S=new THREE.InstancedBufferAttribute(new Float32Array(N_*4),4);S.setUsage(THREE.DynamicDrawUsage);G.setAttribute('aS',S);for(const o of[a,b]){o.frustumCulled=false;o.count=0;o.visible=false;o.matrixAutoUpdate=false;}this.E.near.add(a);this.E.sh.add(b);s={a,b,S,n:0};this.M.set(k,s);return s;}
   begin(cam){this.cam=cam;this.at.length=0;for(const s of this.M.values())s.n=0;}

@@ -79,17 +79,17 @@ export const SIDE=[
 // ---------- story events. scene = list of [set, who, lines]; ask = choices
 const A=(...l)=>l,me='me',gp='gp';
 const EV={};
-EV.open=[['living','gp me',A([gp,Tr('來,你看這張舊報紙。')],[me,Tr('這是哪裡?怎麼有這麼多雪?')],[gp,Tr('合歡山,在我們台灣。以前那上面有滑雪場,還有纜車。')])],
+EV.open=[['living','gp me',A([gp,Tr('來,你看這張舊報紙。')],[me,Tr('這是哪裡?怎麼有這麼多雪?')],[gp,Tr('合歡山,在我們台灣。以前那上面有滑雪場,還有纜車。')]),'paper'],
  ['paper','hehuan',A(['',Tr('報紙上的照片裡,一群年輕人踩著木製雪板,站在合歡山的雪坡上。')],[gp,Tr('我年輕當兵的時候,就在這裡做過雪地訓練。早上起來,棉被外面全是霜。')])],
- ['living','gp me badge',A([me,Tr('那現在還可以去滑嗎?')],[gp,Tr('雪越來越少,早就關了。這枚徽章是那時候發的,先借你保管。')],[gp,Tr('等哪一天雪回來了,你再替我去滑一趟。')])]];
+ ['living','gp me badge',A([me,Tr('那現在還可以去滑嗎?')],[gp,Tr('雪越來越少,早就關了。這枚徽章是那時候發的,先借你保管。')],[gp,Tr('等哪一天雪回來了,你再替我去滑一趟。')]),'badge']];
 EV.trip=(g)=>[['plane','me dad',A(['',Tr('1999 年冬天,家裡決定帶你去日本,參加一場兒童滑雪測試。')],['dad',Tr('三條雪道,由簡單到難。滑成怎樣都沒關係,別受傷就好。')])],['slope','me coach',A(['coach',Tr`歡迎來到${g.rn(g.s.first.r)}。雙板或單板都可以,選你習慣的就好。`],['coach',Tr('我會從頭看到尾,滑完再告訴你結果。')])]];
-EV.after={ath:[['lodge','me coach',A(['coach',Tr('我帶過很多孩子,第一次就能這樣滑的不多。')],['coach',Tr('明年冬天過來跟培訓隊一起練吧,我會跟你的家人說。')],[me,Tr('爺爺知道了一定會很高興。')])],['living','gp me badge',A([gp,Tr('真的?選上了?')],[gp,Tr('那徽章你先別還我,帶著去練。')])]],
- train:[['lodge','me coach',A(['coach',Tr('基礎還可以,轉彎太急了。')],['coach',Tr('想進步就多滑。這裡的雪季很長,有空就來。')],[me,Tr('我會再來的。')])],['living','gp me badge',A([gp,Tr('沒選上也沒關係,我當年第一天摔了三十幾次。')],[me,Tr('那我只摔了幾次而已。')])]],
- staff:[['lodge','me coach',A(['coach',Tr('今天的雪對你來說太難了。')],['coach',Tr('不過你收雪具收得比誰都仔細。要不要先在雪場幫忙?')],[me,Tr('我可以每天看到雪嗎?')],['coach',Tr('每天都看得到。')])],['living','gp me badge',A([gp,Tr('雪場不是只有滑雪的人,壓雪的、救人的,少一個都開不成。')])]]};
+EV.after={ath:[['lodge','me coach',A(['coach',Tr('我帶過很多孩子,第一次就能這樣滑的不多。')],['coach',Tr('明年冬天過來跟培訓隊一起練吧,我會跟你的家人說。')],[me,Tr('爺爺知道了一定會很高興。')]),'lodge'],['living','gp me badge',A([gp,Tr('真的?選上了?')],[gp,Tr('那徽章你先別還我,帶著去練。')]),'after:ath']],
+ train:[['lodge','me coach',A(['coach',Tr('基礎還可以,轉彎太急了。')],['coach',Tr('想進步就多滑。這裡的雪季很長,有空就來。')],[me,Tr('我會再來的。')]),'lodge'],['living','gp me badge',A([gp,Tr('沒選上也沒關係,我當年第一天摔了三十幾次。')],[me,Tr('那我只摔了幾次而已。')]),'after:train']],
+ staff:[['lodge','me coach',A(['coach',Tr('今天的雪對你來說太難了。')],['coach',Tr('不過你收雪具收得比誰都仔細。要不要先在雪場幫忙?')],[me,Tr('我可以每天看到雪嗎?')],['coach',Tr('每天都看得到。')]),'lodge'],['living','gp me badge',A([gp,Tr('雪場不是只有滑雪的人,壓雪的、救人的,少一個都開不成。')]),'after:staff']]};
 const to=(c,t)=>(s,g)=>{s.car=c;g.log(t);};
 EV.list=[
  // fixed points
- {id:'gpill',now:(s,a,g)=>s.gp==='alive'&&a>=21&&(a>=24||g.r()<.4),do:(s,g)=>{s.gp='gone';g.log(Tr('爺爺過世了。他把合歡山的雪訓徽章留給你'));},scene:g=>[['ward','gp me',A([gp,Tr('最近又滑了哪座山?')],[me,Tr`${g.rn(g.s.un[g.s.un.length-1]||'naeba')}。那邊的雪好乾,踩下去沒有聲音。`],[gp,Tr('合歡山的雪比較濕,滑起來很重。可是站在上面,看得到自己家的方向。')])],['empty','badge',A(['',Tr('那年春天,爺爺走了。')],['',Tr('舊報紙折得整整齊齊,上面壓著那枚徽章,旁邊有一張紙條。')],[gp,Tr('雪回來的時候,替我去滑一趟。')])]]},
+ {id:'gpill',now:(s,a,g)=>s.gp==='alive'&&a>=21&&(a>=24||g.r()<.4),do:(s,g)=>{s.gp='gone';g.log(Tr('爺爺過世了。他把合歡山的雪訓徽章留給你'));},scene:g=>[['ward','gp me',A([gp,Tr('最近又滑了哪座山?')],[me,Tr`${g.rn(g.s.un[g.s.un.length-1]||'naeba')}。那邊的雪好乾,踩下去沒有聲音。`],[gp,Tr('合歡山的雪比較濕,滑起來很重。可是站在上面,看得到自己家的方向。')]),'ward'],['empty','badge',A(['',Tr('那年春天,爺爺走了。')],['',Tr('舊報紙折得整整齊齊,上面壓著那枚徽章,旁邊有一張紙條。')],[gp,Tr('雪回來的時候,替我去滑一趟。')]),'empty']]},
  {id:'cold',now:s=>s.year===2016,do:(s,g)=>{g.unlock('yangming');g.log(Tr('大寒流來襲,陽明山下雪'));},scene:g=>[['tv','',A(['',Tr('2016 年 1 月,強烈寒流籠罩台灣,平地氣溫降到四度以下。')],['news',Tr('陽明山出現多年難得一見的積雪,上山的道路已經塞滿車輛,有民眾受困。')])],['yangming','me',A(['',Tr('你從沒想過,會在台北的山上看到雪。')],[me,Tr('他們需要會在雪地上移動的人。我去。')])]]},
  ...[2010,2018,2022,2026,2030].map(y=>({id:'games'+y,now:(s,a)=>s.year===y&&s.car==='ath'&&s.oly<4&&a>=18,do:(s,g)=>{g.unlock(HOSTS[y]);g.log(Tr`入選 ${y} 年冬季奧運代表隊`);},scene:g=>[['stadium','me coach',A(['',Tr`${y} 年冬季奧運,${g.rn(HOSTS[y])}。`],['coach',Tr('名單出來了,有你。')],[me,g.s.oly?Tr('又回到這個舞台了。'):Tr('我把徽章縫在外套裡面了。')])]]})),
  {id:'retire',now:(s,a)=>s.car==='ath'&&(s.oly>=4||a>=41),ask:g=>[[Tr('留在雪道上,當教練'),s=>{s.car='coach';g.log(Tr('退役,成為教練'));}],[Tr('開一間雪具店'),s=>{s.car='shop';g.log(Tr('退役,開了雪具店'));}]],scene:()=>[['podium','me coach',A(['',Tr('最後一場比賽結束後,你在終點多站了一會兒。')],['coach',Tr('膝蓋還好嗎?')],[me,Tr('下樓梯的時候會提醒我。是時候把位子讓給年輕人了。')])]]},
@@ -117,7 +117,7 @@ EV.list=[
  {id:'sponsor',car:['ath','shop','coach'],a:[18,55],w:s=>s.fame>22?1:.3,do:(s,g)=>{s.money+=110;g.log(Tr('簽下雪具品牌贊助'));},scene:()=>[['office','me boss',A(['boss',Tr('我們不找最快的人,找摔倒還會自己站起來的人。')],[me,Tr('那我應該合格。')])]]},
  {id:'thief',car:['shop'],a:[24,64],w:.5,do:(s,g)=>{s.money=Math.max(0,s.money-50);g.log(Tr('店裡的雪板被偷'));},scene:()=>[['shop','me',A(['',Tr('早上開門,牆上少了六副雪板。')],[me,Tr('起碼他們挑的是舊款。')])]]},
  {id:'partner',a:[32,64],w:(s,a)=>s.shares.length>=3||s.money<350?0:.7+s.fame*.016+(a>44?1.1:0),ask:g=>{const s=g.s,k=g.where(null,.6),v=p=>Math.round(s.money*p/10)*10,buy=p=>()=>{const x=v(p);s.money-=x;s.shares.push({k,v:Math.round(x*1.15),y:s.year});g.unlock(k);g.log(Tr`投資 ${money(x)},成為${g.rn(k)}的股東`);};return [[Tr`投入 ${money(v(.6))},買下較多股份`,buy(.6)],[Tr`投入 ${money(v(.3))},先試試看`,buy(.3)],[Tr('婉拒,專心做現在的工作'),()=>g.log(Tr('婉拒了入股邀請'))]];},scene:()=>[['office','me tycoon',A(['tycoon',Tr('我有錢,可是我不懂雪。董事會裡沒有一個人壓過雪道。')],['tycoon',Tr('你出一部分,我出大部分。每年的分紅照股份算。')])]]}];
-EV.ending={id:'ending',end:1,do:(s,g)=>{s.un.push('hehuan');g.log(Tr('合歡山滑雪場重新開幕'));},scene:g=>[['letter','gov',A(['',Tr`${g.s.year} 年冬天,你收到一封從台灣寄來的信。`],['gov',Tr('合歡山的積雪已穩定多年。我們希望重新開設滑雪場,誠摯邀請您回來主持。')])],['living2','me grandkid badge',A(['grandkid',Tr('爺爺的爺爺,真的在那裡滑過雪嗎?')],[me,Tr('他說雪很重,可是看得到家的方向。')],[me,Tr('走吧,我們去看看。')])],['gate','me grandkid',A(['',Tr('武嶺的風和當年一樣冷。新的纜車塔架旁邊,留著舊纜車站的水泥牆。')],['',Tr('你從外套內側拿出那枚徽章,別在胸前。')],[me,Tr('爺爺,我替你來滑這一趟。')])]]};
+EV.ending={id:'ending',end:1,do:(s,g)=>{s.un.push('hehuan');g.log(Tr('合歡山滑雪場重新開幕'));},scene:g=>[['letter','gov',A(['',Tr`${g.s.year} 年冬天,你收到一封從台灣寄來的信。`],['gov',Tr('合歡山的積雪已穩定多年。我們希望重新開設滑雪場,誠摯邀請您回來主持。')])],['living2','me grandkid badge',A(['grandkid',Tr('爺爺的爺爺,真的在那裡滑過雪嗎?')],[me,Tr('他說雪很重,可是看得到家的方向。')],[me,Tr('走吧,我們去看看。')]),'hero'],['gate','me grandkid',A(['',Tr('武嶺的風和當年一樣冷。新的纜車塔架旁邊,留著舊纜車站的水泥牆。')],['',Tr('你從外套內側拿出那枚徽章,別在胸前。')],[me,Tr('爺爺,我替你來滑這一趟。')])]]};
 EV.credits=g=>[['gate2','me grandkid',A(['',Tr('滑到坡底,你回頭看了一眼。雪面上只有一道痕跡,旁邊很快又多了一道小的。')],['grandkid',Tr('可以再滑一次嗎?')],[me,Tr('當然,今天才剛開幕。')])],['paper','reopen',A(['',Tr('隔天的報紙上,是合歡山的雪坡,和一群笑著的人。')],['',Tr('有人把它折好,收進抽屜裡,留給下一個孩子。')])]];
 export {EV};
 // a whole life with a player of a given ability, for checking the balance: resolves to the ending year and the assets

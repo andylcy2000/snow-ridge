@@ -1,6 +1,7 @@
 // One continuous clothed body: sculpted as a signed distance field in a bind pose, meshed once, then skinned to 17 bones.
 // Bind space: ankle joints at y=0, metres, +x = the rider's left, +z = forward.
 import * as THREE from 'three';
+import {wear} from './wear.js';
 export const J={hipX:.092,hipY:.83,knee:.43,pelvis:.865,spine:.965,chest:1.135,neck:1.50,shX:.182,shY:1.392,ua:.285,fa:.25,arm:[.77,-.638],spl:.16};
 const out=y=>J.spl*Math.max(0,J.hipY-y);export const footX=J.hipX+J.spl*J.hipY,kneeX=J.hipX+J.spl*(J.hipY-J.knee); // legs stand apart in the bind pose
 export const BONES=['pelvis','spine','chest','head','thL','shL','ftL','thR','shR','ftR','uaL','faL','haL','uaR','faR','haR'];
@@ -49,12 +50,14 @@ function nets(f,lo,hi,c,out,paint){const nx=Math.ceil((hi[0]-lo[0])/c)+1,ny=Math
   for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const b=I(i,j,k),s=F[b]<0;if(s!==F[b+1]<0)quad(id[b-nx-nx*ny],id[b-nx*ny],id[b],id[b-nx],!s);if(s!==F[b+nx]<0)quad(id[b-1-nx*ny],id[b-1],id[b],id[b-nx*ny],!s);if(s!==F[b+nx*ny]<0)quad(id[b-1-nx],id[b-nx],id[b],id[b-1],!s);}}
 const seg=(x,y,z,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],t=cl(((x-a[0])*dx+(y-a[1])*dy+(z-a[2])*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t,z-a[2]-dz*t);};
 const cache={};
-export function bodyGeo(gear,lod=1,slim=false){const key=gear+lod+slim;if(cache[key])return cache[key];const out={p:[],n:[],i:[],r:[],b:[],w:[]},T=new Float32Array(16),push=(r,L)=>{L.sort((a,b)=>b[1]-a[1]);let s=0;for(let k=0;k<4;k++)s+=L[k]?.[1]||0;for(let k=0;k<4;k++){out.b.push(L[k]?.[0]||0);out.w.push((L[k]?.[1]||0)/s);}out.r.push(r);};
-  const [ax,ay]=J.arm,sh=[J.shX,J.shY,0],el=[J.shX+ax*J.ua,J.shY+ay*J.ua,0],wr=[el[0]+ax*J.fa,el[1]+ay*J.fa,0];
-  const wt=(x,y,z,jk)=>{const s=x>=0?'L':'R',X=Math.abs(x),L=[],add=(b,d,k)=>{const w=Math.exp(-d/k);if(w>1e-4)L.push([BI[b],w]);};
+// how much every bone moves a point of the clothes (jk: jacket, else trousers)
+const [ax,ay]=J.arm,sh=[J.shX,J.shY,0];
+export const wt=(x,y,z,jk)=>{const s=x>=0?'L':'R',X=Math.abs(x),L=[],add=(b,d,k)=>{const w=Math.exp(-d/k);if(w>1e-4)L.push([BI[b],w]);};
     if(jk){const t=(X-sh[0])*ax+(y-sh[1])*ay,u=(X-sh[0])*-ay+(y-sh[1])*ax,arm=ss(-.075,.070,t)*ss(-.135,-.085,u);const f=ss(J.ua-.055,J.ua+.055,t);if(arm>0){L.push([BI['ua'+s],arm*(1-f)],[BI['fa'+s],arm*f]);}const q=1-arm;if(q>0){const c=ss(1.02,1.20,y),p=1-ss(.88,1.03,y);const h=ss(.70,.91,y+.02*ss(.02,-.06,z)),m=ss(-.075,.075,x),own=s==='L'?m:1-m,o=s==='L'?'R':'L';L.push([BI.chest,q*c*(1-p)],[BI.spine,q*(1-c)*(1-p)],[BI.pelvis,q*p*h],[BI['th'+s],q*p*(1-h)*own],[BI['th'+o],q*p*(1-h)*(1-own)]);}}
-    else{const k=ss(J.knee-.075,J.knee+.075,y),h=ss(.74,.90,y+.02*ss(.02,-.06,z)),mid=ss(-.035,.035,x),o=s==='L'?'R':'L';const inn=ss(.66,.78,y);const own=1-inn*(s==='L'?1-mid:mid)*.999;L.push([BI['sh'+s],(1-k)],[BI['th'+s],k*(1-h)*own],[BI['th'+o],k*(1-h)*(1-own)],[BI.pelvis,k*h]);}
+    // trousers: above the crotch exactly as the jacket over them, so that neither slips through the other
+    else{const up=ss(.70,.79,y),k=ss(J.knee-.075,J.knee+.075,y),h=ss(.70,.91,y+.02*ss(.02,-.06,z))*up,m=ss(-.075,.075,x),c=ss(1.02,1.20,y),p=1-ss(.88,1.03,y),a=m*up+(x>=0?1:0)*(1-up),q=p*(1-h)*k;L.push([BI['sh'+s],1-k],[BI.thL,q*a],[BI.thR,q*(1-a)],[BI.pelvis,p*h],[BI.spine,(1-c)*(1-p)],[BI.chest,c*(1-p)]);}
     return L.filter(q=>q[1]>1e-4);};
+export function bodyGeo(gear,lod=1,slim=false){const key=gear+lod+slim;if(cache[key])return cache[key];const nw=wear(gear,lod,slim);if(nw)return cache[key]=nw;const out={p:[],n:[],i:[],r:[],b:[],w:[]},T=new Float32Array(16),push=(r,L)=>{L.sort((a,b)=>b[1]-a[1]);let s=0;for(let k=0;k<4;k++)s+=L[k]?.[1]||0;for(let k=0;k<4;k++){out.b.push(L[k]?.[0]||0);out.w.push((L[k]?.[1]||0)/s);}out.r.push(r);};
   const c=Math.max(1,lod);let g=(f,lo,hi,s,pt)=>nets(f,lo,hi,s*(s<.0125?Math.min(c,3.3):c),out,pt);/* small parts keep their shape in the coarse bodies */
   g(pants,[-.36,.02,-.20],[.36,1.03,.18],.0125,(x,y,z)=>push(0,wt(x,y,z,false)));g(jacket,[-.68,.70,-.24],[.68,1.60,.20],.0125,(x,y,z)=>push(1,wt(x,y,z,true)));
   if(!slim)g(pack,[-.16,.98,-.34],[.16,1.45,-.11],.011,(x,y,z)=>{const c=ss(1.0,1.25,y);push(2,[[BI.chest,c],[BI.spine,1-c]].filter(q=>q[1]>1e-4));});for(const [f,r] of HEAD)g(f,[-.15,-.20,-.17],[.15,.17,.17],r===5||r===4?.006:.0075,()=>push(r,[[BI.head,1]]));

@@ -19,7 +19,7 @@ void main(){gX=vec3(uTx,0.,0.);gY=vec3(0.,0.,uTx);vec2 p=vW,q=guv(p);float d=uD;
  float la=textureLod(tLat,q,0.).r,lk=length(vec2(textureLod(tLat,guv(p+vec2(2.,0.)),0.).r-la,textureLod(tLat,guv(p+vec2(0.,2.)),0.).r-la)*.5),gro=on*(1.-m1.a)*(1.-m1.b*.8)*(1.-smoothstep(.04,.16,ft))*smoothstep(.6,.85,lk)*smoothstep(1.6,1.2,lk)*(1.-uPow),crisp=1.-smoothstep(0.,.45,uCord);
  float skied=smoothstep(.50,.66,texture2D(tNoise,p/37.+nA.rg*.3).g*.6+nA.g*.45-(uCord-.45)*.62);
  float cf=smoothstep(420.,60.,d)*mix(mix(.65,1.,skied),1.15,un)*(1.-.6*road0)*(1.-.62*crisp*gro)*(1.+on*(.85*max(0.,uCord-.45)-.75*uPow*(1.-uCord))),tone=1.;
- if(cf>.001){float c=max(.10+d*.0016,uTx*.75),a=chop(p);G+=vec2(a-chop(p+vec2(c,0.)),a-chop(p+vec2(0.,c)))/c*cf*1.25;ao*=1.-(.20-.09*uFlat)*cf*smoothstep(.02,-.07,a);tone*=1.+.035*(1.-uFlat)*cf*smoothstep(0.,.08,a);}
+ if(cf>.001){float c=max(.10+d*.0016,uTx*.75),a=chop(p);G+=vec2(a-chop(p+vec2(c,0.)),a-chop(p+vec2(0.,c)))/c*cf*1.25;ao*=1.-(.20-.09*uFlat)*cf*smoothstep(.10,-.26,a);tone*=1.+.035*(1.-uFlat)*cf*smoothstep(0.,.08,a);}
  G+=nz(p,64.,1.0).xz*(.35+.65*un)*smoothstep(900.,200.,d)+(nz(p,7.,.55).xz+nz(p,31.,1.1).xz*(1.-m1.r))*un;
  vec2 wp=vec2(p.x*.42+p.y*.91,(-p.x*.91+p.y*.42)*.30);tone*=mix(.955+.09*smoothstep(.3,.7,texture2D(tNoise,wp/21.).g),1.,.72*uFlat);
  gl_FragColor=vec4(G,ao,tone);}`;

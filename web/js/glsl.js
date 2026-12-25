@@ -2,13 +2,13 @@
 import * as THREE from 'three';
 const v3=(x=0,y=0,z=0)=>({value:new THREE.Vector3(x,y,z)}), f=v=>({value:v});
 export const U={
-  uTime:f(0),uCam:v3(),uSunDir:v3(0,1,0),uSunCol:v3(1,1,1),uZen:v3(.2,.4,.8),uHor:v3(.7,.8,.9),uGlow:v3(1,.9,.7),uBounce:v3(.3,.3,.35),
+  uTime:f(0),uCam:v3(),uSunDir:v3(0,1,0),uSunCol:v3(1,1,1),uZen:v3(.2,.4,.8),uHor:v3(.7,.8,.9),uGlow:v3(1,.9,.7),uBounce:v3(.3,.3,.35),uAmb:v3(.3,.4,.6),
   uFogD:f(1e-5),uFogBase:f(300),uFogH:f(900),uOver:f(0),uNight:f(0),uMist:f(0),uMistB:f(0),uMistH:f(150),uSnowing:f(0),uStorm:f(0),uFlat:f(0),uGust:{value:new THREE.Vector3()},
   tNoise:f(null),tHeight:f(null),tSlope:f(null),tSd:f(null),tLat:f(null),tMic:f(null),tGrad:f(null),tClip:f(null),uClipLo:f(9),tM1:f(null),tM2:f(null),tTS:f(null),
   uHalf:{value:new THREE.Vector2()},uGrid:{value:new THREE.Vector2()},uCell:f(5),
   tSM0:f(null),tSM1:f(null),tSMF:f(null),uSVP0:{value:new THREE.Matrix4()},uSVP1:{value:new THREE.Matrix4()},uSMOn:f(1),uMe:v3(0,-1e4,0),uMeR:f(1),tGrm:f(null),tRub:f(null),uFine:f(0),uFoc:v3(0,0,1.5),uSkA:{value:[0,1].map(()=>new THREE.Vector4())},uSkB:{value:[0,1].map(()=>new THREE.Vector4(0,1,0,0))},uSkC:{value:[0,1].map(()=>new THREE.Vector3())},uGrm:{value:new THREE.Vector4(0,0,1,0)},
   tTrk0:f(null),tTrk1:f(null),uTrk0:{value:new THREE.Vector4(0,0,1,1)},uTrk1:{value:new THREE.Vector4(0,0,1,1)},
-  uWear:f(0),uCord:f(.45),uPow:f(0),uGeo:f(0),uSnowC:f(-1e4),uLava:f(0),uCtr:f(0),uCliff:f(0),uMarb:{value:new THREE.Vector3(1e9,2e9,0)},
+  uWear:f(0),uCord:f(.45),uPow:f(0),uGeo:f(0),uWood:{value:new THREE.Vector4(.3,1,0,0)},uSnowC:f(-1e4),uLava:f(0),uCtr:f(0),uCliff:f(0),uMarb:{value:new THREE.Vector3(1e9,2e9,0)},
   uPk:{value:new THREE.Vector4()},uPkL:v3(),
   tFx:f(null),uFxN:f(0),uFxS:v3(1,1,4),uFx:{value:[0,1,2].map(()=>new THREE.Vector4())},uFxL:{value:[0,1,2].map(()=>new THREE.Vector4())},
   uLamp:{value:Array.from({length:8},()=>new THREE.Vector4(0,-1e4,0,0))},
@@ -16,7 +16,7 @@ export const U={
 export const COMMON=/*glsl*/`
 precision highp float; precision highp sampler2D;
 uniform float uTime,uFogD,uFogBase,uFogH,uOver,uNight,uMist,uMistB,uMistH,uSnowing,uStorm,uFlat,uCell,uSMOn;uniform vec3 uGust;
-uniform float uMeR;uniform vec3 uMe,uCam,uSunDir,uSunCol,uZen,uHor,uGlow,uBounce; uniform vec2 uHalf,uGrid;
+uniform float uMeR;uniform vec3 uMe,uCam,uSunDir,uSunCol,uZen,uHor,uGlow,uBounce,uAmb; uniform vec2 uHalf,uGrid;
 uniform sampler2D tNoise,tHeight,tSlope,tSd,tLat,tMic,tM1,tM2;
 vec3 skyBase(vec3 d){
   float y=max(d.y,0.); float m=pow(1.-y,4.5); vec3 c=mix(uZen,uHor,clamp(m*.86+.14*(1.-y),0.,1.));
@@ -96,11 +96,12 @@ float sunShadow(vec3 P,vec3 N){
   return s;
 }
 vec3 lamps(vec3 P,vec3 N){vec3 c=vec3(0);if(uNight<.01)return c;for(int i=0;i<8;i++){vec3 l=uLamp[i].xyz-P;float d2=dot(l,l);vec3 L=l*inversesqrt(d2);c+=max(dot(N,L)*.8+.2,0.)*uLamp[i].w/(1.+d2*.004)*smoothstep(16000.,2000.,d2)*vec3(1.,.93,.8);}return c*uNight;}
-vec3 ambient(vec3 N,float ao){vec3 z=uZen*.56+uHor*.36;return mix(uBounce,z,N.y*.5+.5)*ao;}
+// uAmb: the light of the whole sky (engine.js). It is brighter on the side of the sun, also behind clouds and in the shade of a mountain: that is what still shapes the snow there
+vec3 ambient(vec3 N,float ao){return mix(uBounce,uAmb,N.y*.5+.5)*((1.+.26*dot(N.xz,uSunDir.xz))*ao);}
 vec3 lit(vec3 alb,vec3 N,vec3 P,float sh,float wrap,float ao){
   // white hollows light themselves up, dark ones stay dark
   if(uFlat>.5){float o=ao*mix(.20,1.,sh);vec3 A=o/(1.-alb*.62*(1.-o));return alb*(A*(ambient(N,1.)+uSunCol*clamp((dot(N,uSunDir)+.75)/1.75,0.,1.))+lamps(P,N));}
-float d=clamp((dot(N,uSunDir)+wrap)/(1.+wrap),0.,1.);return alb*(uSunCol*d*sh+ambient(N,ao)+lamps(P,N));}
+float d=clamp((dot(N,uSunDir)+wrap)/(1.+wrap),0.,1.);/* the same for the light of a clear sky */vec3 A=ao/(1.-alb*.62*(1.-ao));return alb*(uSunCol*d*sh+A*ambient(N,1.)+lamps(P,N));}
 `;
 export function mat(o){return new THREE.ShaderMaterial({...o,uniforms:{...U,...(o.uniforms||{})}});}
 export function makeNoise(n=512){

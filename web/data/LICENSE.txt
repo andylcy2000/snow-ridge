@@ -60,7 +60,7 @@ Sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0. https
 Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 資料經過重新取樣與加工。 Resampled and modified.
 
-十、過場動畫的人物與道具(web/data/people、web/data/sets)
+十、過場動畫的人物與道具(web/data/people、web/data/sets、web/data/acted)與滑雪角色的臉(web/data/rider.bin)
 人物的基本體型、皮膚與部分衣物:MakeHuman 的素材,CC0 1.0(公有領域貢獻),http://www.makehumancommunity.org/
 家具、材質與環境光:Poly Haven,CC0 1.0,https://polyhaven.com/
 CC0:https://creativecommons.org/publicdomain/zero/1.0/

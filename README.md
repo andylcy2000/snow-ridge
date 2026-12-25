@@ -85,6 +85,7 @@ Then open <http://localhost:8765>. On Windows you can double-click `start.bat` i
 - **Terrain** comes from national elevation surveys, down to 1 m resolution where it is published, and is blended into the distant view.
 - **Runs, lifts, buildings and summits** come from OpenStreetMap.
 - **Snow** remembers you: tracks, spray, grooming and moguls are drawn into the surface as you ski.
+- **Forests** differ from place to place: larch and stone pine at Zermatt, black pine on Etna, mountain birch at Narvik, and cherry blossom near the base stations in Japan.
 - **Light** follows the real position of the sun for the place, the season and the hour.
 - **Two players** share a small room service on Cloudflare ([`server`](server)). Each side sends its position at most twice a second and both predict the rest with the same rule, so a message is only needed when the prediction drifts.
 - **The code** is plain ES modules in [`web/js`](web/js). The scripts that turn survey data into resorts are in [`tools`](tools).
