@@ -8,9 +8,9 @@
 
 [**▶ Play now**](https://snow-ridge.pages.dev) &nbsp;·&nbsp; [Features](#what-you-can-do) &nbsp;·&nbsp; [Controls](#controls) &nbsp;·&nbsp; [Run it locally](#run-it-on-your-computer) &nbsp;·&nbsp; [中文說明](docs/manual.zh-TW.md)
 
-<img src="docs/media/gameplay.webp" width="854" alt="Carving down the Stratofana Olimpica in Cortina d'Ampezzo and Gros Ventre at Jackson Hole on a sunny morning">
+<img src="docs/media/trailer.webp" width="854" alt="Trailer: two skiers race down a mountain, with shots of Zermatt, Mount Etna, Narvik and Big Sky, and stop in a wall of snow">
 
-<sub>Real gameplay: Stratofana Olimpica in Cortina d'Ampezzo, then Gros Ventre at Jackson Hole.</sub>
+<sub>Filmed in the game: a two-player race at Avoriaz, with glimpses of Zermatt, Mount Etna, Narvik and Big Sky. Extra snow was added for the final stop.</sub>
 
 </div>
 
