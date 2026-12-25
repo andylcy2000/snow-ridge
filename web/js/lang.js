@@ -72,6 +72,13 @@ GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石
 紅線 ¦ Red ¦ レッド
 黑線 ¦ Black ¦ ブラック
 雙黑線 ¦ Double black ¦ ダブルブラック
+對戰有新版本,請重新整理頁面。 ¦ Two-player races have been updated. Please reload the page. ¦ 対戦が更新されました。ページを再読み込みしてください。
+畫面更新率 ¦ Frame rate ¦ フレームレート
+省電 ¦ Power saving ¦ 省電力
+標準 ¦ Standard ¦ 標準
+標準每秒最多 60 張。省電每秒 30 張,電腦比較不熱、也比較安靜。 ¦ Standard: at most 60 pictures a second. Power saving: 30 a second, so the computer stays cooler and quieter. ¦ 標準は毎秒最大60枚。省電力は毎秒30枚で、パソコンの発熱と騒音を抑えます。
+等待解鎖 {0} ¦ {0} still to unlock ¦ 未解放 {0}
+故事模式解鎖 {0} ¦ {0} unlocked in story mode ¦ ストーリーで解放 {0}
 目前連不上對戰伺服器 ¦ The match server cannot be reached right now ¦ 対戦サーバーに接続できません
 連線中 ¦ Connecting ¦ 接続中
 探索模式、故事模式和每日雪道都不受影響。 ¦ Explore, story and the run of the day work as usual. ¦ 探索モード、ストーリーモード、今日のコースはいつも通り遊べます。
