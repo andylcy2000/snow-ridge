@@ -1,12 +1,12 @@
 // Saves as a file: everything the player has achieved goes into one JSON file and comes back from it.
 import {store,sound} from './ghost.js';
 import {Tr} from './i18n.js';
-const KEYS=['skistory','skistory_b','skifree','skibest','skidone','skitut','skirate','skiday'],num=Number.isFinite,obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const KEYS=['skistory','skistory_b','skifree','skibest','skidone','skitut','skirate','skiday','skiduel'],num=Number.isFinite,obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 // names in a file from somebody else must not be able to carry markup; keys that touch the prototype are left out
 const clean=(o,d=0)=>{if(d>12)return null;if(typeof o==='string')return o.replace(/[<>]/g,'').slice(0,400);if(Array.isArray(o))return o.slice(0,20000).map(v=>clean(v,d+1));if(o&&typeof o==='object'){const r={};for(const k of Object.keys(o).slice(0,20000))if(!/^(__proto__|constructor|prototype)$/.test(k))r[k.replace(/[<>]/g,'').slice(0,200)]=clean(o[k],d+1);return r;}return o;};
 const table=o=>obj(o)&&Object.values(o).every(num);
-const OK={skistory:q=>obj(q)&&obj(q.s)&&q.s.v===1&&num(q.s.year)&&num(q.s.money)&&typeof q.s.step==='string'&&Array.isArray(q.s.un)&&Array.isArray(q.s.log),skifree:q=>obj(q)&&num(q.km)&&num(q.pts)&&num(q.bar)&&num(q.runs)&&table(q.seen)&&(q.on===undefined||table(q.on))&&[q.un,q.st].every(a=>Array.isArray(a)&&a.every(k=>typeof k==='string')),skibest:table,skirate:table,skiday:obj,skidone:num,skitut:num};OK.skistory_b=OK.skistory;
+const OK={skistory:q=>obj(q)&&obj(q.s)&&q.s.v===1&&num(q.s.year)&&num(q.s.money)&&typeof q.s.step==='string'&&Array.isArray(q.s.un)&&Array.isArray(q.s.log),skifree:q=>obj(q)&&num(q.km)&&num(q.pts)&&num(q.bar)&&num(q.runs)&&table(q.seen)&&(q.on===undefined||table(q.on))&&[q.un,q.st].every(a=>Array.isArray(a)&&a.every(k=>typeof k==='string')),skibest:table,skirate:table,skiday:obj,skidone:num,skitut:num,skiduel:q=>obj(q)&&/^[0-9a-f]{32}$/.test(q.k)};OK.skistory_b=OK.skistory;
 const now=()=>{const d={};for(const k of KEYS){const v=localStorage.getItem(k);if(v!==null)try{d[k]=JSON.parse(v);}catch{}}return d;};
 export async function pack(){let G=[];try{G=(await store.all()).filter(([,g])=>sound(g));}catch{}return {app:'snow-ridge',v:1,at:Date.now(),data:now(),ghosts:G.map(([k,g])=>[k,{...g,d:b64(g.d)}])};}
 // text of a file -> a checked save, or an error that can be shown

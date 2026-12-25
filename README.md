@@ -40,6 +40,7 @@ There is no game engine underneath and no build step: just JavaScript, [Three.js
 - **Ride with weight.** Edges bite, skis skid, speed builds with the slope. Carve, brake, jump, spin and flip on skis or a snowboard.
 - **Explore 45 resorts.** From Happo-One to Whistler, Chamonix, Gulmarg and Treble Cone. Start with three and unlock the rest by skiing.
 - **Live a story.** A child born in Taiwan in 1990, a grandfather's old newspaper, and a ski area that no longer exists. Race, teach, rescue, and grow old with the snow.
+- **Race a friend.** Two players, one mountain, from A to B by any way you like. Meet at random or with an invite code, collect points and level up.
 - **Compete.** Gate racing against an opponent, ski jumping, moguls, big air and a terrain park.
 - **Drive.** A snow groomer and a rescue snowmobile, both with full cockpits.
 - **Chase yourself.** Best times, split times, and a ghost of your fastest run. A new run is picked every day.
@@ -77,7 +78,7 @@ cd snow-ridge
 python serve.py
 ```
 
-Then open <http://localhost:8765>. On Windows you can double-click `start.bat` instead.
+Then open <http://localhost:8765>. On Windows you can double-click `start.bat` instead. Two-player races need the online version.
 
 ## How it works
 
@@ -85,6 +86,7 @@ Then open <http://localhost:8765>. On Windows you can double-click `start.bat` i
 - **Runs, lifts, buildings and summits** come from OpenStreetMap.
 - **Snow** remembers you: tracks, spray, grooming and moguls are drawn into the surface as you ski.
 - **Light** follows the real position of the sun for the place, the season and the hour.
+- **Two players** share a small room service on Cloudflare ([`server`](server)). Each side sends its position at most twice a second and both predict the rest with the same rule, so a message is only needed when the prediction drifts.
 - **The code** is plain ES modules in [`web/js`](web/js). The scripts that turn survey data into resorts are in [`tools`](tools).
 
 Runs with names in brackets have no official name, and some long descents follow the terrain rather than an official piste. The game is not a guide for real skiing.

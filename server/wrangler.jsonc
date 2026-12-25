@@ -1,0 +1,12 @@
+{
+  // The rooms for the two-player races. Cloudflare builds this from the repository: root directory "server".
+  // It has no address of its own: the game reaches it through its own site (see web edition, _worker.js).
+  "name": "snow-ridge-live",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "ORIGINS": "snow-ridge.pages.dev" },
+  "durable_objects": { "bindings": [{ "name": "HALL", "class_name": "Hall" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hall"] }]
+}

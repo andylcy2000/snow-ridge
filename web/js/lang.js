@@ -63,6 +63,82 @@ GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石
 雪道資料讀取失敗,請重新整理頁面再試一次 ¦ The run list could not be loaded. Reload the page and try again ¦ コース情報を読み込めませんでした。ページを再読み込みしてください
 座纜車 ¦ lifts ¦ 基のリフト
 沒有纜車 ¦ no lifts ¦ リフトなし
+按 Esc 離開對戰 ¦ Esc: leave the match ¦ Esc で対戦をやめる
+對戰中只能看地圖 ¦ During a match the map is only for looking ¦ 対戦中は地図を見るだけです
+雙人對戰 ¦ Two players ¦ 2人対戦
+和另一個人從 A 點滑到 B 點,先到的贏 ¦ Race somebody else from A to B; the first one there wins ¦ 相手と A 地点から B 地点へ。先に着いた方が勝ち
+綠線 ¦ Green ¦ グリーン
+藍線 ¦ Blue ¦ ブルー
+紅線 ¦ Red ¦ レッド
+黑線 ¦ Black ¦ ブラック
+雙黑線 ¦ Double black ¦ ダブルブラック
+目前連不上對戰伺服器 ¦ The match server cannot be reached right now ¦ 対戦サーバーに接続できません
+連線中 ¦ Connecting ¦ 接続中
+探索模式、故事模式和每日雪道都不受影響。 ¦ Explore, story and the run of the day work as usual. ¦ 探索モード、ストーリーモード、今日のコースはいつも通り遊べます。
+從山上的 A 點滑到山下的 B 點,路線自己選,滑雪道外也可以。先到的人贏;5 分鐘內都沒到,就比誰離終點近。 ¦ Ski from A, up the mountain, down to B. Pick your own way, off the runs too. The first one there wins; if nobody makes it in 5 minutes, the one closer to B does. ¦ 山の上の A 地点から下の B 地点まで滑ります。ルートは自由で、コース外もOK。先に着いた方が勝ち。5分以内にどちらも着かなければ、ゴールに近い方が勝ちです。
+暱稱 ¦ Nickname ¦ ニックネーム
+最多 12 個字 ¦ Up to 12 characters ¦ 12文字まで
+隨機配對 ¦ Random match ¦ ランダムマッチ
+建立邀請 ¦ Invite a friend ¦ 招待を作る
+邀請碼 ¦ Invite code ¦ 招待コード
+加入 ¦ Join ¦ 参加
+對戰時控制難度固定為「低」。伺服器只保存暱稱、積分和場數。 ¦ Matches are always skied with control difficulty Low. The server keeps only your nickname, points and match counts. ¦ 対戦中の操作難度は「低」に固定されます。サーバーに保存されるのはニックネーム、ポイント、対戦数だけです。
+滑雪客 ¦ Skier ¦ スキーヤー
+尋找對手 ¦ Looking for an opponent ¦ 対戦相手を探しています
+最多等 64 秒。找到人就會自動開始。 ¦ This takes up to 64 seconds. It starts by itself as soon as somebody is found. ¦ 最大64秒待ちます。見つかると自動で始まります。
+這次沒有等到對手。可以再試一次,或建立邀請找朋友一起玩。 ¦ Nobody turned up this time. Try again, or invite a friend. ¦ 今回は相手が見つかりませんでした。もう一度試すか、招待を作って友だちと遊んでください。
+邀請碼是 6 個字。 ¦ An invite code has 6 characters. ¦ 招待コードは6文字です。
+邀請朋友 ¦ Invite a friend ¦ 友だちを招待
+把這組邀請碼告訴朋友。對方在「雙人對戰」輸入後,就會自動開始。 ¦ Give this code to your friend. The match starts by itself once they enter it under Two players. ¦ このコードを友だちに伝えてください。相手が「2人対戦」で入力すると自動で始まります。
+複製邀請碼 ¦ Copy the code ¦ コードをコピー
+已複製 ¦ Copied ¦ コピーしました
+無法複製,請直接唸給對方聽 ¦ Copying did not work; please read it out instead ¦ コピーできませんでした。口頭で伝えてください
+10 分鐘內有效。 ¦ Valid for 10 minutes. ¦ 10分間有効です。
+選一座雪場 ¦ Choose a resort ¦ スキー場を選ぶ
+兩人選的不同時,隨機決定去哪一座。 ¦ If the two of you choose differently, chance decides. ¦ 2人の選択が違うときは、ランダムで決まります。
+選好了,等對方選。 ¦ Chosen. Waiting for the other player. ¦ 選びました。相手を待っています。
+等對手準備好 ¦ Waiting for your opponent to get ready ¦ 相手の準備を待っています
+雪場資料沒有讀到,這場取消,不計場數。 ¦ The resort could not be loaded. The match is off and does not count. ¦ スキー場のデータを読み込めませんでした。この対戦は中止で、回数に数えません。
+路線自己選,往紅色的終點標記滑。M 開地圖,時間照走 ¦ Pick your own way to the red finish marker. M opens the map, but the clock keeps running ¦ ルートは自由。赤いゴールの印を目指して滑ります。M で地図、時間は止まりません
+出發! ¦ Go! ¦ スタート!
+抵達終點 ¦ Finished ¦ ゴール
+時間到 ¦ Time is up ¦ 時間切れ
+我 ¦ Me ¦ 自分
+(斷線) ¦  (offline) ¦ (切断)
+對戰中不能這樣做 ¦ Not possible during a match ¦ 対戦中はできません
+離開對戰? ¦ Leave the match? ¦ 対戦をやめますか?
+現在離開算輸,而且沒有積分。時間不會停。 ¦ Leaving now counts as a loss, without points. The clock keeps running. ¦ 今やめると負けになり、ポイントも入りません。時間は止まりません。
+還沒出發,離開不計場數。 ¦ The race has not started yet, so leaving does not count. ¦ まだスタート前なので、回数に数えません。
+離開 ¦ Leave ¦ やめる
+斷線太久,這場已經結束。 ¦ You were offline for too long; that match is over. ¦ 切断が長かったため、この対戦は終了しました。
+對手斷線了,等 20 秒 ¦ Your opponent lost the connection. Waiting 20 seconds ¦ 相手の接続が切れました。20秒待ちます
+對手離開了,這場取消,不計場數。 ¦ Your opponent left. The match is off and does not count. ¦ 相手が抜けたため、この対戦は中止で、回数に数えません。
+有一方太久沒有準備好,這場取消,不計場數。 ¦ One side took too long to get ready. The match is off and does not count. ¦ 準備に時間がかかりすぎたため、この対戦は中止で、回数に数えません。
+邀請碼過期了。 ¦ The invite code has expired. ¦ 招待コードの期限が切れました。
+今天的 6 場都玩完了,台灣時間午夜後再來。 ¦ You have used all 6 matches of today. Come back after midnight, Taiwan time. ¦ 今日の6回を使い切りました。台湾時間の深夜0時以降にまたどうぞ。
+找不到這個邀請碼,可能打錯或過期了。 ¦ There is no such code. It may be mistyped or expired. ¦ このコードは見つかりません。入力ミスか期限切れかもしれません。
+現在人太多,請稍後再試。 ¦ Too many players right now. Please try again later. ¦ 混み合っています。しばらくしてからお試しください。
+升級! ¦ Level up! ¦ レベルアップ!
+贏了! ¦ You won! ¦ 勝ち!
+對手離開了。 ¦ Your opponent left. ¦ 相手が抜けました。
+你離開了對戰。 ¦ You left the match. ¦ 対戦をやめました。
+5 分鐘到,比誰離終點近。 ¦ The 5 minutes are over; the closer one wins. ¦ 5分経過。ゴールに近い方の勝ちです。
+對手的抵達時間不合理,這場判你贏。 ¦ Your opponent's time cannot be right, so the win is yours. ¦ 相手のタイムに無理があるため、あなたの勝ちです。
+抵達時間不合理,這場判輸。 ¦ That time cannot be right, so it counts as a loss. ¦ タイムに無理があるため、負けになります。
+回對戰大廳 ¦ Back to the lobby ¦ ロビーに戻る
+今天的連線額度已用完,{0} 恢復 ¦ Today's online allowance is used up; open again at {0} ¦ 今日のオンライン枠は終了しました。{0} に再開します
+再 {0} 分升級 ¦ {0} points to the next level ¦ あと {0} ポイントでレベルアップ
+{0} 勝 {1} 敗 {2} 平 ¦ {0} won, {1} lost, {2} drawn ¦ {0} 勝 {1} 敗 {2} 分
+今天還能玩 {0} 場(每天 6 場,台灣時間午夜重新計算)。 ¦ Matches left today: {0} (6 a day, counted from midnight, Taiwan time). ¦ 今日はあと {0} 回(1日6回、台湾時間の深夜0時にリセット)。
+對手:{0} Lv.{1} {2} ¦ Opponent: {0} Lv.{1} {2} ¦ 相手:{0} Lv.{1} {2}
+前往{0} ¦ On the way to {0} ¦ {0} へ移動中
+終點在 {0} 外,低 {1} 公尺。 ¦ The finish is {0} away and {1} m lower. ¦ ゴールまで {0}、標高差 {1} m。
+終點 {0} ¦ Finish {0} ¦ ゴール {0}
+{0} 已抵達終點 ¦ {0} has finished ¦ {0} がゴールしました
+還差 {0} ¦ {0} short ¦ あと {0}
++{0} 分 ¦ +{0} points ¦ +{0} ポイント
+共 {0} 分 ¦ {0} points in all ¦ 合計 {0} ポイント
+今天還能玩 {0} 場 ¦ {0} left today ¦ 今日はあと {0} 回
 {0} 條雪道,{1},標高 {2} 至 {3} m ¦ {0} runs, {1}, elevation {2} to {3} m ¦ {0} コース、{1}、標高 {2}~{3} m
 全部 ¦ All ¦ すべて
 進入雪場 ¦ Enter resort ¦ このスキー場へ

@@ -7,6 +7,9 @@ ROOT=pathlib.Path(__file__).resolve().parent.parent;W=ROOT/'web';OUT=ROOT/'dist'
 LIMIT=dict(files=1000,size=25*1024*1024)  # Cloudflare Pages, upload by drag and drop
 SKIP={'js/check.js','js/shots.js'}
 REPO=b'https://github.com/andylcy2000/snow-ridge'  # the link on the home page
+WORKER='''const no=why=>Response.json({ok:false,why},{status:503});
+export default{async fetch(q,env){if(new URL(q.url).pathname!=='/live')return env.ASSETS.fetch(q);if(!env.LIVE)return no('down');try{return await env.LIVE.fetch(q);}catch(e){return no(/limit|exceed|quota/i.test(String(e?.message))?'quota':'down');}}};
+'''
 def modules():
     """every code file the game loads at the start, in the order they are met"""
     seen=[];Q=['js/boot.js','js/main.js']
@@ -51,6 +54,9 @@ def main():
     # without it a missing file would be answered with the start page
     (OUT/'404.html').write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>404</title><body style="font-family:sans-serif;padding:12vh 8vw;color:#132133"><h1>找不到這個頁面</h1><p>Page not found / ページが見つかりません</p><p><a href="/">雪稜 Snow Ridge</a></p></body></html>\n','utf8',newline='\n')
     (OUT/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n','utf8',newline='\n')
+    # the only address that is more than a file: /live, handed on to the room service for two players (server/), bound to the site as LIVE
+    (OUT/'_routes.json').write_text('{"version":1,"include":["/live"],"exclude":[]}\n','utf8',newline='\n')
+    (OUT/'_worker.js').write_text(WORKER,'utf8',newline='\n')
     private()
     F=[f for f in OUT.rglob('*') if f.is_file()];big=max(F,key=lambda f:f.stat().st_size);n=big.stat().st_size;low={}
     for f in F:
