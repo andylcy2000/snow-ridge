@@ -4,19 +4,17 @@ import {COMMON,SURF,LIGHT,mat,mulberry} from './glsl.js';
 import {MB,objMat} from './props.js';
 const GRAND=[-1239,10579],GUANDU=[[-7927,5200],[-8420,5509]];
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),drop=(x,z)=>(x*x+z*z)/14.8e6;
-import {ICE} from './ice.js';
 const WATER=/*glsl*/`vec3 sheen(vec3 c,vec3 N,vec3 V,float a){vec3 r=reflect(-V,N);r.y=abs(r.y);float F=.03+.97*pow(1.-clamp(dot(N,V),0.,1.),5.);vec3 s=skyBase(normalize(r));return mix(c,s,F*a)+uSunCol*pow(max(dot(normalize(r),uSunDir),0.),180.)*1.6*a;}`;
 export class Scape{
   constructor(w,buf){this.near=new THREE.Group();this.far=new THREE.Group();this.w=w;this.lakes(w);this.steam(w);if(buf)this.city(w,new Int16Array(buf));this.towers(w);}
   add(g,m,to){const q=new THREE.Mesh(g,m);q.frustumCulled=false;to.add(q);return q;}
   lakes(w){
-    const p=[],k=[],I=[];for(const l of w.meta.lakes){const b=p.length/3,o=l.pts.map(q=>new THREE.Vector2(q[0],q[1])),sg=THREE.ShapeUtils.area(o)>0?1:-1,c=o.map((q,i)=>{const a=o[(i+o.length-1)%o.length],e=o[(i+1)%o.length],t=e.clone().sub(a).normalize();return new THREE.Vector2(q.x+t.y*3.2*sg,q.y-t.x*3.2*sg);});for(const q of c){p.push(q.x,l.y+.07,q.y);k.push(l.k);}for(const t of THREE.ShapeUtils.triangulateShape(c,[]))I.push(b+t[0],b+t[1],b+t[2]);}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('aK',new THREE.Float32BufferAttribute(k,1));g.setIndex(I);
-    this.add(g,mat({side:THREE.DoubleSide,vertexShader:'attribute float aK;varying float vK;varying vec3 vP;void main(){vK=aK;vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:`${COMMON}${SURF}${LIGHT}${WATER}${ICE}varying float vK;varying vec3 vP;
+    const p=[],I=[];for(const l of w.meta.lakes){if(!l.k)continue;const b=p.length/3,o=l.pts.map(q=>new THREE.Vector2(q[0],q[1])),sg=THREE.ShapeUtils.area(o)>0?1:-1,c=o.map((q,i)=>{const a=o[(i+o.length-1)%o.length],e=o[(i+1)%o.length],t=e.clone().sub(a).normalize();return new THREE.Vector2(q.x+t.y*3.2*sg,q.y-t.x*3.2*sg);});for(const q of c){p.push(q.x,l.y+.07,q.y);}for(const t of THREE.ShapeUtils.triangulateShape(c,[]))I.push(b+t[0],b+t[1],b+t[2]);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(I);
+    this.add(g,mat({side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4,vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:`${COMMON}${SURF}${LIGHT}${WATER}varying vec3 vP;
     void main(){vec2 p=vP.xz;vec3 V=normalize(uCam-vP);float d=length(uCam-vP);vec2 e=vec2(1./512.,0.);vec2 u=p/5.+uTime*vec2(.010,.006),v=p/2.1-uTime*vec2(.012,-.009);vec3 N=vec3(texture2D(tNoise,u).g-texture2D(tNoise,u+e.xy).g+.6*(texture2D(tNoise,v).g-texture2D(tNoise,v+e.xy).g),0.,texture2D(tNoise,u).g-texture2D(tNoise,u+e.yx).g+.6*(texture2D(tNoise,v).g-texture2D(tNoise,v+e.yx).g));N=normalize(vec3(0.,1.,0.)+N*.55*smoothstep(260.,10.,d));
-    gX=dFdx(vP);gY=dFdy(vP);float sh=sunShadow(vP,vec3(0.,1.,0.));vec4 nA=texture2D(tNoise,p/610.),nB=texture2D(tNoise,p/83.+.37);
-    // milky sulphur water stays open: pale turquoise with drifting white streaks. The clear ponds are frozen over
-    if(vK<.5){Ice o=ice(p,.9,d,nA,nB);gl_FragColor=vec4(fog(gloss(lit(o.alb,o.N,vP,sh,.1,1.),o,V,sh,1.),vP),1.);return;}
+    float sh=sunShadow(vP,vec3(0.,1.,0.));
+    // milky sulphur water stays open: pale turquoise with drifting white streaks. The clear ponds are ice, drawn with the ground
     float n=texture2D(tNoise,p/34.+.2).g*.65+texture2D(tNoise,p/9.).g*.35;vec3 alb=mix(vec3(.56,.74,.75),vec3(.86,.92,.90),smoothstep(.35,.62,n+.12*texture2D(tNoise,p/60.+uTime*.003).g));
     vec3 c=lit(alb,N,vP,sh,.1,1.);c=sheen(c,N,V,.45);gl_FragColor=vec4(fog(c,vP),1.);}`}),this.near);
   }

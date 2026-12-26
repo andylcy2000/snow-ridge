@@ -17,11 +17,11 @@ export function slopes(h,nx,nz,cell,sd=null){
   return {o,m};
 }
 class Ground{
-  // lake beds just under the water line, banks just above it, so that the shore is where the ground meets the water
+  // lakes are level ground (drawn as ice) with their banks just above it; the bed of the sulphur pond lies right under its water
   shore(){const {nx,nz,cell}=this,H=this.h;for(const l of this.meta.lakes){const P=l.pts,n=P.length;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const [x,z] of P){x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);}
     for(let j=Math.max(0,Math.floor((z0-14+this.hz)/cell));j<=Math.min(nz-1,Math.ceil((z1+14+this.hz)/cell));j++)for(let k=Math.max(0,Math.floor((x0-14+this.hx)/cell));k<=Math.min(nx-1,Math.ceil((x1+14+this.hx)/cell));k++){
       const x=k*cell-this.hx,z=j*cell-this.hz;let d=1e9,ins=false;for(let i=0,q=n-1;i<n;q=i++){const [ax,az]=P[q],[bx,bz]=P[i],ux=bx-ax,uz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz||1)));d=Math.min(d,Math.hypot(x-ax-t*ux,z-az-t*uz));if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)ins=!ins;}
-      const i=j*nx+k;const wet=ins||d<1.5;if(wet)H[i]=l.y-.14;else if(d<13)H[i]=Math.max(H[i],l.y+.32);if(d<13||wet)this.m2[i*4+1]=wet?l.k?150:255:0;/* around the warm sulphur water lies snow, not ice */}}}
+      const i=j*nx+k;const wet=ins||d<1.5;if(wet)H[i]=l.y+(l.k?.05:0);else if(d<13)H[i]=Math.max(H[i],l.y+.32);if(d<13||wet)this.m2[i*4+1]=wet?l.k?150:255:0;/* around the warm sulphur water lies snow, not ice; its bed is as level as a built-up place */if(wet&&l.k)this.m2[i*4+2]=255;}}}
   // the height a run has at each of its points: that of the bridge where it crosses one, not that of the river below
   under(x,z,m=6){for(const [x0,z0,y0,x1,z1,y1] of this.meta.decks||[]){const L=Math.hypot(x1-x0,z1-z0),u=(x1-x0)/L,v=(z1-z0)/L,s=(x-x0)*u+(z-z0)*v;if(s>-m&&s<L+m&&Math.abs((z-z0)*u-(x-x0)*v)<16)return y0+(y1-y0)*Math.min(1,Math.max(0,s/L));}return null;}
   heights(c,P=c.pts){const D=this.meta.decks?.length&&/^(台|雪季)/.test(c.name);return P.map(p=>(D?this.under(p[0],p[1],2):null)??this.H0(p[0],p[1]));}

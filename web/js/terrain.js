@@ -134,8 +134,8 @@ void main(){
   #ifdef GEO
   {float gn=texture2D(tNoise,p/47.).g*.6+texture2D(tNoise,p/11.).g*.4;
    // silvergrass stubble through the snow, and green hills below the snow line
-   alb=mix(alb,vec3(.42,.36,.22),m1.g*smoothstep(.50,.72,gn)*.55*(1.-on)); spark*=1.-m1.g*.4*(1.-on);
-   float ns=1.-smoothstep(uSnowC-120.,uSnowC+130.,vP.y+nA.r*200.-100.); alb=mix(alb,mix(vec3(.15,.14,.07),vec3(.075,.115,.045),smoothstep(.35,.62,gn)),ns*(1.-road*.7)); spark*=1.-ns;
+   alb=mix(alb,vec3(.42,.36,.22),m1.g*smoothstep(.50,.72,gn)*.55*(1.-on)*(1.-wat)); spark*=1.-m1.g*.4*(1.-on);
+   float ns=1.-smoothstep(uSnowC-120.,uSnowC+130.,vP.y+nA.r*200.-100.); alb=mix(alb,mix(vec3(.15,.14,.07),vec3(.075,.115,.045),smoothstep(.35,.62,gn)),ns*(1.-road*.7)*(1.-wat)); spark*=1.-ns;
    // hot ground: no snow, pale clay and ochre rock, sulphur yellow around the vents
    if(m2.a>.03&&d<2600.){vec3 G0=normalize(vec3(-sl.x,1.,-sl.y)),W=rubW(G0);float t0=0.,t1=0.,t2=0.,k0=smoothstep(60.,12.,d),k1=smoothstep(520.,130.,d),k2=smoothstep(90.,380.,d);vec4 r1=rub(vP,W,19.,t1),r0=k0>.0?rub(vP,W,5.3,t0):vec4(0.),r2=k2>.0?rub(vP,W,96.,t2):vec4(0.);
     float hot=smoothstep(.55,.95,m2.a);bare=smoothstep(.12,.34,m2.a+(gn-.5)*.34+(r1.w-.6)*.18)*(1.-on*.85);
