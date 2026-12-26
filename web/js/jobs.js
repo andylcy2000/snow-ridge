@@ -36,8 +36,10 @@ export class Job{
   ride(c){this.C.pick(c);this.C.start();}
   person(k){return this.C.guest(k);}
   step(){}hud(){return null;}stop(){}
+  // the reference time of a run; the training squad is held to a faster one
+  base(c){return par(c)*(this.o.k==='run'&&!this.o.side&&!this.o.cold&&this.T.g?.s.car==='ath'?.92:1);}
   // 0..1 for one ordinary run
-  mark(r){if(!this.o.easy&&!this.o.patrol&&!r.crash)learn(this.T.g.s,'trial',r.t/quick(r.c));const p=par(r.c),q=cl((1.62-r.t/p)/.72,0,1);return {name:Nm(r.c.name),t:r.t,crash:r.crash,rs:r.rs||0,score:cl(.62*q+.38-.13*r.crash-.10*(r.rs||0),0,1),par:p};}
+  mark(r){if(!this.o.easy&&!this.o.patrol&&!r.crash)learn(this.T.g.s,'trial',r.t/quick(r.c));const p=this.base(r.c),q=cl((1.62-r.t/p)/.72,0,1);return {name:Nm(r.c.name),t:r.t,crash:r.crash,rs:r.rs||0,score:cl(.62*q+.38-.13*r.crash-.10*(r.rs||0),0,1),par:p};}
   avg(){return this.sc.reduce((a,b)=>a+b.score,0)/Math.max(1,this.sc.length);}
 }
 // ---------- several ordinary runs, one after another
@@ -45,7 +47,7 @@ export class Runs extends Job{
   begin(){const o=this.o;if(!this.L){if(o.first)this.L=(this.T.g.s.first.runs||[]).map(n=>this.W.meta.courses.find(c=>c.name===n)).filter(Boolean);if(!this.L?.length)this.L=o.easy?this.choose(1,1,700,2200):o.patrol?this.choose(o.lv||3,1,800,3200):o.demo?[...this.choose(1,1),...this.choose(2,1)]:[1,2,3].reduce((a,l)=>[...a,...this.choose(l,1,500,2600,a)],[]);}this.i=0;this.go();}
   cond(){return this.o.patrol?{hour:7.5,weather:'snow'}:super.cond();}
   go(){const c=this.L[this.i];this.ride(c);this.lim=this.o.patrol?par(c)*1.45:0;const n=this.L.length;this.C.pop(Nm(c.name),n>1?Tr`第 ${this.i+1} 條,共 ${n} 條`:this.o.easy?Tr('時速不要超過 45,也不要摔倒'):Tr`${c.len} m`);}
-  hud(){const r=this.C.run,n=this.L.length;return this.o.patrol?{s:Tr`開放前剩下 ${mmss(this.lim-(r?.t||0))}`}:this.o.easy?{s:Tr`最高時速 ${Math.round(this.top||0)} km/h,上限 45`}:{s:Tr`第 ${this.i+1} / ${n} 條`+(r?Tr`,基準時間 ${mmss(par(r.c))}`:'')};}
+  hud(){const r=this.C.run,n=this.L.length;return this.o.patrol?{s:Tr`開放前剩下 ${mmss(this.lim-(r?.t||0))}`}:this.o.easy?{s:Tr`最高時速 ${Math.round(this.top||0)} km/h,上限 45`}:{s:Tr`第 ${this.i+1} / ${n} 條`+(r?Tr`,基準時間 ${mmss(this.base(r.c))}`:'')};}
   step(){if(this.o.easy)this.top=Math.max(this.top||0,this.ph.grounded?this.ph.speed*3.6:0);}
   ended(k,r){if(k!=='run')return;const m=this.mark(r);if(this.o.easy)m.score=cl(1-.3*r.crash-.15*(r.rs||0)-Math.max(0,(this.top-45)/40),0,1);if(this.lim)m.score=r.t<=this.lim?cl(.72+.28*(1-r.t/this.lim)/.35-.12*r.crash,0,1):.3;this.sc.push(m);this.T.ran?.(this,m);
     const last=this.i+1>=this.L.length,line=m=>[m.name,`${clock(m.t)}${m.crash?Tr`  摔倒 ${m.crash} 次`:''}  ${Math.round(m.score*100)}`];
@@ -64,10 +66,14 @@ class Contest extends Job{
   round(txt,big,rw,again){const n=this.N,i=++this.i;if(i>=n){this.close();return;}this.T.card({h:Tr`第 ${i} 輪完成`,big,rows:rw,b:[[Tr`開始第 ${i+1} 輪`,again]]});}
   rivals(mean,sd){const o=this.o;return field(o.tier>=4?29:o.tier===3?25:o.tier===2?19:13,mean,sd,this.r,o.tier<2);}
   get tier(){return this.o.tier||1;}get s_(){return this.T.g.s;}
+  // for somebody who races for a living the field is closer: clearly so in the first races after the test, less and less in the big ones, which are hard as they are
+  get up(){return this.s_.car==='ath'&&!this.o.side?[0,.06,.04,.01,0][this.tier]:0;}
+  // average of the field: times (less is better) or points
+  mean(k,B,K,low=true,w=1){const t=this.tier,u=this.up*w;return low?level(this.s_,k,B[t]-u/3,K[t]-u):level(this.s_,k,B[t]*(1+u/3),K[t]+u,false);}
   board(v,low,F,fmt,lines){const T=table(F,v,low,this.T.me());this.T.finish(this,{score:cl(1.04-(T.rank-1)/(T.n*.72),0,1),rank:T.rank,n:T.n,crash:this.fell,table:T.rows.map(q=>({...q,v:fmt(q.v)})),lines});}
 }
 export class Trial extends Contest{
-  begin(){this.N=this.o.tier>=3?2:1;this.i=0;this.c=this.choose(this.o.lv||2,1,900,2800)[0];this.sum=0;const b=quick(this.c)*this.N,t=this.tier;/* the field is drawn before the start: the time to beat is the real one */this.F=this.rivals(b*level(this.s_,'trial',[0,1.22,1.14,1.08,1.03][t],[0,1.12,1.10,1.08,1.07][t]),b*.05);this.go();}
+  begin(){this.N=this.o.tier>=3?2:1;this.i=0;this.c=this.choose(this.o.lv||2,1,900,2800)[0];this.sum=0;const b=quick(this.c)*this.N;/* the field is drawn before the start: the time to beat is the real one */this.F=this.rivals(b*this.mean('trial',[0,1.22,1.14,1.08,1.03],[0,1.12,1.10,1.08,1.07]),b*.05);this.go();}
   go(){this.ride(this.c);this.C.pop(Nm(this.c.name),this.N>1?Tr`第 ${this.i+1} 輪,共 ${this.N} 輪`:Tr('一趟定名次'));}
   hud(){return {s:(this.N>1?Tr`第 ${this.i+1} / ${this.N} 輪  `:'')+Tr`目前最快 ${clock(this.best())}`};}
   best(){return Math.min(...this.F.map(f=>f.v))/this.N;}
@@ -80,9 +86,9 @@ export class Race extends Contest{
   go(){this.C.spot(this.gs?2:this.i);this.C.start();this.C.pop(HEATS[this.gs?2:this.i].n,Tr`第 ${this.i+1} 輪,共 ${this.N} 輪`);}
   hud(){return {s:Tr`第 ${this.i+1} / ${this.N} 輪`+(this.i?Tr`,前一輪 ${clock(this.sum)}`:'')};}
   ended(k,d){if(k!=='race')return;this.sum+=d.T;this.F=d.F;this.fell||=d.crash>0;this.ln.push([Tr`第 ${this.i+1} 輪`,clock(d.T)+(d.miss?Tr`(漏 ${d.miss} 支)`:'')]);this.round('',clock(d.T),[[Tr('漏門'),d.miss]],()=>this.go());}
-  close(){const b=this.F/(this.gs?14.2:13.3)*2,t=this.tier,F=this.rivals(b*level(this.s_,'race',[0,1.25,1.20,1.12,1.07][t],[0,1.12,1.10,1.08,1.07][t]),b*.05);learn(this.s_,'race',this.sum/b);this.board(this.sum,true,F,clock,this.ln);}
+  close(){const b=this.F/(this.gs?14.2:13.3)*2,F=this.rivals(b*this.mean('race',[0,1.25,1.20,1.12,1.07],[0,1.12,1.10,1.08,1.07]),b*.05);learn(this.s_,'race',this.sum/b);this.board(this.sum,true,F,clock,this.ln);}
   // the one in the other lane is among the best of the field (m/s, a little is lost at the start)
-  foeV(){const t=this.tier;return Math.min(16.2,13.3/level(this.s_,'race',[0,1.12,1.06,1,.96][t],[0,1.03,1.01,1,.985][t])+.45);}
+  foeV(){return Math.min(16.2,13.3/this.mean('race',[0,1.12,1.06,1,.96],[0,1.03,1.01,1,.985],true,.35)+.45);}
 }
 export class Leap extends Contest{
   key(){return this.o.r==='chongli'?'jump':'jump@'+this.o.r;}
@@ -90,7 +96,7 @@ export class Leap extends Contest{
   go(){this.C.spot(this.b);this.C.start();this.C.pop(BARS[this.b].n,Tr`第 ${this.i+1} 輪,共 ${this.N} 輪`);}
   hud(){return {s:Tr`第 ${this.i+1} / ${this.N} 輪`+(this.i?Tr`,累計 ${this.sum.toFixed(1)} 分`:'')};}
   ended(k,j){if(k!=='jump')return;this.sum+=j.pts;this.fell||=!!j.bad;this.ln.push([Tr`第 ${this.i+1} 輪`,`${j.d.toFixed(1)} m  ${j.pts.toFixed(1)}`]);this.round('',`${j.d.toFixed(1)} m`,[[Tr('得分'),j.pts.toFixed(1)],[Tr('落地'),j.bad?Tr('摔倒'):Tr('站穩')]],()=>this.go());}
-  close(){const t=this.tier,F=this.rivals(2*level(this.s_,'jump',[0,87,99,111,120][t],[0,.86,.88,.90,.91][t],false),18);learn(this.s_,'jump',this.sum/2);this.board(this.sum,false,F,v=>Math.max(20,v).toFixed(1),this.ln);}
+  close(){const F=this.rivals(2*this.mean('jump',[0,87,99,111,120],[0,.86,.88,.90,.91],false),18);learn(this.s_,'jump',this.sum/2);this.board(this.sum,false,F,v=>Math.max(20,v).toFixed(1),this.ln);}
 }
 export class Free extends Contest{
   key(){return this.o.r==='chongli'?'oly':'oly@'+this.o.r;}
@@ -100,7 +106,7 @@ export class Free extends Contest{
   // judges: air for all three, time and calm for the moguls; falls cost a lot
   judge(r){const f=1-Math.exp(-r.pts/[520,1150,600][this.e]),t=cl(1.7-r.t/([250,560,130][this.e]/[7,12,8][this.e]),0,1);return cl(100*(this.e===0?.52+.22*f+.26*t:this.e===1?.16+.84*f:.2+.8*f)-17*r.crash-11*(r.rs||0),3,99);}
   ended(k,r){if(k!=='run')return;const p=this.judge(r);this.bst=Math.max(this.bst,p);this.fell||=r.crash>0;this.ln.push([Tr`第 ${this.i+1} 輪`,p.toFixed(1)+(r.crash?Tr`  摔倒 ${r.crash} 次`:'')]);this.round('',p.toFixed(1),[[Tr('空中得分'),r.pts],[Tr('摔倒'),Tr`${r.crash} 次`]],()=>this.go());}
-  close(){const t=this.tier,F=this.rivals(level(this.s_,'oly',[0,54,62,71,77][t],[0,.82,.85,.87,.88][t],false),8).map(f=>({...f,v:cl(f.v,8,98.5)}));learn(this.s_,'oly',this.bst);this.board(this.bst,false,F,v=>v.toFixed(1),this.ln);}
+  close(){const F=this.rivals(this.mean('oly',[0,54,62,71,77],[0,.82,.85,.87,.88],false),8).map(f=>({...f,v:cl(f.v,8,98.5)}));learn(this.s_,'oly',this.bst);this.board(this.bst,false,F,v=>v.toFixed(1),this.ln);}
 }
 // ---------- 5 minutes with a student
 export class Coach extends Job{

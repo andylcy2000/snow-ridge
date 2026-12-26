@@ -6,7 +6,7 @@
 
 **45 resorts · 4,128 runs · real terrain · skis and snowboard · no install · free**
 
-[**▶ Play now**](https://snow-ridge.pages.dev) &nbsp;·&nbsp; [Features](#what-you-can-do) &nbsp;·&nbsp; [Controls](#controls) &nbsp;·&nbsp; [Run it locally](#run-it-on-your-computer) &nbsp;·&nbsp; [中文說明](docs/manual.zh-TW.md)
+[**▶ Play now**](https://snow-ridge.pages.dev) &nbsp;·&nbsp; [Features](#what-you-can-do) &nbsp;·&nbsp; [Technical highlights](#technical-highlights) &nbsp;·&nbsp; [Controls](#controls) &nbsp;·&nbsp; [Run it locally](#run-it-on-your-computer) &nbsp;·&nbsp; [中文說明](docs/manual.zh-TW.md)
 
 <img src="docs/media/trailer.webp" width="854" alt="Trailer: two skiers race down a mountain, with shots of Zermatt, Mount Etna, Narvik and Big Sky, and stop in a wall of snow">
 
@@ -35,6 +35,21 @@ There is no game engine underneath and no build step: just JavaScript, [Three.js
 </tr>
 </table>
 
+## Technical highlights
+
+Over 100,000 trees in view at Niseko, live shadows and snow that keeps your tracks, tuned for 60 frames a second in a browser tab, integrated graphics included (120 is an option). This is how the work is kept small:
+
+- **The snow is painted once, not every frame.** Drifts, bumps and chopped-up powder live in seven nested maps around the skier. When you move, only the thin strips that come into view are painted.
+- **Shadows are remembered.** Shadows of trees, rocks and buildings are kept from frame to frame in a map that wraps round like a scroll. Only what moves is drawn again.
+- **The processor spares the graphics chip.** It traces the ridgelines around the skier and leaves out trees that stand behind them: 36–98% of the loaded forest in tests at eight resorts, with no visible difference. Each frame does a small share of that work, about 0.1 ms.
+- **Detail goes where you look.** The ground is a quadtree that blends smoothly between levels of detail (CDLOD). Trees close by are full models, and distant ones are pictures of the same models.
+- **Resolution follows the measured load.** Timer queries report how long the graphics chip really worked. If a frame takes too long, fewer pixels are drawn and an upscaler based on AMD FSR 1 enlarges them. When there is room again, the resolution climbs back.
+- **No pause for shaders on the way down.** They are compiled side by side while the resort loads. At Niseko this removed a stop of about 1.6 seconds the first time a player came close to another person.
+- **Distant peaks are carved at load time.** The graphics chip adds gullies, ribs and rock bands to the survey data once, so the view costs less to draw than it did without them.
+- **Ice reflects without a second render.** The processor works out the mirrored skyline a few directions at a time, so a frozen lake reflects the mountains without drawing the scene twice.
+
+Figures were measured in the game itself, on a dedicated graphics card and on integrated graphics.
+
 ## What you can do
 
 - **Ride with weight.** Edges bite, skis skid, speed builds with the slope. Carve, brake, jump, spin and flip on skis or a snowboard.
@@ -45,7 +60,7 @@ There is no game engine underneath and no build step: just JavaScript, [Three.js
 - **Drive.** A snow groomer and a rescue snowmobile, both with full cockpits.
 - **Chase yourself.** Best times, split times, and a ghost of your fastest run. A new run is picked every day.
 - **Pick your weather.** Sunrise to night skiing, fresh powder to ice, clear skies to a proper blizzard.
-- **Set the difficulty.** Turn the balance challenge down, or switch it off and let gravity decide.
+- **Set the difficulty.** In Explore mode and the run of the day, turn the balance challenge down, or switch it off and let gravity decide.
 - **Take the photo.** Freeze the scene, fly the camera, and save it at 3840 pixels wide.
 
 Playable in **English, 中文 and 日本語**.

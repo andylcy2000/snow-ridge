@@ -43,6 +43,7 @@ export class Post{
     this.rt=rt({type:THREE.HalfFloatType,format:THREE.RGBAFormat,samples,depthBuffer:true});this.B=Array.from({length:LEV},()=>rt());this.R=[rt(),rt()];this.ldr=rt({type:THREE.UnsignedByteType,format:THREE.RGBAFormat,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
     this.strength=.13;this.threshold=2.3;this.mB=m(BRIGHT,{uT:{value:1}});this.mD=m(DOWN);this.mU=m(UP,{uK:{value:1}},{transparent:true,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.ConstantAlphaFactor});this.mM=m(MASK);this.mR=m(RAYS,{uSS:{value:null}});this.mS=m(SOFT);this.mE=m(EASU,{uK:{value:new THREE.Vector4()}});
     this.uniforms={tDiffuse:{value:this.rt.texture},tBloom:{value:this.B[0].texture},tRay:{value:this.R[1].texture},uBl:{value:0},uExp:{value:1.25},uSp:{value:0},uV:{value:.24},uSat:{value:1.2},uT:{value:0},uTint:{value:new THREE.Vector3(1,1,1)},uFade:{value:1},uSS:{value:new THREE.Vector4()},uWarm:{value:0},uPx:{value:new THREE.Vector2()}};this.mR.uniforms.uSS=this.uniforms.uSS;this.mG=m(GRADE,this.uniforms);}
+  get mats(){return [this.mB,this.mD,this.mU,this.mM,this.mR,this.mS,this.mE,this.mG];}
   get readBuffer(){return this.rt;}
   // size of the picture on the screen; `k` = part of it that is really drawn
   setPixelRatio(p){this.pr=p;this.size();}

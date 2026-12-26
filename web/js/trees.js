@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {U,COMMON,SURF,LIGHT,mat,mulberry} from './glsl.js';
 import {lightVP} from './mb.js';
 import {flora,pick} from './flora.js';
+import {Ridge} from './ridge.js';
 const AW=3584,AU=1024/AW; // seven cells of 512: fir bough, twigs, leaves, grass, hanging fir spray, cherry blossom, pine needles
 function cardAtlas(){
   const c=document.createElement('canvas');c.width=AW;c.height=512;const x=c.getContext('2d'),r=mulberry(11);
@@ -179,7 +180,7 @@ export class Forest{
     const bu={tAlb:{value:this.rtA.texture},tNor:{value:this.rtN.texture},uFade:this.uFade,uFar:{value:opt.far},uDim:{value:this.models.map(m=>new THREE.Vector4(m.w,m.h,.22,1))},uLight:{value:0},uLVP:this.lightVP};
     this.bm=mat({vertexShader:BV,fragmentShader:BF,uniforms:bu,alphaToCoverage:true,side:THREE.DoubleSide});
     this.bs=mat({vertexShader:BV,fragmentShader:'varying vec2 vU;uniform sampler2D tAlb;void main(){if(texture2D(tAlb,vU).a<.4)discard;gl_FragColor=vec4(1.);}',uniforms:{...bu,uLight:{value:1}},side:THREE.DoubleSide,colorWrite:false});
-    this.last=new THREE.Vector3(1e9,0,0);
+    this.last=new THREE.Vector3(1e9,0,0);this.ridge=new Ridge();
   }
   // the shapes that grow at this resort take the ten places; the pictures for the distance are drawn anew when they differ from the last ones
   plant(){const L=[];this.slot={};for(const k of this.fl.kinds){this.slot[k]=[];KIND[k].forEach((_,i)=>{this.slot[k].push(L.length);L.push(shape(k,i));});}this.count=L.length;while(L.length<NM)L.push(L[0]);
@@ -195,7 +196,7 @@ export class Forest{
     [this.rtA,this.rtN].forEach((rt,k)=>{r.setRenderTarget(rt);rt.scissorTest=false;rt.viewport.set(0,0,W,H);r.setRenderTarget(rt);r.clear();let q=0;ms.forEach((me,j)=>{const m=this.models[j];me.material=mats[k];sc.clear();sc.add(me);for(let i=0;i<NV;i++){const a=i/NV*Math.PI*2;cam.left=-m.w;cam.right=m.w;cam.bottom=-.5;cam.top=m.h-.5;cam.near=1;cam.far=60;cam.position.set(Math.sin(a)*30,0,Math.cos(a)*30);cam.lookAt(0,0,0);cam.updateProjectionMatrix();rt.viewport.set(i*256,j*384,256,384);r.setRenderTarget(rt);const last=++q===N;rt.hold=!last;rt.texture.generateMipmaps=last;r.render(sc,cam);}});rt.viewport.set(0,0,W,H);});
     r.setRenderTarget(null);r.setClearColor(old,oa);r.autoClear=ac;
   }
-  setWorld(w,ob){this.clear();this.w=w;this.key=w.meta.key;this.low=!!w.meta.marble;this.fl=flora(this.key,this.low);this.plant();this.extra=new Map();this.cherries=null;if(this.fl.cherry)this.orchard(w,ob||{obb:[],pyl:[]});}
+  setWorld(w,ob){this.clear();this.ridge.reset();this.w=w;this.key=w.meta.key;this.low=!!w.meta.marble;this.fl=flora(this.key,this.low);this.plant();this.extra=new Map();this.cherries=null;if(this.fl.cherry)this.orchard(w,ob||{obb:[],pyl:[]});}
   // short rows of cherry trees round the lowest stations (or houses, where there is no lift), clear of runs, roads, cables and walls
   orchard(w,{obb,pyl}){let h=7;for(const c of this.key)h=h*31+c.charCodeAt(0)|0;const r=mulberry(h),S=[],P=[],at=w.meta.lifts.length?w.meta.lifts.map(l=>{const a=l.pts[0],b=l.pts[l.pts.length-1];return w.H0(a[0],a[1])<w.H0(b[0],b[1])?a:b;}):w.meta.buildings.map(b=>[b[0],b[1]]);
     for(const p of at.map(a=>[a[0],a[1],w.H0(a[0],a[1])]).sort((a,b)=>a[2]-b[2])){if(S.length>5)break;if(w.inside(p[0],p[1],60)&&S.every(q=>Math.hypot(q[0]-p[0],q[1]-p[1])>220))S.push(p);}
@@ -205,28 +206,30 @@ export class Forest{
     this.cherries=P;for(const q of P){const k=Math.floor(q[0]/CH)+','+Math.floor(q[1]/CH);let a=this.extra.get(k);if(!a)this.extra.set(k,a=[]);a.push(q);}}
   clear(){for(const c of this.chunks.values()){if(c.mesh){this.group.remove(c.mesh);this.shadowGroup.remove(c.sm);c.geo.dispose();}}this.chunks.clear();this.queue=[];this.last.set(1e9,0,0);}
   gen(cx,cz){ // deterministic scatter; the same list drives rendering and collisions
-    const w=this.w,st=this.opt.step*(this.key==='yangming'?.85:1),n=Math.round(CH/st),r=mulberry((cx*73856093)^(cz*19349663)),I=[],J=[],g=[0,0,0];let lo=1e9,hi=-1e9;const F=this.fl,S=this.slot,ex=this.extra.get(cx+','+cz),[t0,t1]=w.meta.treeline,ss=THREE.MathUtils.smoothstep,ym=this.key==='yangming';
-    if(ex)for(const q of ex){const y=w.H0(q[0],q[1]);I.push(q[0],y,q[1],q[4]);J.push(q[2],S.cherry[q[3]],q[5],.02);lo=Math.min(lo,y);hi=Math.max(hi,y);}
+    const w=this.w,st=this.opt.step*(this.key==='yangming'?.85:1),n=Math.round(CH/st),r=mulberry((cx*73856093)^(cz*19349663)),I=[],J=[],g=[0,0,0];let lo=1e9,hi=-1e9,top=-1e9;const F=this.fl,S=this.slot,ex=this.extra.get(cx+','+cz),[t0,t1]=w.meta.treeline,ss=THREE.MathUtils.smoothstep,ym=this.key==='yangming';
+    if(ex)for(const q of ex){const y=w.H0(q[0],q[1]);I.push(q[0],y,q[1],q[4]);J.push(q[2],S.cherry[q[3]],q[5],.02);lo=Math.min(lo,y);hi=Math.max(hi,y);top=Math.max(top,y+12*q[2]);}
     for(let a=0;a<n;a++)for(let b=0;b<n;b++){const x=(cx+(a+r())/n)*CH,z=(cz+(b+r())/n)*CH,q=r(),ty=r(),sc=r(),ro=r(),hu=r();if(!w.inside(x,z,8))continue;const td=w.M(0,x,z);const gr=ym?w.M(1,x,z):0,grass=ym&&q>td*1.05;if(grass?q>td*1.05+gr*.85:(q>td*1.05||td<.05))continue;if(w.SD(x,z)>(ym&&!grass?-3.4:-2.2))continue;if(ym&&w.R(3,x,z)>(grass?.10+.32*hu:.14))continue;
 if(ex&&ex.some(q=>Math.hypot(q[0]-x,q[1]-z)<4.5))continue;
       const y=w.H0(x,z),con=Math.min(F.max,Math.max(F.min,w.M(1,x,z)))*(1-F.top*ss(y,t0-220,t0)),up=ss(y,F.z0,F.z1);let k,kd,s=.62+.72*sc,rime=THREE.MathUtils.clamp((y-(t0-250))/350,0,1)*.8;
       if(ym){if(grass){k=S.grass[0];s=.75+.55*sc;rime=.10+.25*hu;}else{const cd=CEDAR.some(c=>Math.hypot(x-c[0],z-c[1])<c[2]);kd=ty<(cd?.6:.05)?'fir':'ever';k=S[kd][kd==='fir'?(sc>.5?0:1):hu>.42?0:1];s=(.72+.55*sc)*(kd==='fir'?.72:1)*(1-.34*ss(y,820,1080));rime=.04+.34*ss(y,500,1050)+.10*hu;}}
       else if(F.juhyo&&y>1360){const f=THREE.MathUtils.clamp((y-1360)/130,0,1);if(ty<f){k=S.juhyo[sc>.5?0:1];s=.7+.65*hu;}else{k=ty<.9?S.fir[0]:S.pale[1];rime=.9;}}
       else{const nd=ty<con;kd=nd?pick(F.con,up,ty/con):pick(F.leaf,up,(ty-con)/(1-con));const L=S[kd];k=L[L.length<2?0:nd?(sc>.45?0:1):kd==='ever'?(hu>.40?0:1):hu>.55?1:0];if(!nd&&this.low){/* evergreen forest of the warm lower valley */s*=.86;rime=.05+.30*ss(y,300,1700)+.10*hu;}}
-      s*=F.s;s*=1-.45*ss(y,t0-150,t1);{const a=w.liftClear?w.liftClear[Math.round((z+w.hz)/w.cell)*w.nx+Math.round((x+w.hx)/w.cell)]:99;if(a<99&&(a<3||this.models[k].h*s*1.04>a))continue;}I.push(x,y,z,ro*6.283);J.push(s,k,hu,rime);if(y<lo)lo=y;if(y>hi)hi=y;}
-    return {I:new Float32Array(I),J:new Float32Array(J),n:I.length/4,lo,hi,cx,cz};
+      s*=F.s;s*=1-.45*ss(y,t0-150,t1);{const a=w.liftClear?w.liftClear[Math.round((z+w.hz)/w.cell)*w.nx+Math.round((x+w.hx)/w.cell)]:99;if(a<99&&(a<3||this.models[k].h*s*1.04>a))continue;}I.push(x,y,z,ro*6.283);J.push(s,k,hu,rime);if(y+this.models[k].h*s>top)top=y+this.models[k].h*s;if(y<lo)lo=y;if(y>hi)hi=y;}
+    return {I:new Float32Array(I),J:new Float32Array(J),n:I.length/4,lo,hi,top,cx,cz,hid:false};
   }
   get(cx,cz){const k=cx+','+cz;let c=this.chunks.get(k);if(!c){c=this.gen(cx,cz);this.chunks.set(k,c);if(c.n){const g=c.geo=new THREE.InstancedBufferGeometry();g.index=this.quad.index;g.setAttribute('position',this.quad.attributes.position);g.setAttribute('aI',new THREE.InstancedBufferAttribute(c.I,4));g.setAttribute('aJ',new THREE.InstancedBufferAttribute(c.J,4));g.instanceCount=c.n;
       g.boundingSphere=new THREE.Sphere(new THREE.Vector3((cx+.5)*CH,(c.lo+c.hi)/2+8,(cz+.5)*CH),Math.hypot(CH*.72,(c.hi-c.lo)/2+10));c.mesh=new THREE.Mesh(g,this.bm);c.sm=new THREE.Mesh(g,this.bs);c.sm.frustumCulled=false;c.mesh.renderOrder=2+Math.round(Math.hypot(cx-(this.ccx??cx),cz-(this.ccz??cz)));this.group.add(c.mesh);this.shadowGroup.add(c.sm);}}return c;}
   update(cam,budget=5){
     const w=this.w;if(!w)return;const F=this.reach||this.opt.far,cx=Math.floor(cam.x/CH),cz=Math.floor(cam.z/CH),R=Math.ceil(F/CH);
     if(this.ccx!==cx||this.ccz!==cz||this.last.x>1e8){this.ccx=cx;this.ccz=cz;this.queue=[];for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++){const d=Math.hypot(a,b);if(d*CH<F+CH&&!this.chunks.has((cx+a)+','+(cz+b))&&Math.abs((cx+a+.5)*CH)<w.hx+CH&&Math.abs((cz+b+.5)*CH)<w.hz+CH)this.queue.push([d,cx+a,cz+b]);}this.queue.sort((p,q)=>q[0]-p[0]);
-      for(const [k,c] of this.chunks){const d=Math.hypot(c.cx-cx,c.cz-cz)*CH;if(d>F*1.35){if(c.mesh){this.group.remove(c.mesh);this.shadowGroup.remove(c.sm);c.geo.dispose();}this.chunks.delete(k);}else if(c.mesh){c.mesh.visible=d<F+CH;c.mesh.renderOrder=2+Math.round(d/CH);}}}
+      for(const [k,c] of this.chunks){const d=Math.hypot(c.cx-cx,c.cz-cz)*CH;if(d>F*1.35){if(c.mesh){this.group.remove(c.mesh);this.shadowGroup.remove(c.sm);c.geo.dispose();}this.chunks.delete(k);}else if(c.mesh){c.near=d<F+CH;c.mesh.visible=c.near&&!c.hid;c.mesh.renderOrder=2+Math.round(d/CH);}}}
     const t=performance.now();while(this.queue.length&&performance.now()-t<budget){const q=this.queue.pop();this.get(q[1],q[2]);}
+    {const g=this.ridge,ok=g.step(w,cam);if(g.jump||ok)for(const c of this.chunks.values())if(c.mesh){c.hid=ok&&g.hides((c.cx+.5)*CH,(c.cz+.5)*CH,CH*.7072+3,c.top);c.mesh.visible=c.near!==false&&!c.hid;}}
     for(const c of this.chunks.values())if(c.sm){const d=Math.hypot((c.cx+.5)*CH-cam.x,(c.cz+.5)*CH-cam.z);c.sm.visible=d<300;}
     if(this.last.distanceTo(cam)>5){this.last.copy(cam);const N=this.near,L=[];for(const m of N)m.n=0;const r=this.R+8,r2=r*r;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const c=this.get(cx+a,cz+b);for(let i=0;i<c.n;i++){const k=i*4,dx=c.I[k]-cam.x,dz=c.I[k+2]-cam.z,d=dx*dx+dz*dz;if(d<=r2)L.push([d,c,k]);}}/* near ones first: they hide others, and if there are too many the far ones are left out */L.sort((p,q)=>p[0]-q[0]);for(const [,c,k] of L){const m=N[c.J[k+1]];if(m.n>=m.N)continue;const A=m.a.array,B=m.b.array,o=m.n++*4;for(let i=0;i<4;i++){A[o+i]=c.I[k+i];B[o+i]=c.J[k+i];}}for(const m of N){m.g.instanceCount=m.n;m.a.needsUpdate=m.b.needsUpdate=true;}}
   }
   hit(x,z,y,rad){const cx=Math.floor(x/CH),cz=Math.floor(z/CH);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(a<0&&x-cx*CH>3||a>0&&(cx+1)*CH-x>3||b<0&&z-cz*CH>3||b>0&&(cz+1)*CH-z>3)continue;const c=this.get(cx+a,cz+b);for(let i=0;i<c.n;i++){const k=i*4,dx=c.I[k]-x,dz=c.I[k+2]-z;if(Math.abs(dx)>3||Math.abs(dz)>3)continue;const m=this.models[c.J[k+1]];if(m.r<0)continue;const R=m.r*c.J[k]+rad;if(dx*dx+dz*dz<R*R&&y<c.I[k+1]+m.h*c.J[k])return [c.I[k],c.I[k+2],R];}}return null;}
+  get mats(){return [this.bm,this.bs];}
   // nothing beyond r metres is worth growing (heavy snow); 0 = the usual distance
   limit(r){if((this.reach||0)===r)return;this.reach=r;this.bm.uniforms.uFar.value=this.bs.uniforms.uFar.value=r||this.opt.far;this.ccx=null;}
   // trees whose shadow falls into one of the strips R ([x0,y0,x1,y1] in metres across the light), no more than 115 m up or down the ray from c

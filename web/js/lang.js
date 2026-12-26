@@ -76,7 +76,7 @@ GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石
 畫面更新率 ¦ Frame rate ¦ フレームレート
 省電 ¦ Power saving ¦ 省電力
 標準 ¦ Standard ¦ 標準
-標準每秒最多 60 張。省電每秒 30 張,電腦比較不熱、也比較安靜。 ¦ Standard: at most 60 pictures a second. Power saving: 30 a second, so the computer stays cooler and quieter. ¦ 標準は毎秒最大60枚。省電力は毎秒30枚で、パソコンの発熱と騒音を抑えます。
+標準每秒最多 60 張。省電每秒 30 張,電腦比較不熱、也比較安靜。120 fps 需要 120 Hz 以上的螢幕,比較耗電、也比較熱;顯示卡來不及畫時,會自動降低解析度。 ¦ Standard: at most 60 pictures a second. Power saving: 30 a second, so the computer stays cooler and quieter. 120 fps needs a screen of 120 Hz or more, uses more power and runs hotter. If the graphics card cannot keep up, the resolution drops by itself. ¦ 標準は毎秒最大60枚。省電力は毎秒30枚で、パソコンの発熱と騒音を抑えます。120 fps には120 Hz以上の画面が必要で、消費電力と発熱が増えます。描画が間に合わないときは解像度が自動で下がります。
 等待解鎖 {0} ¦ {0} still to unlock ¦ 未解放 {0}
 故事模式解鎖 {0} ¦ {0} unlocked in story mode ¦ ストーリーで解放 {0}
 目前連不上對戰伺服器 ¦ The match server cannot be reached right now ¦ 対戦サーバーに接続できません
@@ -919,6 +919,7 @@ High1 渡假村 ¦ High1 Resort ¦ ハイワンリゾート
 途中改過,不列入紀錄 ¦ Changed on the way, does not count as a record ¦ 途中で変更したため記録に含めない
 按 Esc 暫停、設定或退出 ¦ Esc: pause, settings, leave ¦ Esc で一時停止・設定・終了
 回到故事或首頁,任務會保留,下次從頭開始。放棄會算作沒有完成,並用掉今年的一次任務。 ¦ Going back to the story or the home page keeps the task: next time it starts from the beginning. Giving up counts as not finished and uses up one of this year's tasks. ¦ ストーリーやホームに戻っても仕事は残り、次は最初から始まる。あきらめると未完了となり、今年の仕事を 1 回使う。
+僅適用探索模式與每日一條雪道。故事模式固定為「高」,雙人對戰固定為「低」。 ¦ Only for Explore mode and Run of the day. Story mode is always High, two-player races are always Low. ¦ 探索モードと「毎日の 1 本」だけに適用。ストーリーモードは常に「高」、2人対戦は常に「低」。
 陡坡與超速的控制難度 ¦ Difficulty on steep slopes and at speed ¦ 急斜面とスピード超過の難しさ
 高:坡愈陡、滑得愈快就愈難站穩。低:能穩住的速度高約三成,穩定度掉得慢。關閉:不會因為超速或陡坡摔倒,速度只受重力、摩擦和空氣阻力影響;撞到樹、岩石,或落地時板子方向不對還是會摔。三種難度的最佳紀錄分開記。 ¦ High: the steeper and faster it gets, the harder it is to stay up. Low: you stay steady at about 30% more speed and lose balance slowly. Off: speed and steepness never make you fall, and only gravity, friction and air resistance set your speed. Hitting trees or rocks, or landing sideways, still makes you fall. Each setting keeps its own best times. ¦ 高:急で速いほど立っているのが難しい。低:安定して滑れる速度が約 3 割上がり、バランスはゆっくり減る。オフ:スピードや急斜面では転ばず、速度は重力・摩擦・空気抵抗だけで決まる。木や岩にぶつかったり、板が横を向いたまま着地したりすると転ぶ。ベスト記録は設定ごとに別々に残る。
 單板自動調頭 ¦ Swap keys when riding tail first (snowboard) ¦ スノーボードの方向キー自動切り替え

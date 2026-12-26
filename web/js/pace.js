@@ -3,21 +3,23 @@
 // enlarges them; only when that is not enough does the distance get less detail.
 const STEPS=[[1,1],[.88,1],[.77,1],[.68,1],[.68,.8],[.59,.8],[.5,.8],[.5,.6]]; // [part of the width and height, detail]
 const FULL=.90,GOAL=.80; // parts of the time there is for one picture: too slow, with the rest of the browser's work; room enough to go up again
-// Which refreshes of the screen get a picture: at most 60 a second, whatever the screen can do. A graphics chip inside the processor shares its power with it:
+// Which refreshes of the screen get a picture: at most 60 a second, whatever the screen can do (120 only for those who ask for it). A graphics chip inside the processor shares its power with it:
 // drawing 144 pictures a second uses that up within seconds and both slow down to half their speed, and a big card gets hot and loud for something hardly
 // anybody sees. On a screen that is no multiple of 60 the refresh nearest to the due time is taken, so the gaps differ by one refresh at most.
 export class Beat{
-  // want: 'low' = 30 a second, otherwise 60
+  // want: 'low' = 30 a second, 'high' = 120, otherwise 60
   constructor(want){this.want=want;this.D=[];this.gap=1000/60;this.due=0;}
   // one picture in so many milliseconds; `calm`: another window is in front, so half as many will do
-  get per(){return this.calm||this.want==='low'?1000/30:1000/60;}
+  get per(){return this.calm||this.want==='low'?1000/30:this.want==='high'?1000/120:1000/60;}
+  // the same for a screen that cannot show so many
+  get every(){return this.want==='high'?Math.max(this.per,Math.min(this.gap,1000/60)):this.per;}
   // true if this refresh gets a picture
   tick(now){const d=now-(this.l??now),T=this.per;this.l=now;if(d>1&&d<60)this.D.push(d);if(this.D.length>=60){this.gap=this.D.sort((a,b)=>a-b)[12];this.D=[];}
     // a screen of about this speed itself: every refresh, or now and then one would be left out
     if(this.gap>T*.94)return true;if(now+this.gap*.5<this.due)return false;this.due=Math.max(this.due+T,now+T-this.gap*.5);return true;}
   set(want,calm){this.want=want;this.calm=calm;}
   // the time a picture may take: the shortest gap there is
-  get time(){return Math.max(12.5,Math.min(1000/60,Math.floor(this.per/this.gap+.06)*this.gap));}
+  get time(){return Math.max(this.want==='high'?1000/144:12.5,Math.min(1000/60,Math.max(1,Math.floor(this.per/this.gap+.06))*this.gap));}
 }
 export class Pace{
   constructor(gl,start=0){this.gl=gl;this.first=start;this.x=gl.getExtension('EXT_disjoint_timer_query_webgl2');this.i=start;this.q=null;this.g=0;this.n=0;this.am=0;this.wait=2000;this.t=0;this.time=this.per=1000/60;/* what there is for one, and from one to the next */}
