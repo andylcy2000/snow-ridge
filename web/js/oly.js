@@ -7,11 +7,11 @@ import {MB,objMat,objShadow} from './props.js';
 import {Race} from './race.js';
 const cl=(x,a,b)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);},rad=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const D=.25;
-export const OLY=[{n:Tr('雪上技巧'),d:Tr('25° 陡坡,滿場半公尺高的雪包,兩座小跳台。先煞車控速,轉彎吃掉每一顆'),c:'雪上技巧(奧運)'},{n:Tr('坡面障礙技巧'),d:Tr('連續滾浪加三座跳台,最後一座台高 5 m、平台 21 m;右側有較小的跳台'),c:'坡面障礙技巧(奧運)'},{n:Tr('空中技巧'),d:Tr('三座跳台:左 25°、中 33°、右 42°。約 45 km/h 起跳最剛好,太快會飛過落地坡'),c:'空中技巧(奧運)'}];
+export const OLY=[{n:Tr('雪上技巧'),d:Tr('25° 陡坡,滿場半公尺高的雪包,兩座小跳台。先煞車控速,轉彎吃掉每一顆'),c:'雪上技巧(賽場)'},{n:Tr('坡面障礙技巧'),d:Tr('連續滾浪加三座跳台,最後一座台高 5 m、平台 21 m;右側有較小的跳台'),c:'坡面障礙技巧(賽場)'},{n:Tr('空中技巧'),d:Tr('三座跳台:左 25°、中 33°、右 42°。約 45 km/h 起跳最剛好,太快會飛過落地坡'),c:'空中技巧(賽場)'}];
 // kickers: s = lip, q = lane centre (+ right), th = lip angle against the slope under it, H height, T flat deck, w width
-const DEF={'雪上技巧(奧運)':{k:'mogul',HW:19,lv:4,grade:[[0,6],[16,10],[22,25.1],[250,25.1],[262,14],[400,5]],zone:[[23,47],[69,204],[226,250]],J:[{s:55,q:0,th:25,H:.85,T:1.2,w:11,ld:12},{s:212,q:0,th:27,H:1.0,T:1.2,w:11,ld:12}]},
- '坡面障礙技巧(奧運)':{k:'slope',HW:46,lv:4,roll:[[34,126,1.0],[388,452,1.15]],J:[{s:208,q:-9,th:24,H:2.0,T:9,w:13},{s:208,q:10,th:18,H:1.1,T:5,w:10},{s:322,q:-9,th:27,H:3.0,T:13,w:14},{s:322,q:10,th:20,H:1.5,T:7,w:10},{s:520,q:-9,th:31,H:5.0,T:21,w:17},{s:520,q:12,th:22,H:2.1,T:10,w:11}]},
- '空中技巧(奧運)':{k:'air',HW:21,lv:4,grade:[[0,8],[6,20.2],[45,20.2],[51,3],[66,3],[69,33],[93,33],[104,7],[300,5]],J:[{s:59,q:-9,th:25,H:1.0,T:.6,w:4.2,ld:0},{s:59,q:0,th:33,H:1.6,T:.6,w:4.2,ld:0},{s:59,q:9,th:42,H:2.4,T:.6,w:4.2,ld:0}]}};
+const DEF={'雪上技巧(賽場)':{k:'mogul',HW:19,lv:4,grade:[[0,6],[16,10],[22,25.1],[250,25.1],[262,14],[400,5]],zone:[[23,47],[69,204],[226,250]],J:[{s:55,q:0,th:25,H:.85,T:1.2,w:11,ld:12},{s:212,q:0,th:27,H:1.0,T:1.2,w:11,ld:12}]},
+ '坡面障礙技巧(賽場)':{k:'slope',HW:46,lv:4,roll:[[34,126,1.0],[388,452,1.15]],J:[{s:208,q:-9,th:24,H:2.0,T:9,w:13},{s:208,q:10,th:18,H:1.1,T:5,w:10},{s:322,q:-9,th:27,H:3.0,T:13,w:14},{s:322,q:10,th:20,H:1.5,T:7,w:10},{s:520,q:-9,th:31,H:5.0,T:21,w:17},{s:520,q:12,th:22,H:2.1,T:10,w:11}]},
+ '空中技巧(賽場)':{k:'air',HW:21,lv:4,grade:[[0,8],[6,20.2],[45,20.2],[51,3],[66,3],[69,33],[93,33],[104,7],[300,5]],J:[{s:59,q:-9,th:25,H:1.0,T:.6,w:4.2,ld:0},{s:59,q:0,th:33,H:1.6,T:.6,w:4.2,ld:0},{s:59,q:9,th:42,H:2.4,T:.6,w:4.2,ld:0}]}};
 class Patch{
   constructor(w,c,d){this.w=w;this.c=c;this.d=d;this.k=d.k;c.feat=this;c.level=d.lv;const P=c.pts,A=this.A=P[0],B=P[P.length-1],L=Math.hypot(B[0]-A[0],B[1]-A[1]);this.u=[(B[0]-A[0])/L,(B[1]-A[1])/L];this.n=[-this.u[1],this.u[0]];this.yaw=Math.atan2(...this.u);this.L=L;this.HW=d.HW;
     // the mapped line may bend a little: the lane centre follows it

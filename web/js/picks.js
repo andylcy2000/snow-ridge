@@ -28,8 +28,8 @@ kiroro|長峰第2-A|平均 17° 的中級坡,坡面整齊,適合刻滑 ¦ A regu
 kiroro|朝里第2-C|前段接近 38°,是這裡最陡的地方之一 ¦ Close to 38° in one place, among the steepest here ¦ 最大約 38°。ここで最も急な場所のひとつ
 kiroro|エキスパートA|不壓雪的長上級道,陡緩交錯 ¦ A long ungroomed run that keeps changing between steep and flat ¦ 長い非圧雪の上級コース。急と緩が交互に来る
 teine|ナチュラル|從山頂繞下來的三公里初級道,景色最好 ¦ Three easy kilometres round the mountain from the top, with the best views ¦ 山頂から回り込む 3 km の初級コース。眺めが一番いい
-teine|女子大回転(1972 札幌オリンピック)|1972 年札幌冬奧女子大回轉的比賽場地 ¦ Where the women's giant slalom of the 1972 Sapporo Olympics was held ¦ 1972 年札幌五輪、女子大回転の舞台
-teine|男女回転(1972 札幌オリンピック)|1972 年札幌冬奧的迴轉賽場地,短而陡 ¦ The slalom hill of the 1972 Sapporo Olympics: short and steep ¦ 1972 年札幌五輪の回転競技の舞台。短くて急
+teine|女子大回転コース|1972 年國際大賽女子大回轉的比賽場地 ¦ Where the women's giant slalom of a 1972 international event was held ¦ 1972 年の国際大会、女子大回転の舞台
+teine|男女回転コース|1972 年國際大賽的迴轉賽場地,短而陡 ¦ The slalom hill of a 1972 international event: short and steep ¦ 1972 年の国際大会の回転競技の舞台。短くて急
 teine|シティビューパノラマ|面向札幌市區滑下去,傍晚特別值得 ¦ Skiing toward the city of Sapporo, best near dusk ¦ 札幌の街に向かって滑る。夕方が特におすすめ
 teine|北かべ|平均 22° 的北面陡坡,雪況硬的時候別逞強 ¦ A north face of 22° on average; take care when it is hard ¦ 平均 22° の北斜面。硬い日は無理をしない
 appi|ヤマバトコース|超過四公里的初級道,安比最長的一條 ¦ More than 4 km and still a beginner run, the longest at Appi ¦ 4 km を超える初級コース。安比で最長
@@ -65,10 +65,10 @@ nozawa|18 チャレンジ39°のカベ|名字寫著 39°,野澤最直接的挑�
 shiga|国道292号 林間コース|冬天封閉的公路變成三公里雪道,平均只有 4° ¦ A road closed in winter becomes 3 km of run at only 4° ¦ 冬季閉鎖の国道が 3 km のコースに。平均わずか 4°
 shiga|A1 ジャイアントスラロームコース|燒額山的長中級道,落差四百五十公尺 ¦ The long intermediate run of Yakebitaiyama, 450 m of drop ¦ 焼額山の長い中級コース。標高差 450 m
 shiga|東館山林間コース|將近兩公里的林間緩坡 ¦ Almost 2 km of easy slope among the trees ¦ 約 2 km の林間緩斜面
-shiga|ワールドカップコース|平均 15°,坡面開闊,適合放大轉彎 ¦ Open and 15° on average, for wide turns ¦ 平均 15° の開けた斜面。大きなターンに
+shiga|国際コース|平均 15°,坡面開闊,適合放大轉彎 ¦ Open and 15° on average, for wide turns ¦ 平均 15° の開けた斜面。大きなターンに
 shiga|A5 YAKEBI WALL|短短一段,最陡約 36° ¦ Short, and up to about 36° ¦ 短いが最大約 36°
 happo|リーゼンスラロームコース|八方的代表,落差七百公尺,腿會記得 ¦ The signature run of Happo: 700 m of drop your legs will remember ¦ 八方の代名詞。標高差 700 m は脚が覚える
-happo|オリンピックコースI|1998 年長野冬奧滑降賽用過的山坡 ¦ On the hill used for the downhill of the 1998 Nagano Olympics ¦ 1998 年長野五輪の滑降で使われた山腹
+happo|大会コースI|1998 年國際大賽滑降賽用過的山坡 ¦ On the hill used for the downhill of a 1998 international event ¦ 1998 年の国際大会の滑降で使われた山腹
 happo|黒菱林道コース|將近五公里的林道,慢慢看北阿爾卑斯 ¦ Nearly 5 km of forest road with time to look at the Northern Alps ¦ 約 5 km の林道。北アルプスを眺めながら
 happo|スカイラインコース|平均 17° 的中級道,接在兎平下面 ¦ An intermediate run of 17° on average below Usagidaira ¦ 平均 17° の中級コース。兎平の下に続く
 happo|黒菱ゲレンデ|平均 22° 的陡坡,常常整面都是饅頭 ¦ 22° on average and often covered in moguls ¦ 平均 22° の急斜面。一面コブになることが多い
@@ -117,7 +117,7 @@ verbier|Chassoure-Tortin|韋爾比耶有名的大雪包坡,一條超過四公里
 verbier|FIS|落差將近八百公尺的比賽道 ¦ A race run with nearly 800 m of drop ¦ 標高差約 800 m のレースコース
 verbier|Attelas|兩公里多的中級道,韋爾比耶的日常路線 ¦ Over 2 km of intermediate slope, everyday Verbier ¦ 2 km 超の中級コース。ヴェルビエの定番
 verbier|Route des Ruinettes|將近五公里的緩坡林道,回到村子 ¦ Nearly 5 km of mild road back to the village ¦ 村へ戻る約 5 km のゆるやかな道
-wengen|Lauberhorn Weltcup-Abfahrt|世界盃最長的滑降賽道,落差一千公尺 ¦ The longest downhill of the World Cup, 1000 m of drop ¦ ワールドカップ最長の滑降コース。標高差 1000 m
+wengen|Lauberhorn Abfahrt|國際賽事中最長的滑降賽道,落差一千公尺 ¦ The longest downhill in international racing, 1000 m of drop ¦ 国際大会で最長の滑降コース。標高差 1000 m
 wengen|22 號雪道|八公里半的初級道,落差超過一千公尺 ¦ 8.5 km for beginners with more than 1000 m of drop ¦ 8.5 km の初級コース。標高差は 1000 m 超
 wengen|Wengernalp - Allmend|沿著少女峰鐵路的方向緩緩下山 ¦ Gently down beside the line of the mountain railway ¦ 登山鉄道に沿うようにゆるやかに下る
 wengen|Engi|將近兩公里半的中級道,艾格北壁就在旁邊 ¦ Almost 2.5 km of intermediate slope near the Eiger ¦ 約 2.5 km の中級コース。アイガーのそばを滑る
@@ -132,13 +132,13 @@ stanton|Valfagehr 2|將近三公里的初級道,落差六百多公尺 ¦ Nearly 
 stanton|Steißbachtal|各條路線匯合的山谷,一路滑回聖安東 ¦ The valley where the runs meet on the way to St. Anton ¦ コースが合流する谷。サンクト・アントンへ戻る
 stanton|Schindlerrinnen|從辛德勒峰下來的陡溝,最陡約 38° ¦ Steep gullies below the Schindler, up to about 38° ¦ シンドラーから落ちる急な沢。最大約 38°
 stanton|Valluga - Pazieltal|從最高峰背面下到齊爾斯,現實中要有嚮導 ¦ Off the back of the highest peak; in reality only with a guide ¦ 最高峰の裏側を下る。現実ではガイドが必要
-courchevel|L'Éclipse 2|2023 年世錦賽男子滑降用過的賽道 ¦ Used for the men's downhill at the 2023 World Championships ¦ 2023 年世界選手権の男子滑降で使われたコース
+courchevel|L'Éclipse 2|2023 年國際大賽男子滑降用過的賽道 ¦ Used for the men's downhill at a 2023 international event ¦ 2023 年の国際大会の男子滑降で使われたコース
 courchevel|Grand Couloir|庫雪維爾最有名的陡溝,最陡約 37° ¦ The famous couloir of Courchevel, up to about 37° ¦ クールシュベルで有名なクーロワール。最大約 37°
 courchevel|Creux|四公里多的長道,落差八百公尺,坡度不陡 ¦ Over 4 km and 800 m of drop without being steep ¦ 4 km 超、標高差 800 m。それでも急ではない
 courchevel|Combe de la Saulire|從索利爾峰下來的寬中級道 ¦ The wide intermediate run down from the Saulire ¦ ソリール山頂から下る広い中級コース
 courchevel|Mauduit|落差超過一千公尺的中級道,中途記得休息 ¦ More than 1000 m of drop on an intermediate run: take a break ¦ 標高差 1000 m 超の中級コース。途中で休もう
-cortina|Schuss (Olimpia delle Tofane)|夾在兩片岩壁之間的直衝段,賽道的招牌 ¦ The straight shot between two rock walls, the emblem of the race course ¦ 二枚の岩壁の間を抜ける直滑降。コースの象徴
-cortina|Stratofana Olimpica|2026 年冬奧女子高山滑雪的山坡 ¦ On the hill of the women's alpine races of the 2026 Olympics ¦ 2026 年冬季五輪、女子アルペンの舞台となった山
+cortina|Schuss (Tofane)|夾在兩片岩壁之間的直衝段,賽道的招牌 ¦ The straight shot between two rock walls, the emblem of the race course ¦ 二枚の岩壁の間を抜ける直滑降。コースの象徴
+cortina|Stratofana|女子高山滑雪國際賽事使用的山坡 ¦ On the hill of the women's international alpine races ¦ 女子アルペン国際大会の舞台となった山
 cortina|Tofanina 2|三公里半的初級道,在多洛米蒂岩峰下面 ¦ An easy 3.5 km below the towers of the Dolomites ¦ ドロミテの岩峰の下を行く 3.5 km の初級コース
 cortina|Forcella Rossa|落差六百公尺,名字是「紅色埡口」 ¦ 600 m of drop; the name means red notch ¦ 標高差 600 m。名前は「赤い鞍部」
 cortina|Vertigine Bianca|「白色暈眩」,平均 24° ¦ White Vertigo, 24° on average ¦ 「白いめまい」。平均 24°
@@ -148,7 +148,7 @@ jackson|Gros Ventre|落差將近八百公尺的中級道 ¦ An intermediate run 
 jackson|North Hoback|平均 25° 的長野雪坡,下過雪馬上去 ¦ A long natural slope of 25° on average: go right after a storm ¦ 平均 25° の長い非圧雪斜面。降った直後に
 jackson|Lower Werner|平緩的初級道,暖身或收尾都好 ¦ A mild beginner run to warm up or to finish ¦ ゆるやかな初級コース。始めにも締めにも
 palisades|Mountain Run|三公里半的中級道,從高處一路滑回山腳 ¦ An intermediate 3.5 km back down to the base ¦ 上部からふもとまで 3.5 km の中級コース
-palisades|Moseley's (aka West Face)|以 1998 年冬奧雪上技巧金牌莫斯利命名 ¦ Named after Jonny Moseley, mogul gold medallist of 1998 ¦ 1998 年五輪モーグル金メダリスト、モズリーの名を持つ
+palisades|Moseley's (aka West Face)|以雪上技巧金牌選手莫斯利命名 ¦ Named after Jonny Moseley, mogul gold medallist ¦ モーグル金メダリスト、モズリーの名を持つ
 palisades|Siberia Bowl|寬大的高山碗,最陡約 31° ¦ A broad alpine bowl, up to about 31° ¦ 広大なボウル。最大約 31°
 palisades|Gold Coast|高處的初級坡,不用下山也能慢慢滑 ¦ An easy slope high on the mountain ¦ 山の上にある初級斜面
 palisades|Sherwood Run|山背面的中級道 ¦ An intermediate run on the far side of the mountain ¦ 山の裏側にある中級コース
@@ -173,11 +173,11 @@ bigsky|Horseshoe|四公里多的中級長道 ¦ Over 4 km of intermediate slope 
 bigsky|Mr. K|兩公里半的初級道,落差四百公尺 ¦ 2.5 km for beginners with 400 m of drop ¦ 2.5 km の初級コース。標高差 400 m
 bigsky|Elkhorn|落差將近五百公尺的上級道 ¦ An advanced run with nearly 500 m of drop ¦ 標高差約 500 m の上級コース
 whistler|Peak to Creek - Lower|落差一千公尺,從高山一路到溪邊的村子 ¦ 1000 m of drop from the alpine to the village at Creekside ¦ 標高差 1000 m。高山帯からクリークサイドの村へ
-whistler|Dave Murray Downhill - Upper|2010 年冬奧高山滑雪的賽道上段 ¦ The upper part of the alpine course of the 2010 Olympics ¦ 2010 年五輪アルペンコースの上部
+whistler|Dave Murray Downhill - Upper|國際高山滑雪賽道的上段 ¦ The upper part of an international alpine race course ¦ 国際アルペンコースの上部
 whistler|Burnt Stew Trail 2|繞過後山的緩道,初學者也能到高山區 ¦ An easy way round the back that opens the alpine to beginners ¦ 山の裏を回る緩やかな道。初心者も高山帯へ行ける
 whistler|Harmony Ridge|兩公里半的中級稜線道 ¦ 2.5 km of intermediate ridge ¦ 2.5 km の中級の尾根コース
 whistler|Saudan Couloir|以極限滑雪先驅索當命名,局部超過 40° ¦ Named after Sylvain Saudan, pioneer of steep skiing; over 40° in places ¦ 急斜面滑降の先駆者ソーダンの名を持つ。一部 40° 超
-pyeongchang|彩虹 1 Rainbow 1|2018 年平昌冬奧大回轉與迴轉的賽道 ¦ Slalom and giant slalom course of the 2018 Olympics ¦ 2018 年平昌五輪の大回転と回転のコース
+pyeongchang|彩虹 1 Rainbow 1|舉辦過國際大回轉與迴轉賽的賽道 ¦ A course that has held international slalom and giant slalom races ¦ 国際大会の大回転と回転が行われたコース
 pyeongchang|彩虹樂園 Rainbow Paradise|從山頂滑四公里多,落差六百五十公尺 ¦ Over 4 km from the summit with 650 m of drop ¦ 頂上から 4 km 超、標高差 650 m
 pyeongchang|黃金幻想 Gold Fantastic|黃金區的長上級道,坡度不會太兇 ¦ A long advanced run in the Gold area, not too fierce ¦ ゴールドエリアの長い上級コース。斜度はほどほど
 pyeongchang|黃金樂園 Gold Paradise|一公里半的溫和中級道 ¦ A mild intermediate 1.5 km ¦ 1.5 km のおだやかな中級コース
@@ -204,7 +204,7 @@ catedral|Punta Nevada|一公里半的中級坡,下降三百多公尺 ¦ 1.4 km o
 catedral|La laguna|沒有壓雪的野雪路線,局部 35° ¦ An ungroomed line with pitches of 35° ¦ 圧雪していない自然の斜面。一部 35°
 avoriaz|瑞士牆 Chavanette (Le Mur Suisse)|號稱全世界最難滑的雪道:從法瑞國界直落瑞士,最陡超過 40°,滿坡都是雪包 ¦ Often called the hardest run in the world: straight off the French-Swiss border, over 40° at its steepest and covered in moguls ¦ 「世界一難しいコース」とも呼ばれる。フランスとスイスの国境から一気に落ち、最大 40° 超、全面コブ
 avoriaz|Ripaille - Grand Paradis|七公里長道,從瑞士側的高原一路滑到尚佩里谷底 ¦ 7 km from the Swiss plateau down to the valley at Champéry ¦ 7 km のロングコース。スイス側の高原からシャンペリーの谷まで
-avoriaz|Jean Vuarnet|以催生阿沃里亞的 1960 年冬奧滑降金牌得主命名 ¦ Named after the 1960 Olympic downhill champion who helped to create Avoriaz ¦ アヴォリアーズ誕生に尽くした 1960 年五輪滑降金メダリストの名を冠する
+avoriaz|Jean Vuarnet|以催生阿沃里亞的滑降冠軍命名 ¦ Named after the downhill champion who helped to create Avoriaz ¦ アヴォリアーズ誕生に尽くした滑降王者の名を冠する
 avoriaz|Crôt|三公里的初級道,從禁止汽車的山城滑到纜車谷底站 ¦ 3 km of easy skiing from the car-free village to the valley cable car ¦ 3 km の初級コース。車の入れない山の街からロープウェイの谷駅へ
 avoriaz|Abricotine|從兩千兩百公尺出發,四公里都是緩坡 ¦ 4 km of gentle slope from 2,200 m ¦ 標高 2,200 m から 4 km、ずっと緩斜面
 etna|(火山口南坡滑降 Crater Descent South)|從冒煙的火山口旁往下五公里,腳下是黑色熔岩,遠方是地中海 ¦ 5 km from beside the smoking craters, over black lava with the Mediterranean in the distance ¦ 噴煙を上げる火口のそばから 5 km。黒い溶岩の上を、地中海を望みながら

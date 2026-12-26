@@ -23,11 +23,11 @@ export class Ruyi{
       if(s>100&&s<400&&a<hf){const [A,B]=this.hills,t=ss(12,20,q),y=this.prof(A,s-A.s)*(1-t)+this.prof(B,Math.max(0,s-B.s))*t,e=ss(0,14,hf-a)*(1-ss(385,400,s));if(s>A.s+4&&(t<.01||s>B.s+4))w.h[k]+=(y-w.h[k])*e;}}
     w.meta.buildings=w.meta.buildings.filter(b=>{const [s,q]=this.uv(b[0],b[1]);return !(s>-110&&s<470&&Math.abs(q-MID)<118);});
     w.meta.lifts=w.meta.lifts.filter(l=>!l.pts.some(p=>{const [s,q]=this.uv(p[0],p[1]);return s>-80&&s<440&&Math.abs(q-MID)<90;}));}
-  courses(){this.list=this.hills.map((h,i)=>{const pts=[];for(let s=h.top;s<390;s+=8)pts.push(this.xz(s,h.q));const c={name:h.n,level:4,len:Math.round(h.len+h.flat+90),max:Math.round(h.bp),top:Math.round(h.P[h.P.length-1][1]),bot:Math.round(this.floor),surf:'g',zone:this.plain?Tr('冬奧跳台場地'):Tr('雪如意 國家跳台滑雪中心'),jump:i+1,pts,s:[0],obs:[]};let L=0;for(let k=1;k<pts.length;k++)c.s.push(L+=8);c.L=L;c.w=pts.map(()=>12);return c;});this.w.meta.courses.push(...this.list);}
+  courses(){this.list=this.hills.map((h,i)=>{const pts=[];for(let s=h.top;s<390;s+=8)pts.push(this.xz(s,h.q));const c={name:h.n,level:4,len:Math.round(h.len+h.flat+90),max:Math.round(h.bp),top:Math.round(h.P[h.P.length-1][1]),bot:Math.round(this.floor),surf:'g',zone:this.plain?Tr('跳台場地'):Tr('雪如意 國家跳台滑雪中心'),jump:i+1,pts,s:[0],obs:[]};let L=0;for(let k=1;k<pts.length;k++)c.s.push(L+=8);c.L=L;c.w=pts.map(()=>12);return c;});this.w.meta.courses.push(...this.list);}
   // the raised in-run replaces the ground for whoever stands on it
   add(x,z,g){const [s,q]=this.uv(x,z);if(s>120||s<0)return g;for(const h of this.hills)if(s<=h.s&&s>h.top&&Math.abs(q-h.q)<1.2){let a=0,b=h.P.length-1;while(b-a>1){const m=(a+b)>>1;h.P[m][0]>s?a=m:b=m;}const A=h.P[a],B=h.P[b],f=(A[0]-s)/(A[0]-B[0]||1),t=-Math.tan(A[2]+(B[2]-A[2])*f);g[0]=A[1]+(B[1]-A[1])*f;g[1]=t*this.u[0];g[2]=t*this.u[1];return g;}return g;}
   // ---------- building
-  // the other Olympic hills: two free-standing in-runs on raking legs, a start tower with a lift, timber boards along the landing slope
+  // the other hills: two free-standing in-runs on raking legs, a start tower with a lift, timber boards along the landing slope
   tower(b,V,gy,WH,MT,GL,DK,SN){const WD=[.40,.29,.19];for(const h of this.hills){const E=(L,d,dy)=>{const [s,y]=this.run(h,L);return V(s,h.q+d,y+dy);};
       // lattice girders under the deck
       for(let L=10;L<h.len-4;L+=5){for(const g of[-1,1]){b.cyl(E(L,g*1.1,-1.5),E(L+5,g*1.1,-1.5),.11,.11,MT,5,0,0,false);b.cyl(E(L,g*.7,-3.6),E(L+5,g*.7,-3.6),.10,.10,MT,5,0,0,false);b.cyl(E(L,g*1.1,-1.5),E(L+2.5,g*.7,-3.6),.06,.06,MT,4,0,0,false);b.cyl(E(L+2.5,g*.7,-3.6),E(L+5,g*1.1,-1.5),.06,.06,MT,4,0,0,false);}}

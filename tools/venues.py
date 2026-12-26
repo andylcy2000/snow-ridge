@@ -1,4 +1,4 @@
-"""Olympic competition venues on the real ground of a host resort: finds straight pieces of slope that need the least earthwork.
+"""Competition venues on the real ground of a host resort: finds straight pieces of slope that need the least earthwork.
 Every venue is the same set as at 崇禮: two jumping hills, parallel giant slalom, giant slalom, moguls, slopestyle, aerials."""
 import math
 import numpy as np
@@ -47,7 +47,7 @@ def find(h,W,H,cell,fr,key,avoid,sd,ruyi):
     for k in("mogul","pgs","slope","air"):
         L,hw,G=KIND[k]; s,y=_angles(G,L,12 if L>300 else 7); b=search(s,y,hw*.8,piste=6 if k in("pgs","slope") else 2); out[k]=dict(p=(b[1],b[2]),u=(b[3],b[4]),L=L,work=b[5],bad=b[6]); take(b[1],b[2],(b[3],b[4]),L,hw)
     return out
-NAME={"mogul":"雪上技巧(奧運)","slope":"坡面障礙技巧(奧運)","air":"空中技巧(奧運)","pgs":"平行大回轉賽道"}
+NAME={"mogul":"雪上技巧(賽場)","slope":"坡面障礙技巧(賽場)","air":"空中技巧(賽場)","pgs":"平行大回轉賽道"}
 def runs(v,zone):
     o=[]
     for k,l in(("pgs",3),("mogul",4),("slope",4),("air",4)):

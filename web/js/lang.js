@@ -57,7 +57,7 @@ GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石
 特技雪道 ¦ Terrain park ¦ テレインパーク
 雪如意跳台 ¦ Snow Ruyi ski jump ¦ 雪如意ジャンプ台
 旗門競速 ¦ Gate racing ¦ 旗門レース
-冬奧技巧賽 ¦ Olympic freestyle ¦ 五輪フリースタイル
+技巧賽 ¦ Freestyle ¦ フリースタイル
 關閉 ¦ Close ¦ 閉じる
 讀取雪道中 ¦ Loading runs ¦ コースを読み込み中
 雪道資料讀取失敗,請重新整理頁面再試一次 ¦ The run list could not be loaded. Reload the page and try again ¦ コース情報を読み込めませんでした。ページを再読み込みしてください
@@ -157,9 +157,6 @@ GALA湯澤・石打丸山 ¦ GALA Yuzawa & Ishiuchi Maruyama ¦ GALA湯沢・石
 {0} m,落差 {1} m,4 座跳台、9 座鐵桿與箱子、1 座 U 型池 ¦ {0} m long, {1} m drop, 4 jumps, 9 rails and boxes, 1 halfpipe ¦ 全長 {0} m、標高差 {1} m、ジャンプ台 4、レールとボックス 9、ハーフパイプ 1
 雪如意 國家跳台滑雪中心 ¦ Snow Ruyi, National Ski Jumping Centre ¦ 雪如意 国家スキージャンプセンター
 雪如意 ¦ Snow Ruyi ¦ 雪如意
-2022 北京冬奧張家口賽區。W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D 保持平衡,落地前再按空白鍵做弓步 ¦ Zhangjiakou zone of the Beijing 2022 Winter Olympics. W starts and tucks. Press Space near the end of the table to take off. In the air W S set the lean and A D keep the balance. Press Space again just before landing for a telemark ¦ 2022年北京冬季五輪、張家口会場。W で出発してしゃがみ、カンテの手前でスペースを押して踏み切る。空中は W S で前傾、A D でバランス。着地の直前にもう一度スペースでテレマーク
-2022 北京冬奧雲頂場地。沿雪面藍線從每支旗門外側繞過。繞過或碰到都算通過,完全錯過才加 3 秒;直接撞穿旗面會減速並失去平衡 ¦ Genting venue of the Beijing 2022 Winter Olympics. Follow the blue line round the outside of every gate. Passing or touching a gate counts, only a gate missed completely adds 3 seconds. Going straight through a panel slows you down and upsets your balance ¦ 2022年北京冬季五輪、雲頂会場。雪面の青い線に沿って各旗門の外側を回る。回るか触れれば通過、完全に外したときだけ 3 秒加算。旗を突き破ると減速してバランスを崩す
-2022 北京冬奧雲頂場地。雪上技巧、坡面障礙技巧、空中技巧三個項目,速度沒控制好就會摔倒;卡住時按 G 重生 ¦ Genting venue of the Beijing 2022 Winter Olympics. Three events: moguls, slopestyle and aerials. Lose control of your speed and you fall. Press G to respawn if you get stuck ¦ 2022年北京冬季五輪、雲頂会場。モーグル、スロープスタイル、エアリアルの 3 種目。スピードを抑えないと転倒する。動けなくなったら G でリスポーン
 選擇起點 ¦ Choose a start ¦ スタート地点を選ぶ
 {0} 條雪道,{1} 座纜車,標高 {2} 至 {3} m ¦ {0} runs, {1} lifts, elevation {2} to {3} m ¦ {0} コース、リフト {1} 基、標高 {2}~{3} m
 特別項目的場地不能開車 ¦ No driving at the special event venues ¦ 特別種目の会場では運転できません
@@ -761,11 +758,11 @@ W 油門、S 煞車,停在傷者旁按 F 固定,再平穩開到救護站 ¦ W th
 {0} / {1} 件 ¦ {0} / {1} done ¦ {0} / {1} 件
 第 {0} 名 ¦ Place {0} ¦ {0}位
 解鎖雪場:{0} ¦ Resort unlocked: {0} ¦ スキー場を解放:{0}
-冬季奧運,第 {0} 名。 ¦ Winter Olympics, place {0}. ¦ 冬季オリンピック、{0}位。
+冬季世界大賽,第 {0} 名。 ¦ Winter World Finals, place {0}. ¦ 冬季世界大会、{0}位。
 第 {0} 名。冷風裡,獎牌貼著脖子冰得發燙。 ¦ Place {0}. In the cold wind, the medal is so icy it burns your neck. ¦ {0}位。冷たい風の中、首に触れるメダルは焼けるほど冷たかった。
 {0},1990 年生。{1} 年,在合歡山重新開設滑雪場。 ¦ {0}, born 1990. In {1}, reopened a ski area on Hehuanshan. ¦ {0}、1990年生まれ。{1}年、合歓山にスキー場を再び開いた。
 {0} 次,獎牌 {1} 面 ¦ Appearances: {0}, medals: {1} ¦ 出場 {0} 回、メダル {1} 個
-{0} 年冬奧 ¦ {0} Winter Olympics ¦ {0}年冬季五輪
+{0} 年世界大賽 ¦ {0} World Finals ¦ {0}年世界大会
 目前存檔:{0} 年,{1},資產 {2},步驟 {3} ¦ Current save: {0}, {1}, savings {2}, step {3} ¦ 現在のセーブ:{0}年、{1}、資産 {2}、ステップ {3}
 完成調整 ¦ Done ¦ 調整完了
 清掉積雪 ¦ Brush off snow ¦ 雪を落とす
@@ -944,14 +941,13 @@ High1 渡假村 ¦ High1 Resort ¦ ハイワンリゾート
 平昌 ¦ Pyeongchang ¦ 平昌
 柯蒂納 ¦ Cortina ¦ コルティナ
 庫雪維爾 ¦ Courchevel ¦ クールシュヴェル
-冬奧跳台 ¦ Olympic ski jump ¦ 五輪ジャンプ台
-2022 北京冬奧 ¦ Beijing 2022 Winter Olympics ¦ 2022年北京冬季五輪
-2010 溫哥華冬奧 ¦ Vancouver 2010 Winter Olympics ¦ 2010年バンクーバー冬季五輪
-2018 平昌冬奧 ¦ Pyeongchang 2018 Winter Olympics ¦ 2018年平昌冬季五輪
-1956、2026 柯蒂納冬奧 ¦ Cortina 1956 and 2026 Winter Olympics ¦ 1956年・2026年コルティナ冬季五輪
-1992 阿爾貝維爾冬奧 ¦ Albertville 1992 Winter Olympics ¦ 1992年アルベールビル冬季五輪
+崇禮賽場 ¦ Chongli venue ¦ 崇礼会場
+惠斯勒賽場 ¦ Whistler venue ¦ ウィスラー会場
+平昌賽場 ¦ Pyeongchang venue ¦ 平昌会場
+柯蒂納賽場 ¦ Cortina venue ¦ コルティナ会場
+庫雪維爾賽場 ¦ Courchevel venue ¦ クールシュヴェル会場
 任務中只能看地圖,不能移動位置 ¦ During a job you can view the map but not move ¦ 仕事中は地図を見るだけで、移動はできません
-冬奧跳台場地 ¦ Olympic ski jump venue ¦ 五輪ジャンプ会場
+跳台場地 ¦ Ski jump venue ¦ ジャンプ会場
 W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D 保持平衡,落地前再按空白鍵做弓步 ¦ W starts and tucks. Press Space near the end of the table to take off. In the air W S set the lean and A D keep the balance. Press Space again just before landing for a telemark ¦ W で出発してしゃがみ、カンテの手前でスペースを押して踏み切る。空中は W S で前傾、A D でバランス。着地の直前にもう一度スペースでテレマーク
 沿雪面藍線從每支旗門外側繞過。繞過或碰到都算通過,完全錯過才加 3 秒;直接撞穿旗面會減速並失去平衡 ¦ Follow the blue line round the outside of every gate. Passing or touching a gate counts, only a gate missed completely adds 3 seconds. Going straight through a panel slows you down and upsets your balance ¦ 雪面の青い線に沿って各旗門の外側を回る。回るか触れれば通過、完全に外したときだけ 3 秒加算。旗を突き破ると減速してバランスを崩す
 雪上技巧、坡面障礙技巧、空中技巧三個項目,速度沒控制好就會摔倒;卡住時按 G 重生 ¦ Three events: moguls, slopestyle and aerials. Lose control of your speed and you fall. Press G to respawn if you get stuck ¦ モーグル、スロープスタイル、エアリアルの 3 種目。スピードを抑えないと転倒する。動けなくなったら G でリスポーン
@@ -974,8 +970,8 @@ W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D �
 陽明山道路除雪 ¦ Yangmingshan road clearing ¦ 陽明山の道路除雪
 地區賽 ¦ Regional ¦ 地区大会
 全國賽 ¦ National ¦ 全国大会
-世界盃 ¦ World Cup ¦ ワールドカップ
-冬季奧運 ¦ Winter Olympics ¦ 冬季オリンピック
+國際巡迴賽 ¦ International Tour ¦ 国際ツアー
+冬季世界大賽 ¦ Winter World Finals ¦ 冬季世界大会
 示範滑行 ¦ Demonstration run ¦ デモ滑走
 雪道集訓 ¦ Run training ¦ コース合宿
 計時賽 ¦ time trial ¦ タイムトライアル
@@ -1177,8 +1173,8 @@ W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D �
 {0}:{1},收入 {2} ¦ {0}: {1}, earned {2} ¦ {0}:{1}、収入 {2}
 歡迎來到{0}。雙板或單板都可以,選你習慣的就好。 ¦ Welcome to {0}. Skis or snowboard, whichever you're used to. ¦ {0}へようこそ。スキーでもスノーボードでも、慣れている方でいいですよ。
 {0}。那邊的雪好乾,踩下去沒有聲音。 ¦ {0}. The snow there is so dry it makes no sound underfoot. ¦ {0}。あそこの雪はすごく乾いていて、踏んでも音がしないんだ。
-入選 {0} 年冬季奧運代表隊 ¦ Selected for the {0} Winter Olympic team ¦ {0}年冬季オリンピックの代表に選ばれた
-{0} 年冬季奧運,{1}。 ¦ The {0} Winter Olympics, {1}. ¦ {0}年冬季オリンピック、{1}。
+入選 {0} 年冬季世界大賽代表隊 ¦ Selected for the {0} Winter World Finals team ¦ {0}年冬季世界大会の代表に選ばれた
+{0} 年冬季世界大賽,{1}。 ¦ The {0} Winter World Finals, {1}. ¦ {0}年冬季世界大会、{1}。
 學員奪牌,被挖角到{0} ¦ Your student won a medal and you were recruited to {0} ¦ 生徒がメダルを獲得し、{0}に引き抜かれた
 被派往{0} ¦ Sent to {0} ¦ {0}へ派遣された
 受邀整理{0}的比賽賽道 ¦ Invited to prepare the race courses at {0} ¦ {0}の競技コース整備に招かれた

@@ -3,7 +3,7 @@ import {Tr,Nm,LANG} from './i18n.js';
 import {PICKS,about} from './picks.js';
 import {rng} from './jobs.js';
 import {snowLine} from './snow.js';
-import {keep,obj,num} from './keep.js';
+import {keep,obj,num,MOVED} from './keep.js';
 export const SEP={zh:',',en:', ',ja:'、'}[LANG];
 const KEY='skiday',BACK=6,cl=(x,a,b)=>x<a?a:x>b?b:x,fmt=t=>{t=Math.round(t*10)/10;return `${t/60|0}:${(t%60).toFixed(1).padStart(4,'0')}`;};
 export const clockText=h=>`${h|0}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
@@ -14,7 +14,7 @@ export const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.get
 export function dayOf(n){const S=sites(n),N=S.length,c=Math.floor(n/N),i=n-c*N,L=shuffled(c,S);/* no resort on two days running */if(i<2&&shuffled(c-1,S)[N-1]===L[0])[L[0],L[1]]=[L[1],L[0]];
   const k=L[i],r=rng(n*131+7),P=PICKS[k],x=r(),weather=x<.52?'clear':x<.76?'cloud':'snow',hour=r()<.10?18.5:8+Math.round(r()*32)/4,fresh=weather==='snow'?r()<.6:r()<.22,d=new Date(n*864e5);return {i:n,id:d.toISOString().slice(0,10),k,n:P[r()*P.length|0][0],hour,weather,fresh};}
 export class Daily{
-  constructor(C){this.C=C;this.s=keep(KEY,q=>q===undefined?{}:obj(q)&&Object.values(q).every(d=>obj(d)&&(d.t===undefined||num(d.t))&&(d.s===undefined||num(d.s)))?q:undefined,(a,b)=>{for(const k in b){const x=a[k],y=b[k];a[k]=!x||x.r!==y.r&&(y.t??1e9)<(x.t??1e9)?y:x.r!==y.r?x:{t:Math.min(x.t??1e9,y.t??1e9),s:Math.max(x.s??0,y.s??0),r:x.r};}return a;});}
+  constructor(C){this.C=C;this.s=keep(KEY,q=>q===undefined?{}:obj(q)&&Object.values(q).every(d=>obj(d)&&(d.t===undefined||num(d.t))&&(d.s===undefined||num(d.s)))?q:undefined,(a,b)=>{for(const k in b){const x=a[k],y=b[k];a[k]=!x||x.r!==y.r&&(y.t??1e9)<(x.t??1e9)?y:x.r!==y.r?x:{t:Math.min(x.t??1e9,y.t??1e9),s:Math.max(x.s??0,y.s??0),r:x.r};}return a;});for(const d of Object.values(this.s))if(MOVED[d.r])d.r=MOVED[d.r];}
   get now(){return dayOf(today());}
   // the best time and the best marks of a day are kept side by side
   done(q,t,score){const o=this.of(q)||{},n={t:Math.min(o.t??1e9,t),s:Math.max(o.s??0,score||0),r:q.k+'|'+q.n};this.s[q.id]=n;for(const k of Object.keys(this.s).sort().slice(0,-400))delete this.s[k];try{localStorage.setItem(KEY,JSON.stringify(this.s));}catch{}return {t:o.t===undefined||t<o.t,s:o};}

@@ -174,12 +174,12 @@ AB大廳連接道=Halls A–B Link
 台北南山廣場(微風南山)=Taipei Nanshan Plaza (Breeze Nanshan)
 平行大回轉賽道=Parallel Giant Slalom Course
 4E 自由式=4E Freestyle
-坡面障礙技巧(奧運)=Slopestyle (Olympic)
-雪上技巧(奧運)=Moguls (Olympic)
-空中技巧(奧運)=Aerials (Olympic)
-U 型場地(奧運)=Halfpipe (Olympic)
-障礙追逐道(奧運)=Ski Cross Course (Olympic)
-雲頂(奧運場地)=Genting (Olympic venue)
+坡面障礙技巧(賽場)=Slopestyle (Competition)
+雪上技巧(賽場)=Moguls (Competition)
+空中技巧(賽場)=Aerials (Competition)
+U 型場地(賽場)=Halfpipe (Competition)
+障礙追逐道(賽場)=Ski Cross Course (Competition)
+雲頂(賽事場地)=Genting (Competition venue)
 雲頂=Genting
 萬龍=Wanlong
 太舞=Thaiwoo
@@ -218,8 +218,10 @@ for a,b in osm().items():HAND.setdefault(a,b)
 N0='〇一二三四五六七八九'
 for s in '1索 3索 5索 6索 22索 一索 二索 三索 五索 六索 七索（新）'.split():
     d=re.match(r'\d+',s);HAND[s]='Lift '+(d[0] if d else str(N0.index(s[0])))+(' (new)' if '新' in s else '')
+# runs and lifts under a neutral name (plain_names.py)
+HAND.update({'国際モーグルバーン':'International Mogul Bahn','国際コース':'International Course','女子DH連絡': "Women's DH Link", '大会コースI': 'Championship Course I', '大会コースII': 'Championship Course II', 'A4 大会コース': 'A4 Championship Course', '東館山大会コース': 'Higashitateyama Championship Course', '女子大回転コース': "Women's Giant Slalom Course", '男女回転コース': "Men's & Women's Slalom Course", 'オーシャンダイブ': 'Ocean Dive', 'オーシャンクルーズ': 'Ocean Cruise', 'オーシャンストリーム': 'Ocean Stream', '山麓ゾーン': 'Foothill Zone', 'オーシャン第1リフト': 'Ocean No. 1 Lift'})
 # zone and run names of the newer resorts
-HAND.update({'瑞士牆 Chavanette (Le Mur Suisse)':'Swiss Wall: Chavanette (Le Mur Suisse)','瑞士牆 Chavanette':'Swiss Wall (Chavanette)','無名峰':'Unnamed Peak','奧運賽場':'Olympic venues','庫雪維爾 1850':'Courchevel 1850','庫雪維爾 1650 Moriond':'Courchevel 1650 Moriond','七重天 7th Heaven':'7th Heaven','龍平 紅區 Red':'Yongpyong Red','龍平 藍區 Dragon Valley':'Yongpyong Dragon Valley','龍平 銀區 Silver':'Yongpyong Silver','龍平 彩虹 Rainbow':'Yongpyong Rainbow','阿爾卑西亞 Alpensia':'Alpensia'})
+HAND.update({'瑞士牆 Chavanette (Le Mur Suisse)':'Swiss Wall: Chavanette (Le Mur Suisse)','瑞士牆 Chavanette':'Swiss Wall (Chavanette)','無名峰':'Unnamed Peak','國際賽場':'Competition venues','庫雪維爾 1850':'Courchevel 1850','庫雪維爾 1650 Moriond':'Courchevel 1650 Moriond','七重天 7th Heaven':'7th Heaven','龍平 紅區 Red':'Yongpyong Red','龍平 藍區 Dragon Valley':'Yongpyong Dragon Valley','龍平 銀區 Silver':'Yongpyong Silver','龍平 彩虹 Rainbow':'Yongpyong Rainbow','阿爾卑西亞 Alpensia':'Alpensia'})
 def _kr():  # 平昌 names already end in the English form
     for f_ in [g_ for k_ in('pyeongchang','high1','muju') for g_ in glob.glob(ROOT+f'/web/data/{k_}/meta.json')]:
         m_=json.load(open(f_,encoding='utf8'))

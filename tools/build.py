@@ -4,7 +4,7 @@ from geo import *
 from courses import CAT
 from courses2 import CAT2,SKIP,WIDTH
 from courses3 import CAT3
-import fuji, hehuan, taroko, yangming, world_runs, ruyi, venues
+import fuji, hehuan, taroko, yangming, world_runs, ruyi, venues, plain_names
 WIDTH={**WIDTH,**hehuan.WIDTH,**yangming.WIDTH,**taroko.WIDTH}
 CAT={**CAT,**CAT2,**CAT3}
 from PIL import ImageDraw
@@ -115,7 +115,7 @@ def build(key):
     if TW: CAT[key]=[(n_,l_,s_,[("line",*g.tolist())],None,None,z_) for n_,l_,s_,g,z_ in (RUN if TK else hehuan.runs(RAW,xy) if not YM else yruns())]
     if INT:
         world_runs.FR=fr; CAT[key]=[(n_,l_,s_,g_,a_,b_,world_runs.zone(key,fr,m_)) for n_,l_,s_,g_,a_,b_,m_ in world_runs.build(key,el,xy,W,H,hs,hsm)]
-        if key=="chongli": q_=np.arange(0,564,12.)[:,None]; CAT[key].insert(0,("平行大回轉賽道",3,"g",[("line",*(np.array([-1590.,-3536.])+q_*np.array([.6691,-.7431])).tolist())],583,None,"雲頂(奧運場地)")); h0=ruyi.sculpt(h0,W,H,nx,nz,CELL)
+        if key=="chongli": q_=np.arange(0,564,12.)[:,None]; CAT[key].insert(0,("平行大回轉賽道",3,"g",[("line",*(np.array([-1590.,-3536.])+q_*np.array([.6691,-.7431])).tolist())],583,None,"雲頂(賽事場地)")); h0=ruyi.sculpt(h0,W,H,nx,nz,CELL)
         if key in venues.KEYS:  # the same competition venues on the ground of this resort
             av=Image.new("L",(nx,nz)); da=ImageDraw.Draw(av); pv=Image.new("L",(nx,nz)); dv=ImageDraw.Draw(pv); P_=lambda g:[(float(a),float(b)) for a,b in zip(*px(g[:,0],g[:,1]))]
             for e in el:
@@ -127,12 +127,12 @@ def build(key):
                     if "building" in t: da.polygon(P_(xy(e)),fill=1,outline=1)
                     elif "highway" in t: da.line(P_(xy(e)),fill=1,width=2)
                     elif t.get("natural")=="water": da.polygon(P_(xy(e)),fill=1)
-            VN=venues.find(hsm,W,H,CELL,fr,key,np.asarray(av),np.asarray(pv),ruyi); HL=ruyi.place(VN["jump"]["o"],VN["jump"]["u"],VN["jump"]["floor"]); print("venues",{k:(round(v["work"],1),round(v["bad"],2)) for k,v in VN.items()}); h0=ruyi.sculpt(h0,W,H,nx,nz,CELL,HL); CAT[key][:0]=venues.runs(VN,"奧運賽場")
+            VN=venues.find(hsm,W,H,CELL,fr,key,np.asarray(av),np.asarray(pv),ruyi); HL=ruyi.place(VN["jump"]["o"],VN["jump"]["u"],VN["jump"]["floor"]); print("venues",{k:(round(v["work"],1),round(v["bad"],2)) for k,v in VN.items()}); h0=ruyi.sculpt(h0,W,H,nx,nz,CELL,HL); CAT[key][:0]=venues.runs(VN,"國際賽場")
     GSN=None
     if key in venues.KEYS:  # giant slalom: the run of the real races, or the medium-steep groomed run closest to a race hill
         c_=[]
         for r_ in CAT[key]:
-            if r_[6]=="奧運賽場" or r_[2]!="g" or r_[1]<2: continue
+            if r_[6]=="國際賽場" or r_[2]!="g" or r_[1]<2: continue
             g_=np.vstack([np.array(w_[1:]) for w_ in r_[3]]); L_=np.hypot(*np.diff(g_,axis=0).T).sum(); y_=hs(hsm,g_[:,0],g_[:,1]); a_=math.degrees(math.atan2(y_[0]-y_[-1],L_)); k_=next((i for i,n_ in enumerate(venues.GS[key]) if r_[0].startswith(n_)),9)
             if L_>650: c_.append((k_*3+abs(a_-15)+max(0,L_-1900)/200+(0 if y_[0]>y_[-1] else 5),r_[0],round(L_),round(a_,1)))
         c_.sort(); GSN=c_[0][1] if c_ else None; print("GS",c_[:4])
@@ -351,7 +351,7 @@ def build(key):
         meta["jp"]=tw(meta["jp"]).replace("场","場")
         for l_ in lifts: l_["name"]="纜車" if l_["name"]=="リフト" else re.sub(r"^(\d)索$",r"\1號索道",tw(l_["name"]))
         for p_ in keep: p_[0]=re.sub(r" \d+$","",tw(p_[0]))
-    (out/"meta.json").write_text(json.dumps(meta,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+    plain_names.plain(meta); (out/"meta.json").write_text(json.dumps(meta,ensure_ascii=False,separators=(",",":")),encoding="utf8")
     # debug sheet
     sh=shade(h,CELL)*200+30; rgb=np.stack([sh]*3,-1); rgb[...,1]=rgb[...,1]*(1-td*.2); rgb[...,0]*=1-td*.6; rgb[...,2]*=1-td*.6; rgb[sd>0]=rgb[sd>0]*.4+np.array([140,170,255])*.6; rgb[mog>90]=[255,120,60]; rgb[ung>90]=[190,90,255]; rgb[road>90]=[90,90,90]; rgb[wm>90]=[40,60,160]
     dbg=Image.fromarray(np.clip(rgb,0,255).astype(np.uint8)); dbg.thumbnail((1500,1500)); return key,meta,dbg
