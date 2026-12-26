@@ -1,11 +1,12 @@
 // 合歡山 is larger than one map: three more follow it down the central cross-island highway to the gorge of 太魯閣.
 // The next one is read while the skier is still on the way to it, and takes over in a gust of snow, with place, direction and speed kept.
 import {Tr} from './i18n.js';
+import {json} from './file.js';
 export const PARTS={hehuan:['hehuan','hehuan2','hehuan3','hehuan4']};
 const NAME={hehuan:Tr('合歡山'),hehuan2:Tr('大禹嶺・關原'),hehuan3:Tr('碧綠・洛韶'),hehuan4:Tr('太魯閣峽谷')},got={};
 // every run of such a resort: {parts:{key:{lat,lon,hx,hz}},courses:[…with `part`]}; null for all the others
-export const runsOf=async k=>PARTS[k]?got[k]||=fetch(`data/${k}/runs.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).catch(e=>{got[k]=null;throw e;}):null;
-export async function metaOf(k){const [m,R]=await Promise.all([fetch(`data/${k}/meta.json`).then(r=>r.json()),runsOf(k)]);return R?{...m,courses:R.courses,lifts:Array(R.lifts).fill(0)}:m;}
+export const runsOf=async k=>PARTS[k]?got[k]||=json(`data/${k}/runs.json`).catch(e=>{got[k]=null;throw e;}):null;
+export async function metaOf(k){const [m,R]=await Promise.all([json(`data/${k}/meta.json`),runsOf(k)]);return R?{...m,courses:R.courses,lifts:Array(R.lifts).fill(0)}:m;}
 const MX=a=>{const p=a*Math.PI/180;return 111412.84*Math.cos(p)-93.5*Math.cos(3*p);},MY=a=>{const p=a*Math.PI/180;return 111132.95-559.85*Math.cos(2*p)+1.175*Math.cos(4*p);};
 export const across=(A,B,x,z)=>[(A.lon+x/MX(A.lat)-B.lon)*MX(B.lat),-(A.lat-z/MY(A.lat)-B.lat)*MY(B.lat)];
 const room=(B,x,z)=>Math.min(B.hx-Math.abs(x),B.hz-Math.abs(z));

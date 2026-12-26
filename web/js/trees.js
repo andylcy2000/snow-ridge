@@ -119,7 +119,7 @@ function cherry(seed,H,W,pk){ // in bloom before the leaves: a low fork, a few l
     b.tube(p,m,H*.019,H*.014,bk,5);b.tube(m,q,H*.014,H*.009,bk,4);b.tube(q,e,H*.009,H*.003,bk,3);T.push([e,.30+.07*r()]);T.push([q.clone().add(V((r()-.5)*.5,H*.05,(r()-.5)*.5)),.25]);
     for(const g of lead?[1]:[-1,1]){const c=a+g*(.55+.3*r()),l=W*(.34+.18*r()),s=g>0?m:q,t=s.clone().add(V(Math.cos(c)*l,H*(.05+.12*r())*(g>0?.5:1),Math.sin(c)*l));b.tube(s,t,H*.0085,H*.003,bk,3);T.push([t,.24+.08*r()]);}}
   for(const [c,q] of T)cloud(b,r,c,W*q,.46,8,UV,V(c.x/W,0,c.z/W),pk,1.12);return b.geo();}
-// kinds of tree, one or two shapes of each. w: billboard half width, h: height, r: collision radius; d: crown that stays dense far away, f: needles
+// kinds of tree, one or two shapes of each. w: billboard half width, h: height, r: collision radius; d: crown that stays dense far away, f: needles, or -1 for a solid lump of rime that lets no light through
 const WB=[.66,.655,.62],KIND={
   fir:[{g:()=>fir(1,15,2.7),w:3.7,h:16.4,r:.42,d:1,f:1},{g:()=>fir(2,11,2.4),w:3.3,h:12.2,r:.36,d:1,f:1}],
   spire:[{g:()=>fir(11,15,1.60,.26),r:.34,d:1,f:1},{g:()=>fir(12,11,1.35,.26),r:.30,d:1,f:1}],
@@ -131,28 +131,29 @@ const WB=[.66,.655,.62],KIND={
   birch:[{g:()=>broad(18,13,1,WB,.64),r:.26}],
   aspen:[{g:()=>broad(19,14,1,WB,.56),r:.26},{g:()=>broad(20,10.5,1,WB,.60),r:.22}],
   mbirch:[{g:()=>shrub(21,6.6),r:.5},{g:()=>shrub(22,5.0),r:.45}],
-  juhyo:[{g:()=>juhyo(6,6.2),w:3.1,h:6.8,r:1.2},{g:()=>juhyo(7,4.6),w:2.4,h:5.1,r:.95}],
+  juhyo:[{g:()=>juhyo(6,6.2),w:3.1,h:6.8,r:1.2,f:-1},{g:()=>juhyo(7,4.6),w:2.4,h:5.1,r:.95,f:-1}],
   ever:[{g:()=>ever(8,9.5,3.5),w:5.2,h:11.6,r:.34,d:1},{g:()=>ever(9,7,3.1),w:4.6,h:8.8,r:.28,d:1}],
   grass:[{g:()=>tuft(10),w:2.3,h:3.2,r:-1}],
   cherry:[{g:()=>cherry(23,6.6,4.0,[1,1,1]),r:.30,d:1},{g:()=>cherry(24,5.6,3.3,[1,.93,.96]),r:.26,d:1}]},NM=10; // NM: shapes that one resort can have
 function shape(k,i){const m=KIND[k][i];if(!m.geo){m.geo=m.g();const P=m.geo.attributes.position.array;let w=0,h=0;for(let j=0;j<P.length;j+=3){w=Math.max(w,Math.hypot(P[j],P[j+2]));h=Math.max(h,P[j+1]);}m.w??=w+.1;m.h??=h+.65;}return m;}
 const NV=8,CH=192,CEDAR=[[2181,774,170],[-2420,-450,120],[-170,-20,230],[-1540,-1400,160],[2560,930,130]]; // planted cedar and pine stands
-const TV=/*glsl*/`${COMMON}attribute vec4 aI;attribute vec4 aJ;varying vec3 vP,vN,vC;varying vec2 vU;varying float vR;uniform float uLight;uniform mat4 uLVP;
+const TV=/*glsl*/`${COMMON}attribute vec4 aI;attribute vec4 aJ;varying vec3 vP,vN,vC;varying vec2 vU,vR;uniform float uLight,uFade;uniform mat4 uLVP;
+// vR: rime; how far the tree has turned into its picture. Every tree has a distance of its own for that, and the picture counts in the same way, so the two fit together without holes
 void main(){float c=cos(aI.w),s=sin(aI.w);mat3 R=mat3(c,0.,-s,0.,1.,0.,s,0.,c);vec3 p=R*(position*aJ.x)+aI.xyz;float sw=max(position.y-2.,0.);p.xz+=vec2(sin(uTime*1.3+aI.x),cos(uTime*1.1+aI.z))*sw*sw*.0009*(uv.x>0.?1.5:1.)*(1.-uLight);/* the shadows are kept and so stand still */
-vP=p;vN=R*normal;vU=uv;vC=color*(.86+.28*aJ.z);vR=aJ.w;gl_Position=(uLight>.5?uLVP:projectionMatrix*viewMatrix)*vec4(p,1.);}`;
+vP=p;vN=R*normal;vU=uv;vC=color*(.86+.28*aJ.z);vR=vec2(aJ.w,clamp((length(uCam-aI.xyz)-uFade+14.-9.*fract(aI.w*5.37+aJ.z*2.9))/5.,0.,1.));gl_Position=(uLight>.5?uLVP:projectionMatrix*viewMatrix)*vec4(p,1.);}`;
 export class Forest{
   constructor(rend,opt){
     this.opt=opt;this.rend=rend;this.tex=cardAtlas();const f0=shape('fir',0);this.models=Array.from({length:NM},()=>f0);this.chunks=new Map();this.group=new THREE.Group();this.shadowGroup=new THREE.Group();this.queue=[];{const o={samples:4,type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter};this.rtA=new THREE.WebGLRenderTarget(NV*256,NM*384,o);this.rtN=new THREE.WebGLRenderTarget(NV*256,NM*384,o);}
     this.lightVP=lightVP;
-    const FR=/*glsl*/`${COMMON}${SURF}${LIGHT}varying vec3 vP,vN,vC;varying vec2 vU;varying float vR;uniform sampler2D tCard;uniform float uFade;
+    const FR=/*glsl*/`${COMMON}${SURF}${LIGHT}varying vec3 vP,vN,vC;varying vec2 vU,vR;uniform sampler2D tCard;
     void main(){vec3 alb=vC;float a=1.;vec3 N=normalize(vN);float card=step(0.,vU.x);if(card>.5){vec4 t=texture2D(tCard,vU);a=t.a;a=clamp((a-.4)/max(fwidth(a),.001)+.5,0.,1.);
         // a card seen edge-on would show as a line: let it dissolve; relief from the picture breaks up the flat face
         vec3 dx=dFdx(vP),dy=dFdy(vP),g=cross(dx,dy);float gm=max(length(g),1e-9);g/=gm;a*=smoothstep(.03,.20,abs(dot(g,normalize(uCam-vP))));if(a<.05)discard;
         float h=dot(t.rgb,vec3(.33)),hx=dFdx(h),hy=dFdy(h);vec3 r1=cross(dy,g),r2=cross(g,dx);float bf=.030*smoothstep(38.,6.,length(vP-uCam));N=normalize(N-clamp((hx*r1+hy*r2)/gm*bf,-.75,.75));
-        float fir=step(vU.x,.1428)+step(.5715,vU.x)*step(vU.x,.7143);alb=mix(t.rgb*vC,vec3(.84,.88,.94)*(.35+.65*vC.r),vR*(fir>.5?.10+.30*smoothstep(.25,1.,vU.y):.42));}
+        float fir=step(vU.x,.1428)+step(.5715,vU.x)*step(vU.x,.7143);alb=mix(t.rgb*vC,vec3(.84,.88,.94)*(.35+.65*vC.r),vR.x*(fir>.5?.10+.30*smoothstep(.25,1.,vU.y):.42));}
       else{if(!gl_FrontFacing)N=-N;if(vC.r<.7&&vC.r>.06){float bk=texture2D(tNoise,vec2((vP.x+vP.z)*.9,vP.y*.16)).g;alb*=.55+.85*bk;}}
       float n=texture2D(tNoise,vP.xy*.13+vP.zz*.11).g;if(card<.5&&vC.r<.7&&vC.r>.06){float up=smoothstep(.15,.6,N.y+(n-.5)*.9);float wind=smoothstep(.35,.9,dot(N,vec3(-.8,.1,-.55))+(n-.5));alb=mix(alb*(.7+.6*n),vec3(.88,.91,.95),max(up,wind*.75));}
-      float d=length(vP-uCam);float dth=fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)));if(d>uFade-14.&&dth<(d-uFade+14.)/14.)discard;
+      if(fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)))<vR.y)discard;
       vec3 c=lit(alb,N,vP,sunShadow(vP,N*2.),card>.5?.45:.12,card>.5?.92:.85);vec3 vv=normalize(vP-uCam);if(card>.5)c+=uSunCol*alb*pow(max(dot(vv,uSunDir),0.),6.)*.35;gl_FragColor=vec4(fog(c,vP),a);}`;
     const R=this.R=opt.near;this.uFade={value:R};
     this.near=this.models.map((m,i)=>{const N=opt.maxNear,g=new THREE.InstancedBufferGeometry();g.index=m.geo.index;for(const k in m.geo.attributes)g.setAttribute(k,m.geo.attributes[k]);const a=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4),b=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);a.setUsage(THREE.DynamicDrawUsage);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aI',a);g.setAttribute('aJ',b);g.instanceCount=0;
@@ -162,17 +163,19 @@ export class Forest{
       const cg=new THREE.InstancedBufferGeometry();cg.index=m.geo.index;for(const k of['position','normal','uv','color'])if(m.geo.attributes[k])cg.setAttribute(k,m.geo.attributes[k]);const ca=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4).setUsage(THREE.DynamicDrawUsage),cb=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4).setUsage(THREE.DynamicDrawUsage);cg.setAttribute('aI',ca);cg.setAttribute('aJ',cb);cg.instanceCount=0;const cm=new THREE.Mesh(cg,S);cm.frustumCulled=false;cm.userData.cast=1;cm.visible=false;this.shadowGroup.add(cm);
       return {a,b,g,m,n:0,N,c:{a:ca,b:cb,g:cg,n:0}};});
     const q=new THREE.PlaneGeometry(1,1);this.quad=q;
-    const BV=/*glsl*/`${COMMON}attribute vec4 aI;attribute vec4 aJ;varying vec3 vP;varying vec2 vU;varying vec4 vX,vW;uniform float uLight,uFade;uniform mat4 uLVP;uniform vec4 uDim[${NM}];
-    void main(){int k=int(aJ.y+.5);vec4 M=uDim[k];vec2 D=M.xy*aJ.x;vec3 o=aI.xyz;vec3 to=uLight>.5?uSunDir:uCam-o;float dist=length(uCam-o);vec2 f=normalize(to.xz+vec2(1e-5,0.));vec3 r=vec3(f.y,0.,-f.x);
+    const BV=/*glsl*/`${COMMON}attribute vec4 aI;attribute vec4 aJ;varying vec3 vP;varying vec2 vU;varying vec4 vX,vW;varying vec2 vR;uniform float uLight,uFade,uFar;uniform mat4 uLVP;uniform vec4 uDim[${NM}];
+    void main(){int k=int(aJ.y+.5);vec4 M=uDim[k];vec3 o=aI.xyz;vec3 to=uLight>.5?uSunDir:uCam-o;float dist=length(uCam-o);
+      // where the trees end, each one shrinks away at a distance of its own. Thinning them out point by point drew rows of dots on the hillside
+      float en=uFar*(.80+.20*fract(aI.w*7.13+aJ.z*3.71)),gr=1.-smoothstep(en-.09*uFar,en,dist);vec2 D=M.xy*aJ.x*gr;vR=vec2(D.x*.42,clamp((dist-uFade+14.-9.*fract(aI.w*5.37+aJ.z*2.9))/5.,0.,1.));vec2 f=normalize(to.xz+vec2(1e-5,0.));vec3 r=vec3(f.y,0.,-f.x);
       vec3 p=o+r*position.x*2.*D.x+vec3(0.,(position.y+.5)*D.y-.5*aJ.x,0.);vP=p;
       float ang=atan(f.x,f.y)-aI.w;float fr=fract(ang/6.2831853)*${NV}.;float i=mod(floor(fr+.5),${NV}.);vU=(vec2(i,float(k))+vec2(position.x+.5,position.y+.5)*.98+.01)/vec2(${NV}.,${NM}.);vX=vec4(f,aJ.z,dist);vW=vec4(aJ.w,position.y,M.zw);
-      if((uLight<.5&&dist<uFade-14.)||(uLight>.5&&dist<uFade-6.))p=vec3(0.,-1e5,0.);
+      if(gr<=0.||(uLight<.5&&vR.y<=0.)||(uLight>.5&&dist<uFade-6.))p=vec3(0.,-1e5,0.);
       gl_Position=(uLight>.5?uLVP:projectionMatrix*viewMatrix)*vec4(p,1.);}`;
-    const BF=/*glsl*/`${COMMON}${SURF}${LIGHT}varying vec3 vP;varying vec2 vU;varying vec4 vX,vW;uniform sampler2D tAlb,tNor;uniform float uFade,uFar;
+    const BF=/*glsl*/`${COMMON}${SURF}${LIGHT}varying vec3 vP;varying vec2 vU;varying vec4 vX,vW;varying vec2 vR;uniform sampler2D tAlb,tNor;
     void main(){vec4 t=texture2D(tAlb,vU);float lod=max(0.,log2(max(length(dFdx(vU*vec2(${NV*256}.,${NM*384}.))),1e-3)));float a=t.a*(1.+lod*vW.z);a=clamp((a-.38)/max(fwidth(a),.02)+.5,0.,1.);if(a<.06)discard;vec3 alb=t.rgb/max(t.a,.05)*(.86+.28*vX.z);vec4 nn=texture2D(tNor,vU);vec3 n=nn.xyz/max(nn.a,.05)*2.-1.;
-      float d=vX.w;float dth=fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)));if(d<uFade&&dth>(d-uFade+14.)/14.)discard;if(dth<(d-uFar*.82)/(uFar*.18))discard;
-      vec3 N=normalize(vec3(vX.y,0.,-vX.x)*n.x+vec3(0,1,0)*n.y+vec3(vX.x,0.,vX.y)*n.z);float fk=vW.w;alb*=1.-.22*fk;alb=mix(alb,vec3(.86,.89,.94),vW.x*mix(.42,.12,fk));
-      float sh=d<200.?sunShadow(vP,N*1.5):texture2D(tTS,guv(vP.xz)).r;vec3 c=lit(alb,N,vP,sh,.4,.62+.38*(vW.y+.5));vec3 vv=normalize(vP-uCam);c+=uSunCol*sh*alb*pow(max(dot(vv,uSunDir),0.),6.)*.3;gl_FragColor=vec4(fog(c,vP),a);}`;
+      float d=vX.w;if(fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)))>=vR.y)discard;
+      vec3 N=normalize(vec3(vX.y,0.,-vX.x)*n.x+vec3(0,1,0)*n.y+vec3(vX.x,0.,vX.y)*n.z);float fk=max(vW.w,0.),so=step(vW.w,-.5);alb*=1.-.22*fk;alb=mix(alb,vec3(.86,.89,.94),vW.x*mix(.42,.12,fk));
+      /* the light falls on the round tree and not on the flat picture that stands in its middle */float sh=d<200.?sunShadow(vP+N*vR.x,N*1.5):texture2D(tTS,guv(vP.xz)).r;vec3 c=lit(alb,N,vP,sh,mix(.4,.12,so),mix(.62+.38*(vW.y+.5),.85,so));vec3 vv=normalize(vP-uCam);c+=uSunCol*sh*alb*pow(max(dot(vv,uSunDir),0.),6.)*.3*(1.-so);gl_FragColor=vec4(fog(c,vP),a);}`;
     const bu={tAlb:{value:this.rtA.texture},tNor:{value:this.rtN.texture},uFade:this.uFade,uFar:{value:opt.far},uDim:{value:this.models.map(m=>new THREE.Vector4(m.w,m.h,.22,1))},uLight:{value:0},uLVP:this.lightVP};
     this.bm=mat({vertexShader:BV,fragmentShader:BF,uniforms:bu,alphaToCoverage:true,side:THREE.DoubleSide});
     this.bs=mat({vertexShader:BV,fragmentShader:'varying vec2 vU;uniform sampler2D tAlb;void main(){if(texture2D(tAlb,vU).a<.4)discard;gl_FragColor=vec4(1.);}',uniforms:{...bu,uLight:{value:1}},side:THREE.DoubleSide,colorWrite:false});

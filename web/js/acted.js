@@ -5,12 +5,11 @@ import * as THREE from 'three';
 import {pic,pics,material,eyeGeo} from './people.js';
 import {hairMaterial,hairU,grow} from './hair.js';
 import {prop,badge} from './sets.js';
+import {at,json as js,bytes} from './file.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),D='data/acted/',cl=(x,a,b)=>x<a?a:x>b?b:x;
 const attr=(a,n,z)=>new THREE.BufferAttribute(a,n,z);
-const TL=new THREE.TextureLoader(),img=(u,srgb=true)=>{let ok;pics.pending.push(new Promise(r=>ok=r));const t=TL.load(u,ok,undefined,()=>{console.warn('no picture '+u);ok();});t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=pics.max;return t;};
-const json=async u=>{const q=await fetch(D+u);if(!q.ok)throw Error(u);return q.json();};
-// the .bin files are packed with gzip
-const bin=async u=>{const q=await fetch(D+u);if(!q.ok)throw Error(u);const b=await q.arrayBuffer(),h=new Uint8Array(b,0,2);return h[0]===31&&h[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b;};
+const TL=new THREE.TextureLoader(),img=(u,srgb=true)=>{let ok;pics.pending.push(new Promise(r=>ok=r));const t=TL.load(at(u),ok,undefined,()=>{console.warn('no picture '+u);ok();});t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=pics.max;return t;};
+const json=u=>js(D+u),bin=u=>bytes(D+u);
 // bodies and rooms are used by several scenes one after the other: the last few stay in memory
 const kept=new Map(),keep=(u,f,n=4)=>{let p=kept.get(u);if(p){kept.delete(u);kept.set(u,p);return p;}p=f();p.catch(()=>kept.delete(u));kept.set(u,p);while(kept.size>n)kept.delete(kept.keys().next().value);return p;};
 const both=u=>keep(u,()=>Promise.all([json(u+'.json'),bin(u+'.bin')]),7);

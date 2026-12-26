@@ -1,10 +1,11 @@
 // People of the story scenes: realistic bodies (data/people) with a skeleton, faces that blink and talk, and poses solved from a few targets.
 import * as THREE from 'three';
+import {at,json,bytes} from './file.js';
 import {grow,hairMaterial,hairU,STYLE} from './hair.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a,b)=>x<a?a:x>b?b:x,B='data/people/',TL=new THREE.TextureLoader();
 const hairMats=[];let META=null;const tx=new Map(),mats=new Map(),geo=new Map();
 export const pics={max:8,pending:[],late:[]};
-export function pic(n,srgb=true,base=B){const k=base+n+srgb;let t=tx.get(k);if(!t){let ok;pics.pending.push(new Promise(r=>ok=r));t=TL.load(base+n+'.webp',ok,undefined,()=>{console.warn('no picture '+n);ok();});t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=pics.max;t.wrapS=t.wrapT=THREE.RepeatWrapping;tx.set(k,t);}return t;}
+export function pic(n,srgb=true,base=B){const k=base+n+srgb;let t=tx.get(k);if(!t){let ok;pics.pending.push(new Promise(r=>ok=r));t=TL.load(at(base+n+'.webp'),ok,undefined,()=>{console.warn('no picture '+n);ok();});t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=pics.max;t.wrapS=t.wrapT=THREE.RepeatWrapping;tx.set(k,t);}return t;}
 // skin: red light travels further under the surface than blue, so it sees a smoother relief and creeps round the edges;
 // pores and creases from a small tiling picture, two highlights (oil film over a rougher surface)
 const SKIN=THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;','vec3 rN=vec3(dot(skR,directLight.direction),dot(skG,directLight.direction),dot(skB,directLight.direction));vec3 sw=vec3(.30,.13,.08);vec3 irradiance=max(vec3(0.),(rN+sw)/(1.+sw));irradiance*=irradiance/(irradiance+vec3(.06,.03,.02))*1.05;irradiance*=directLight.color;');
@@ -72,7 +73,7 @@ export function material(n,age){const id=age===undefined?n:n+'|'+age;let m=mats.
   else if(k==='hat'){const c={red:0xa8281c,navy:0x223654,black:0x23262b,white:0xd9d6cd,orange:0xc96a22}[n.slice(4)]||0x888888;m=new THREE.MeshPhysicalMaterial({color:c,map:pic('knit'),roughness:.95,normalMap:pic('knit_n',false),normalScale:new THREE.Vector2(1.6,1.6),sheen:.8,sheenRoughness:.6,sheenColor:new THREE.Color(c).lerp(new THREE.Color(1,1,1),.35)});}
   else{const nm={jk:'jk_n',sw:'sw_n',cg:'cg_n',wk:'wk_n',suit:'suit_n'}[k];m=new THREE.MeshPhysicalMaterial({map:pic(n),roughness:{jk:.62,shoe:.5}[k.slice(0,4)]??.9,side:THREE.DoubleSide,...(nm?{normalMap:pic(nm,false),normalScale:new THREE.Vector2(1.25,1.25)}:{}),...(k==='sw'||k==='suit'||k==='wk'?{sheen:.5,sheenRoughness:.65,sheenColor:new THREE.Color(.25,.24,.23)}:{})});}
   m.name=n;mats.set(id,m);return m;}
-async function shapes(id){if(geo.has(id))return geo.get(id);const p=(async()=>{META||=await (await fetch(B+'people.json')).json();const m=META.P[id];if(!m)throw Error('no person '+id);const b=await (await fetch(B+id+'.bin')).arrayBuffer();const J=m.j;
+async function shapes(id){if(geo.has(id))return geo.get(id);const p=(async()=>{META||=await json(B+'people.json');const m=META.P[id];if(!m)throw Error('no person '+id);const b=await bytes(B+id+'.bin');const J=m.j;
   const G=m.p.map(q=>{const g=new THREE.BufferGeometry(),n=q.n;let o=q.o;const take=(T,c)=>{const a=new T(b,o,c);o+=a.byteLength+(-a.byteLength&3);return a;};const p16=take(Uint16Array,n*3),nr=new Int8Array(take(Int8Array,n*3)),uv=take(Float32Array,n*2),si=take(Uint8Array,n*4),sw=take(Uint8Array,n*4),ix=take(Uint16Array,q.i),P=new Float32Array(n*3);for(let i=0;i<n*3;i+=3)if(!(nr[i]||nr[i+1]||nr[i+2]))nr[i+1]=127;for(let i=0;i<n*3;i++)P[i]=q.b0[i%3]+p16[i]/65535*q.e[i%3];
     g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(nr),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(uv),2));g.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint8Array(si),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(new Uint8Array(sw),4,true));g.setIndex(new THREE.BufferAttribute(new Uint16Array(ix),1));
     if(q.mo){g.morphTargetsRelative=true;g.morphAttributes.position=q.mo.map(([c,s])=>{const u=take(Uint16Array,c),d=take(Int16Array,c*3),a=new Float32Array(n*3);for(let i=0;i<c;i++)for(let k=0;k<3;k++)a[u[i]*3+k]=d[i*3+k]/32767*s;return new THREE.BufferAttribute(a,3);});}

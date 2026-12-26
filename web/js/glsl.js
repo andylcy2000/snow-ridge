@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const v3=(x=0,y=0,z=0)=>({value:new THREE.Vector3(x,y,z)}), f=v=>({value:v});
 export const U={
   uTime:f(0),uCam:v3(),uSunDir:v3(0,1,0),uSunCol:v3(1,1,1),uZen:v3(.2,.4,.8),uHor:v3(.7,.8,.9),uGlow:v3(1,.9,.7),uBounce:v3(.3,.3,.35),uAmb:v3(.3,.4,.6),
-  uFogD:f(1e-5),uFogBase:f(300),uFogH:f(900),uOver:f(0),uNight:f(0),uMist:f(0),uMistB:f(0),uMistH:f(150),uSnowing:f(0),uStorm:f(0),uFlat:f(0),uGust:{value:new THREE.Vector3()},
+  uFogD:f(1e-5),uFogBase:f(300),uFogH:f(900),uOver:f(0),uNight:f(0),uLit:f(0),uMist:f(0),uMistB:f(0),uMistH:f(150),uFine:f(1),uSnowing:f(0),uStorm:f(0),uFlat:f(0),uGust:{value:new THREE.Vector3()},
   tNoise:f(null),tHeight:f(null),tSlope:f(null),tSd:f(null),tLat:f(null),tMic:f(null),tGrad:f(null),tClip:f(null),uClipLo:f(9),tM1:f(null),tM2:f(null),tTS:f(null),
   uHalf:{value:new THREE.Vector2()},uGrid:{value:new THREE.Vector2()},uCell:f(5),
   tSM0:f(null),tSM1:f(null),tSMF:f(null),uSVP0:{value:new THREE.Matrix4()},uSVP1:{value:new THREE.Matrix4()},uSMOn:f(1),uMe:v3(0,-1e4,0),uMeR:f(1),tGrm:f(null),tRub:f(null),uFine:f(0),uFoc:v3(0,0,1.5),uSkA:{value:[0,1].map(()=>new THREE.Vector4())},uSkB:{value:[0,1].map(()=>new THREE.Vector4(0,1,0,0))},uSkC:{value:[0,1].map(()=>new THREE.Vector3())},uGrm:{value:new THREE.Vector4(0,0,1,0)},
@@ -15,7 +15,7 @@ export const U={
 };
 export const COMMON=/*glsl*/`
 precision highp float; precision highp sampler2D;
-uniform float uTime,uFogD,uFogBase,uFogH,uOver,uNight,uMist,uMistB,uMistH,uSnowing,uStorm,uFlat,uCell,uSMOn;uniform vec3 uGust;
+uniform float uTime,uFogD,uFogBase,uFogH,uOver,uNight,uLit,uMist,uMistB,uMistH,uSnowing,uStorm,uFlat,uCell,uSMOn;uniform vec3 uGust;
 uniform float uMeR;uniform vec3 uMe,uCam,uSunDir,uSunCol,uZen,uHor,uGlow,uBounce,uAmb; uniform vec2 uHalf,uGrid;
 uniform sampler2D tNoise,tHeight,tSlope,tSd,tLat,tMic,tM1,tM2;
 vec3 skyBase(vec3 d){
@@ -28,7 +28,7 @@ vec3 fog(vec3 c,vec3 P){
   float a=max(uCam.y-uFogBase,0.)/uFogH,b=max(P.y-uFogBase,0.)/uFogH; float e=abs(a-b)<.01?exp(-a):(exp(-min(a,b))-exp(-max(a,b)))/abs(a-b);
   /* heavy snow drives by in curtains */float D=uFogD;if(uStorm>.5){vec2 q=P.xz-uGust.xz;D*=.62+.85*smoothstep(.30,.70,texture2D(tNoise,q/150.).g*.6+texture2D(tNoise,q/43.+P.y*.004).g*.4);}
   vec3 x=exp(-d*D*(e+uOver*.6)*(uFlat>.5?vec3(.84,.86,.89):vec3(.62,.86,1.22))); vec3 sk=skyBase(normalize(vec3(r.x,max(r.y,.015),r.z))); c=c*x+sk*(1.-x);
-  if(uMist>0.){float n=texture2D(tNoise,P.xz/9000.+vec2(uTime*.0004,0.)).g*.6+texture2D(tNoise,P.xz/3100.-vec2(0.,uTime*.0007)).g*.4;float m=1.-exp(-min(d,16000.)*uMist*od(uCam.y,P.y,uMistB,uMistH)*(.25+2.6*smoothstep(.34,.68,n)));float s=max(dot(r,uSunDir),0.);c=mix(c,uHor*.62+uZen*.30+uGlow*(pow(s,4.)*.42+.05)+uSunCol*.10,m*.94);}
+  if(uMist>0.){float n=texture2D(tNoise,P.xz/9000.+vec2(uTime*.0004,0.)).g*.6+texture2D(tNoise,P.xz/3100.-vec2(0.,uTime*.0007)).g*.4;/* seen flat from far away the patches would be lines across the picture */n=mix(n,.44,smoothstep(9000.,38000.,d));float m=(1.-exp(-min(d,16000.)*uMist*od(uCam.y,P.y,uMistB,uMistH)*(.25+2.6*smoothstep(.34,.68,n))))*smoothstep(750.,200.,uMistB-P.y);/* it lies in the valleys of the resort, not on a plain far below them */float s=max(dot(r,uSunDir),0.);c=mix(c,uHor*.62+uZen*.30+uGlow*(pow(s,4.)*.42+.05)+uSunCol*.10,m*.94);}
   return c;
 }
 `;

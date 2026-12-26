@@ -2,22 +2,27 @@
 // Local axes: +x along the building, +z out of its front, y up from the levelled pad.
 import * as THREE from 'three';
 import {COMMON,SURF,LIGHT,mat} from './glsl.js';
-import {MB,objMat,objShadow,slim,cells} from './props.js';
+import {MB,objMat,objShadow,paneMat,slim,cells} from './props.js';
+import {galleries} from './gallery.js';
 import {Herd} from './buffalo.js';
 import {taroko,TNAMES} from './taroko-marks.js';
+import {zao,prepare,ZNAMES} from './zao-marks.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
-export const NAMES={ruin:'纜車站遺址',songxue:'松雪樓',visitor:'遊客中心',lodge:'滑雪山莊',wuling:'武嶺牌樓',npstone:'太魯閣國家公園碑',st_xyk:'小油坑服務站',st_qtg:'擎天崗服務站',st_lsk:'冷水坑服務站',st_ezp:'二子坪服務站',gate:'金包里城門',vor:'大屯山助航站',bridge:'菁山吊橋',...TNAMES};
+export const NAMES={ruin:'纜車站遺址',songxue:'松雪樓',visitor:'遊客中心',lodge:'滑雪山莊',wuling:'武嶺牌樓',npstone:'太魯閣國家公園碑',st_xyk:'小油坑服務站',st_qtg:'擎天崗服務站',st_lsk:'冷水坑服務站',st_ezp:'二子坪服務站',gate:'金包里城門',vor:'大屯山助航站',bridge:'菁山吊橋',...TNAMES,...ZNAMES};
 const GLASS=[.10,.13,.17],CONC=[.50,.49,.46],BRICK=[.40,.155,.10],RUST=[.34,.125,.065],STONE=[.30,.28,.26],WOOD=[.33,.125,.07],GREY=[.36,.39,.41];
 const FT='"Kaiti TC","DFKai-SB","BiauKai","KaiTi",serif',GO='"Microsoft JhengHei","Noto Sans TC","Yu Gothic",sans-serif';
-export function landmarks(w,bld){
-  const L=w.meta.landmarks;if(!L)return;const b=new MB(),signs=[];
+export function landmarks(w,bld,lifts){
+  const L=w.meta.landmarks;if(!L)return;const b=new MB(),gl=new MB(),signs=[],halls=[];
+  for(const m of L)if(m.k.startsWith('zao_'))prepare(m,w,lifts?.st.find(s=>s.o.own)?.M.elements[13]??w.H0(m.x,m.z));
   for(const m of L){
+    // a rock gallery stands on the road as it is now, level across and leaning along with it; it needs a wall of rock behind it
+    if(m.k==='tg_halftunnel'){const c=Math.cos(m.a),s=Math.sin(m.a),at=(x,z)=>w.ground(m.x+c*x+s*z,m.z-s*x+c*z),e=x=>(at(x,-2.5)+at(x,0)+at(x,2.5))/3,A=e(-m.w*.4),B=e(m.w*.4);m.y0=(A+B)/2;m.r=(B-A)/.8;if(Math.max(at(-9,-14),at(0,-14),at(9,-14))<m.y0+8)continue;}
     // stand on the highest snow around the footprint so nothing is half buried
     const c0=Math.cos(m.a),s0=Math.sin(m.a);let g=m.y0??w.H0(m.x,m.z);if(m.y0===undefined&&!['post','tower','reflector','bridge'].includes(m.k)){const p0=g;for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const u=i*m.w/8,v=j*m.d/8;g=Math.max(g,w.seen(m.x+u*c0+v*s0,m.z-u*s0+v*c0));}g=Math.min(g,p0+(m.k==='ruin'?.45:1.5));}m.y=g;const M=new THREE.Matrix4().makeRotationY(m.a).setPosition(m.x,g,m.z).multiply(new THREE.Matrix4().makeRotationZ(m.r?Math.atan(m.r/m.w):0)),c=Math.cos(m.a),s=Math.sin(m.a);
     const P=(x,y,z)=>V(x,y,z).applyMatrix4(M),box=(x,y,z,W,H,D,col,e=0,sn=0)=>b.box(x,y,z,W,H,D,col,e,sn,M),rod=(p,q,r,col,k=6,sn=0)=>b.cyl(P(...p),P(...q),r,r,col,k,0,sn);
     const quad=(p,q,r,t,col,sn=0)=>b.quad(P(...p),P(...q),P(...r),P(...t),col,0,sn),SPAN=['deck','tg_cimu','tg_moonbridge','tg_footbridge','tg_shakadang'].includes(m.k)&&m.y0!==undefined,solid=SPAN?()=>{}:(x,z,hw,hd)=>{const q=P(x,0,z);bld.obb.push([q.x,q.z,hw,hd,c,s]);};
     // text panel: centre, width, height in metres; painted in centimetres; ry turns it about the vertical
-    const sign=(x,y,z,W,H,draw,ry=0)=>signs.push({p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,q])=>P(x+Math.cos(ry)*a*W/2,y+q*H/2,z-Math.sin(ry)*a*W/2)),n:V(Math.sin(ry),0,Math.cos(ry)).transformDirection(M),W,H,draw});
+    const sign=(x,y,z,W,H,draw,ry=0,cut=0)=>signs.push({cut,p:[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,q])=>P(x+Math.cos(ry)*a*W/2,y+q*H/2,z-Math.sin(ry)*a*W/2)),n:V(Math.sin(ry),0,Math.cos(ry)).transformDirection(M),W,H,draw});
     // hipped or gabled roof over a W x D plan with its eaves at y; snow lies on the slopes
     const roof=(x,y,z,W,D,rh,hip,col,over=.8,sn=.75)=>{const X=W/2+over,Z=D/2+over,R=Math.max(.1,X-hip),t=.28;for(const q of[-1,1]){quad([x-X,y,z+q*Z],[x+X,y,z+q*Z],[x+R,y+rh,z],[x-R,y+rh,z],col,sn);quad([x-X,y-t,z+q*Z],[x+X,y-t,z+q*Z],[x+X,y,z+q*Z],[x-X,y,z+q*Z],col,0);b.tri(P(x+q*X,y,z-Z),P(x+q*X,y,z+Z),P(x+q*R,y+rh,z),hip>.2?col:WOOD,0,hip>.2?sn:0);quad([x+q*X,y-t,z-Z],[x+q*X,y-t,z+Z],[x+q*X,y,z+Z],[x+q*X,y,z-Z],col,0);}quad([x-X,y-t,z-Z],[x+X,y-t,z-Z],[x+X,y-t,z+Z],[x-X,y-t,z+Z],col,0);rod([x-R,y+rh+.05,z],[x+R,y+rh+.05,z],.14,col,6,.6);};
     const row=(x0,x1,n,y,z,W,H,e=.5)=>{const FR=[.56,.57,.57],f=z+Math.sign(z)*.05;for(let i=0;i<n;i++){const X=x0+(x1-x0)*(n>1?i/(n-1):.5);box(X,y,z,W,H,.12,GLASS,e*(((i*7+n*3)%5)/4),0);
@@ -25,7 +30,8 @@ export function landmarks(w,bld){
     if(m.k==='deck'&&m.y0!==undefined){ // road bridge of concrete: girder, piers of the abutments, parapets with a rail; the snow on it is the run
       const X=m.w/2,HW=m.d/2;box(0,-.62,0,2*X,1.2,m.d+.7,CONC,0,1);box(0,-1.75,0,2*X,1.3,m.d*.55,CONC);const n=Math.max(3,Math.round(m.w/3));for(const q of[-1,1]){box(0,.18,q*(HW+.2),2*X,.42,.36,CONC,0,.7);box(0,1.02,q*(HW+.2),2*X,.12,.14,[.42,.10,.07],0,.6);for(let i=0;i<=n;i++)box(-X+2*X*i/n,.62,q*(HW+.2),.22,.86,.24,CONC,0,.6);box(q*(X+.4),-5,0,2.2,9.6,m.d+1.4,STONE,0,-.38);}
       if(m.w>90)box(0,-14,0,2.6,24,m.d*.5,CONC);
-    }else if(m.k.startsWith('tg_'))taroko(m,{b,P,box,rod,quad,solid,sign,roof,row,V,w,g,FT,GO});
+    }else if(m.k.startsWith('zao_'))zao(m,{bld,b,G:gl,M,P,box,rod,quad,solid,sign,w,g,FT,GO});
+    else if(m.k.startsWith('tg_'))taroko(m,{halls,ground:(x,z)=>w.ground(x,z),b,P,box,rod,quad,solid,sign,roof,row,V,w,g,FT,GO});
     else if(m.k==='songxue'){
       const F=-1,W=42,D=16,W1=[.40,.45,.48],TR=[.62,.66,.68],TEAL=[.16,.50,.47],RF=[.20,.22,.24]; // the front looks east, to 奇萊
       box(0,.6,0,W+1,6.2,D+1,STONE,0,-.38);box(0,6.6,0,W,6,D,W1);box(-13,5,11,14,8.4,8,W1);roof(-13,9.4,11,14,8,2.6,3,RF);
@@ -130,10 +136,12 @@ export function landmarks(w,bld){
       bld.herd=new Herd(w,[[.2,1,19],[.22,1,25],[.27,1,21],[.45,-1,20],[.48,-1,26],[.62,1,22],[.66,1,28],[.78,-1,19],[.84,-1,25],[.36,1,27]].map(q=>at(...q)),(x,z)=>w.inside(x,z,10)&&w.SD(x,z)<-3.4&&w.M(0,x,z)<.55&&!solids.some(([cx,cz,W,D,co,si])=>{const dx=x-cx,dz=z-cz;return Math.abs(dx*co-dz*si)<W+2&&Math.abs(dx*si+dz*co)<D+2;}));bld.group.add(bld.herd.mesh);bld.live.add(bld.herd.shadow);}
   }
   const geos=b.p.length?cells(slim(b.geo())):[];{const m=objMat(.12),s=objShadow();for(const g of geos){bld.group.add(new THREE.Mesh(g,m));bld.shadow.add(new THREE.Mesh(g,s));}}
+  galleries(halls,(q,s)=>{bld.group.add(q);if(s)bld.shadow.add(s);});
   // all painted boards share one texture
   const C=512,R=256,cv=document.createElement('canvas');const COL=signs.length>16?4:2;cv.width=C*COL;cv.height=R*Math.ceil(signs.length/COL);const x=cv.getContext('2d'),p=[],n=[],u=[],I=[];
   signs.forEach((q,i)=>{const X=(i%COL)*C,Y=Math.floor(i/COL)*R,w=q.W*100,h=q.H*100;x.save();x.beginPath();x.rect(X,Y,C,R);x.clip();x.setTransform(C/w,0,0,R/h,X,Y);x.textAlign='center';x.textBaseline='middle';q.draw(x,w,h);x.restore();const e=1.5,k=p.length/3;q.p.forEach((v,j)=>{p.push(v.x,v.y,v.z);n.push(q.n.x,q.n.y,q.n.z);u.push((X+(j===1||j===2?C-e:e))/cv.width,1-(Y+(j>1?e:R-e))/cv.height);});I.push(k,k+1,k+2,k,k+2,k+3);});
   const t=new THREE.CanvasTexture(cv);t.anisotropy=8;t.colorSpace=THREE.SRGBColorSpace;const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));G.setIndex(I);
-  const q=new THREE.Mesh(G,mat({uniforms:{tT:{value:t}},side:THREE.DoubleSide,vertexShader:'varying vec2 vU;varying vec3 vP,vN;void main(){vU=uv;vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:`${COMMON}${SURF}${LIGHT}varying vec2 vU;varying vec3 vP,vN;uniform sampler2D tT;void main(){vec3 N=normalize(vN),t=texture2D(tT,vU).rgb;gl_FragColor=vec4(fog(lit(t*.85,N,vP,sunShadow(vP,N),.2,1.)+t*uNight*.35,vP),1.);}`}));q.frustumCulled=false;bld.group.add(q);
+  const q=new THREE.Mesh(G,mat({uniforms:{tT:{value:t}},side:THREE.DoubleSide,vertexShader:'varying vec2 vU;varying vec3 vP,vN;void main(){vU=uv;vP=position;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',fragmentShader:`${COMMON}${SURF}${LIGHT}varying vec2 vU;varying vec3 vP,vN;uniform sampler2D tT;void main(){vec3 N=normalize(vN),t;vec4 s=texture2D(tT,vU);if(s.a<.5)discard;t=s.rgb;gl_FragColor=vec4(fog(lit(t*.85,N,vP,sunShadow(vP,N),.2,1.)+t*uNight*.35,vP),1.);}`}));q.frustumCulled=false;bld.group.add(q);
+  if(gl.p.length){const y=L[0].y,g=gl.geo(),q=new THREE.Mesh(g,paneMat([y+3.35,y+4.3],y+5.75));q.layers.set(1);q.renderOrder=6;bld.group.add(q);geos.push(g);}
   bld.free=()=>{for(const g of geos)g.dispose();G.dispose();t.dispose();};
 }

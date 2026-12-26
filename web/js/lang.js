@@ -182,6 +182,8 @@ A D 推雪轉彎,按住 W 再轉是刻滑,S 煞車,空白鍵跳躍 ¦ A D turn, 
 A D 推雪換刃,按住 W 再轉是刻滑,S 後刃煞車,空白鍵跳躍 ¦ A D change edges, hold W in a turn to carve, S brakes on the heel edge, Space jumps ¦ A D でエッジを切り替え、W を押しながら曲がるとカービング、S でヒールサイドブレーキ、スペースでジャンプ
 自由滑行 ¦ Free ride ¦ フリーライド
 載入失敗 ¦ Loading failed ¦ 読み込みに失敗しました
+遊戲有新版本 ¦ A new version is out ¦ 新しいバージョンがあります
+重新載入後就能繼續,紀錄和故事進度都在。 ¦ Reload to go on. Your records and your story are safe. ¦ 再読み込みすると続けられます。記録とストーリーの進行はそのまま残ります。
 載入失敗: ¦ Loading failed: ¦ 読み込みに失敗しました:
 這座雪場的資料沒有讀到,請再點一次。 ¦ The data for this resort could not be read. Please click it again. ¦ このスキー場のデータを読み込めませんでした。もう一度クリックしてください。
 {0},{1} m,最大 {2}° ¦ {0}, {1} m, max {2}° ¦ {0}、{1} m、最大 {2}°
@@ -352,6 +354,8 @@ W 油門、S 煞車與倒車、A D 轉向,空白鍵甩尾,H 警報器。B 下車
 滑雪山莊 ¦ Ski Lodge ¦ 滑雪山荘
 武嶺牌樓 ¦ Wuling Archway ¦ 武嶺の牌楼
 太魯閣國家公園碑 ¦ Taroko National Park marker ¦ 太魯閣国家公園碑
+地藏山頂站・販賣部 ¦ Jizo Sancho Station & shop ¦ 地蔵山頂駅・売店
+藏王地藏尊 ¦ Zao Jizo statue ¦ 蔵王地蔵尊
 小油坑服務站 ¦ Xiaoyoukeng Visitor Station ¦ 小油坑サービスステーション
 擎天崗服務站 ¦ Qingtiangang Visitor Station ¦ 擎天崗サービスステーション
 冷水坑服務站 ¦ Lengshuikeng Visitor Station ¦ 冷水坑サービスステーション
@@ -1308,7 +1312,15 @@ W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D �
 遊戲需要 WebGL 2。請更新瀏覽器(建議 Chrome 或 Edge),並在瀏覽器設定裡開啟「使用圖形加速」,再重新開啟這個網頁。 ¦ The game needs WebGL 2. Update your browser (Chrome or Edge works best), turn on graphics acceleration in its settings, and open this page again. ¦ このゲームには WebGL 2 が必要です。ブラウザーを更新し(Chrome か Edge を推奨)、設定でグラフィックアクセラレーションを有効にしてから、もう一度開いてください。
 遊戲檔案沒有全部下載完成。請檢查網路連線,再試一次。 ¦ Not all of the game's files arrived. Check your connection and try again. ¦ ゲームのファイルをすべて読み込めませんでした。接続を確認して、もう一度お試しください。
 請用電腦開啟 ¦ Please open this on a computer ¦ パソコンで開いてください
-這個遊戲目前需要鍵盤和滑鼠,手機和平板還不能操作。如果已經接上鍵盤,可以繼續。 ¦ The game needs a keyboard and mouse for now and cannot be played by touch. If a keyboard is connected, you can go on. ¦ 現在はキーボードとマウスが必要で、タッチ操作には対応していません。キーボードを接続済みなら続けられます。
+遊戲要用鍵盤和滑鼠操作,手機和平板還不能玩。把網址傳到電腦,用 Chrome 或 Edge 打開就能開始,免費,不用安裝。 ¦ The game is played with a keyboard and mouse, so phones and tablets cannot run it yet. Send the address to a computer and open it in Chrome or Edge. It is free, with nothing to install. ¦ キーボードとマウスで遊ぶゲームのため、スマートフォンやタブレットではまだ遊べません。アドレスをパソコンに送り、Chrome か Edge で開けばすぐ始められます。無料で、インストールも不要です。
+把網址傳到電腦 ¦ Send to a computer ¦ パソコンに送る
+複製網址 ¦ Copy the address ¦ アドレスをコピー
+網址已複製 ¦ Address copied ¦ コピーしました
+沒有複製成功,請長按上面的網址複製。 ¦ Could not copy it. Press and hold the address above instead. ¦ コピーできませんでした。上のアドレスを長押ししてコピーしてください。
+平板已經接上鍵盤的話,按任何一個鍵就可以繼續。 ¦ On a tablet with a keyboard connected, press any key to go on. ¦ キーボードをつないだタブレットなら、どれかキーを押すと続けられます。
+藏王的樹冰與地藏尊 ¦ Snow monsters and Jizo at Zao ¦ 蔵王の樹氷とお地蔵様
+跳台與特技 ¦ Jumps and tricks ¦ ジャンプとトリック
+溫根的傍晚 ¦ Evening in Wengen ¦ ヴェンゲンの夕暮れ
 還沒匯出過 ¦ never exported ¦ 未書き出し
 {0} 天前匯出 ¦ last exported: {0} d ago ¦ {0} 日前に書き出し
 今天匯出過 ¦ exported today ¦ 本日書き出し済み

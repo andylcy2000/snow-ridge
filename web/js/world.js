@@ -6,6 +6,7 @@ import {Park} from './park.js';
 import {Ruyi} from './ruyi.js';
 import {Oly} from './oly.js';
 import {slopes} from './ground.js';
+import {json,bytes,list} from './file.js';
 function slopeTex({o,m},nx,nz,aniso=8){const t=new THREE.DataTexture(o,nx,nz,m===4?THREE.RGBAFormat:THREE.RGFormat,THREE.HalfFloatType);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=aniso;t.needsUpdate=true;return t;}
 function heightTex(h,nx,nz){const t=new THREE.DataTexture(h,nx,nz,THREE.RedFormat,THREE.FloatType);t.magFilter=t.minFilter=THREE.NearestFilter;t.needsUpdate=true;return t;}
 function rgba(d,w,h,aniso=8){const t=new THREE.DataTexture(d,w,h);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=aniso;t.needsUpdate=true;return t;}
@@ -14,8 +15,8 @@ function aside(fn,args,prog){return new Promise((ok,no)=>{let k;try{k=new Worker
 const work=async(fn,args,prog)=>{if(self.Worker)try{return await aside(fn,args,prog);}catch(e){console.warn('worker',e.message);}return (await import('./ground.js'))[fn](...args,prog);};
 export class World{
   static async load(key,prog){
-    const w=new World(),b=new URL(`data/${key}/`,document.baseURI).href,m=await (await fetch(b+'meta.json')).json();prog?.(.1);let n=0;const step=()=>prog?.(.1+.75*(++n/9));
-    const [c,r,city]=await Promise.all([work('core',[b,m],step),work('rings',[b,m],step),m.city?fetch(b+m.city).then(q=>q.arrayBuffer()):null]);w.cityBuf=city||undefined;
+    const w=new World(),b=new URL(`data/${key}/`,document.baseURI).href,m=await json(b+'meta.json');prog?.(.1);let n=0;const step=()=>prog?.(.1+.75*(++n/9));
+    const [c,r,city]=await Promise.all([work('core',[list(b,['height.png','mask1.png','mask2.png','mask3.png']),m],step),work('rings',[list(b,['mid.png','midcover.png','far.png']),m],step),m.city?bytes(b+m.city):null]);w.cityBuf=city||undefined;
     const {hf,sl,slm,...rest}=c;Object.assign(w,rest);if(w.meta.part)w.meta.key=key.replace(/\d+$/,'');const M=w.meta,nx=w.nx,nz=w.nz,N=nx*nz;let sd=slm&&{o:sl,m:slm};
     if(M.hills){w.jump=new Ruyi(w);w.feat=new Oly(w);for(let i=0;i<N;i++)hf[i]=THREE.DataUtils.toHalfFloat(w.sd[i]);sd=slopes(w.h,nx,nz,w.cell,hf);w.span();}
     w.tex={height:heightTex(w.h,nx,nz),slope:slopeTex(sd,nx,nz,16),m1:rgba(w.m1,nx,nz),m2:rgba(w.m2,nx,nz)};

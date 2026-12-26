@@ -1,4 +1,5 @@
 // Picture pipeline of the story scenes: physically based light, soft shadows, contact shade, lens blur, bloom and film colour.
+import {bytes} from './file.js';
 import * as THREE from 'three';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),FS='varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2)),ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1),qs=new THREE.Scene();quad.frustumCulled=false;qs.add(quad);
@@ -48,4 +49,4 @@ export class Cine{
 }
 // light all round from a small panorama (RGBE bytes, 256 x 128)
 const EC=new Map();
-export async function room(r,n){if(EC.has(n))return EC.get(n);const b=new Uint8Array(await (await fetch(`data/sets/h_${n}.rgbe`)).arrayBuffer()),f=new Float32Array(256*128*4);for(let y=0;y<128;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4,o=((127-y)*256+x)*4,s=Math.pow(2,b[i+3]-136);for(let k=0;k<3;k++)f[o+k]=b[i+k]*s;f[o+3]=1;}const t=new THREE.DataTexture(f,256,128,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;const g=new THREE.PMREMGenerator(r),e=g.fromEquirectangular(t).texture;t.dispose();EC.set(n,e);return e;}
+export async function room(r,n){if(EC.has(n))return EC.get(n);const b=new Uint8Array(await bytes(`data/sets/h_${n}.rgbe`)),f=new Float32Array(256*128*4);for(let y=0;y<128;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4,o=((127-y)*256+x)*4,s=Math.pow(2,b[i+3]-136);for(let k=0;k<3;k++)f[o+k]=b[i+k]*s;f[o+3]=1;}const t=new THREE.DataTexture(f,256,128,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;const g=new THREE.PMREMGenerator(r),e=g.fromEquirectangular(t).texture;t.dispose();EC.set(n,e);return e;}

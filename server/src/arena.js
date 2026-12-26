@@ -43,7 +43,7 @@ export class Arena{
     const t=this.H.now(),b=this.B.get(id)||{n:20,t,x:0};b.n=Math.min(20,b.n+(t-b.t)*.005);b.t=t;this.B.set(id,b);if(b.n<1){if(++b.x>100)this.H.shut(id,'flood');return;}b.n--;
     if(!c)return;
     if(s[0]==='p'){const r=c.r&&this.R.get(c.r);if(r&&(r.ph==='run'||r.ph==='load'))this.H.send(r.P[1-c.s].id,s);return;}
-    let m;try{m=JSON.parse(s);}catch{return;}if(!m||typeof m!=='object')return;const f={k:this.clock,find:this.find,host:this.host,join:this.join,site:this.site,ready:this.ready,fin:this.fin,end:this.end,quit:this.quit,name:this.named}[m.t];if(f)f.call(this,id,c,m);}
+    let m;try{m=JSON.parse(s);}catch{return;}if(!m||typeof m!=='object')return;const f={k:this.clock,find:this.find,host:this.host,join:this.join,site:this.site,ready:this.ready,fin:this.fin,end:this.end,quit:this.quit,name:this.named}[m.t];if(typeof f==='function')f.call(this,id,c,m);}
   hello(id,p,m){this.use(1.05,0,2);if(m.v!==PROTO){this.say(id,{t:'no',why:'old'});return;}
     for(const [o,c] of [...this.C])if(c.p===p&&o!==id){const r=c.r&&this.R.get(c.r),back=r&&m.rm===r.c;if(back){this.C.delete(o);this.mark(o);r.P[c.s].id=null;}else{this.gone(o);this.mark(o);}this.H.shut(o,'other');}
     const q=this.rec(p),nw=name(m.n);if(nw&&nw!==q.n){q.n=nw;this.use(0,1);this.H.put(p,q);}const c={p,g:m.g==='board'?'board':'ski',r:null,s:0};this.C.set(id,c);

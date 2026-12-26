@@ -1,7 +1,8 @@
 // The numbers of a resort: reads its pictures (height, masks) and shapes the ground for skiing. Only plain arrays, no three.js and nothing of the page,
 // so that it can run in a worker (ground-worker.js). world.js makes the textures from the result.
+import {blob} from './file.js';
 async function px(url){
-  const b=await (await fetch(url)).blob(),bm=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+  const b=await blob(url),bm=await createImageBitmap(b,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
   const c=new OffscreenCanvas(bm.width,bm.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0);const d=x.getImageData(0,0,bm.width,bm.height);bm.close();return {w:d.width,h:d.height,d:d.data};
 }
 const h16=(p,h0,s)=>{const n=p.w*p.h,o=new Float32Array(n),d=p.d;for(let i=0,k=0;i<n;i++,k+=4)o[i]=h0+(d[k]*256+d[k+1])*s;return o;};
@@ -47,9 +48,11 @@ class Ground{
   H0(x,z){return this.lin(this.h,0,1,x,z);}
   SD(x,z){return this.lin(this.sd,0,1,x,z);}
 }
+// placed from the map: the summit station of Zao with its shop, and the statue 90 m east of its door, which looks at it
+const ZAO={zao:[{k:'zao_st',x:1190.8,z:585.9,a:.1856,w:45.5,d:22.9},{k:'zao_jizo',x:1303.2,z:565.2,a:-1.30,w:5,d:4}]};
 // the ski area itself
-export async function core(b,m,step){
-  const w=new Ground();w.meta=m;wings(m);const [H,m1,m2,m3]=await Promise.all(['height.png','mask1.png','mask2.png','mask3.png'].map(u=>px(b+u).then(r=>(step?.(),r))));
+export async function core(F,m,step){
+  const w=new Ground();w.meta=m;wings(m);if(ZAO[m.key])m.landmarks=ZAO[m.key];const [H,m1,m2,m3]=await Promise.all(['height.png','mask1.png','mask2.png','mask3.png'].map(u=>px(F[u]).then(r=>(step?.(),r))));
     const nx=w.nx=m.nx,nz=w.nz=m.nz,N=nx*nz; w.cell=m.cell; w.hx=(nx-1)*m.cell/2; w.hz=(nz-1)*m.cell/2; w.h=h16(H,m.h0,m.hs);
     // signed distance to the piste edge (m), blurred to hide 8-bit steps
     let sd=new Float32Array(N);for(let i=0;i<N;i++)sd[i]=(m1.d[i*4]-128)/2;
@@ -64,8 +67,8 @@ export async function core(b,m,step){
     const q=m.hills?null:slopes(w.h,nx,nz,w.cell,hf);step?.();return {...w,hf,sl:q?.o,slm:q?.m};
 }
 // the mountains around it: every point lower by the curve of the earth
-export async function rings(b,m,step){
-  const [mid,mc,far]=await Promise.all(['mid.png','midcover.png','far.png'].map(u=>px(b+u).then(r=>(step?.(),r))));
+export async function rings(F,m,step){
+  const [mid,mc,far]=await Promise.all(['mid.png','midcover.png','far.png'].map(u=>px(F[u]).then(r=>(step?.(),r))));
   const ring=(p,i)=>{const h=h16(p,i.h0,i.hs),c=i.size/(i.n-1),o=i.size/2;for(let z=0,k=0;z<i.n;z++)for(let x=0;x<i.n;x++,k++){const X=x*c-o,Z=z*c-o;h[k]-=(X*X+Z*Z)/14.8e6;}return {h,n:i.n,size:i.size,cell:c,sl:slopes(h,i.n,i.n,c)};};
   return {mid:ring(mid,m.mid),far:ring(far,m.far),cover:{d:new Uint8Array(mc.d.buffer),w:mc.w,h:mc.h}};
 }

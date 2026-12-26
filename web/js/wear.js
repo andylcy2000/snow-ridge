@@ -1,9 +1,10 @@
 // The rider near the camera: ski wear that was hung on the body and left to fold by itself (once standing tall, once crouching deep),
 // helmet, goggles, face, boots, gloves and pack. data/rider.bin holds a coarse net of the cloth; it is refined here, once.
 import * as THREE from 'three';
+import {bytes} from './file.js';
 import {wt} from './body.js';
 let K=null;
-try{const r=await fetch('data/rider.bin');if(r.ok){const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),T={i2:Int16Array,u2:Uint16Array,i1:Int8Array,u1:Uint8Array};K={bend:h.bend,s:h.s/32767,a:k=>{const [o,m,t]=h.a[k];return new T[t](b,4+n+o,m);}};}}catch{}
+try{{const b=await bytes('data/rider.bin'),n=new DataView(b).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),T={i2:Int16Array,u2:Uint16Array,i1:Int8Array,u1:Uint8Array};K={bend:h.bend,s:h.s/32767,a:k=>{const [o,m,t]=h.a[k];return new T[t](b,4+n+o,m);}};}}catch{}
 export const BEND=K?K.bend:null;
 const f3=q=>{const o=new Float32Array(q.length);for(let i=0;i<o.length;i++)o[i]=q[i]*K.s;return o;};
 // one step of refining a net of four-sided faces: which old points make up each new one. Hems stay on their own line

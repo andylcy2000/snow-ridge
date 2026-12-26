@@ -1,10 +1,11 @@
 // Places of the story scenes: rooms built from scanned furniture (data/sets) and spots on the real mountains.
 import * as THREE from 'three';
+import {json,bytes} from './file.js';
 import {Tr} from './i18n.js';
 import {pic,pics} from './people.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),D='data/sets/',hs=(i,s=1)=>{const q=Math.sin(i*127.1+s*311.7)*43758.5453;return q-Math.floor(q);};
 let META=null;const G=new Map(),M=new Map();
-async function parts(n){if(G.has(n))return G.get(n);const p=(async()=>{META||=await (await fetch(D+'sets.json')).json();const b=await (await fetch(D+n+'.bin')).arrayBuffer();return META[n].map((q,i)=>{const g=new THREE.BufferGeometry();let o=q.o;const take=(T,c)=>{const a=new T(b,o,c);o+=a.byteLength+(-a.byteLength&3);return new T(a);};g.setAttribute('position',new THREE.BufferAttribute(take(Float32Array,q.n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(take(Int8Array,q.n*3),3,true));g.setAttribute('uv',new THREE.BufferAttribute(take(Float32Array,q.n*2),2));g.setIndex(new THREE.BufferAttribute(take(Uint32Array,q.i),1));const nm=n+'_'+i,F=t=>{t.flipY=false;return t;};
+async function parts(n){if(G.has(n))return G.get(n);const p=(async()=>{META||=await json(D+'sets.json');const b=await bytes(D+n+'.bin');return META[n].map((q,i)=>{const g=new THREE.BufferGeometry();let o=q.o;const take=(T,c)=>{const a=new T(b,o,c);o+=a.byteLength+(-a.byteLength&3);return new T(a);};g.setAttribute('position',new THREE.BufferAttribute(take(Float32Array,q.n*3),3));g.setAttribute('normal',new THREE.BufferAttribute(take(Int8Array,q.n*3),3,true));g.setAttribute('uv',new THREE.BufferAttribute(take(Float32Array,q.n*2),2));g.setIndex(new THREE.BufferAttribute(take(Uint32Array,q.i),1));const nm=n+'_'+i,F=t=>{t.flipY=false;return t;};
     const m=q.glass?new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.16,roughness:.05}):new THREE.MeshStandardMaterial({map:q.d?F(pic(nm+'_d',true,D)):null,normalMap:q.nm?F(pic(nm+'_n',false,D)):null,roughnessMap:q.r?F(pic(nm+'_r',false,D)):null,metalnessMap:q.r?F(pic(nm+'_r',false,D)):null,metalness:q.r?1:0,roughness:1});m.name=nm;return [g,m,q];});})();G.set(n,p);return p;}
 export async function prop(n,x=0,y=0,z=0,ry=0,s=1){const g=new THREE.Group();for(const [a,m,q] of await parts(n)){const e=new THREE.Mesh(a,m);e.castShadow=!q.glass;e.receiveShadow=true;g.add(e);}g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(s);return g;}
 // surface from a scanned picture set; w = metres that one picture covers

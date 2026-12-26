@@ -1,7 +1,8 @@
 // Hand-built landmarks of 太魯閣峽谷 and the 中橫公路: the gate, shrines and temples, bridges, rock galleries, villages, stations and the giant fir.
 // Called once per landmark with the local helpers of landmarks(): +x along the building, +z out of its front, y up from the levelled pad (bridge decks at y=0).
 import * as THREE from 'three';
-export const TNAMES={tg_gate:'東西橫貫公路牌樓',tg_visitor:'太魯閣遊客中心',tg_changchun:'長春祠',tg_xiangde:'祥德寺',tg_pagoda:'天峰塔',tg_footbridge:'普渡橋',tg_church:'天祥天主堂',tg_youth:'天祥青年活動中心',tg_tianxiang:'天祥遊憩區',tg_cimu:'慈母橋',tg_pavilion:'慈母亭',tg_moonbridge:'山月吊橋',tg_bulowan:'布洛灣山月村',tg_shenmu:'碧綠神木',tg_portal:'公路隧道',tg_monument:'中橫公路開路紀念碑',tg_dayuling:'大禹嶺',tg_gas:'關原加油站',tg_guanyun:'觀雲山莊',tg_luoshao:'洛韶山莊',tg_school:'西寶國小',tg_shakadang:'砂卡礑橋',tg_halftunnel:'燕子口步道'};
+import {gallery as rockGallery} from './gallery.js';
+export const TNAMES={tg_gate:'東西橫貫公路牌樓',tg_visitor:'太魯閣遊客中心',tg_changchun:'長春祠',tg_xiangde:'祥德寺',tg_pagoda:'天峰塔',tg_footbridge:'普渡橋',tg_church:'天祥天主堂',tg_youth:'天祥青年活動中心',tg_tianxiang:'天祥遊憩區',tg_cimu:'慈母橋',tg_pavilion:'慈母亭',tg_moonbridge:'山月吊橋',tg_bulowan:'布洛灣山月村',tg_shenmu:'碧綠神木',tg_monument:'中橫公路開路紀念碑',tg_dayuling:'大禹嶺',tg_gas:'關原加油站',tg_guanyun:'觀雲山莊',tg_luoshao:'洛韶山莊',tg_school:'西寶國小',tg_shakadang:'砂卡礑橋',tg_halftunnel:'燕子口步道'};
 const GLASS=[.10,.13,.17],CONC=[.46,.45,.42],STONE=[.30,.28,.26],WOOD=[.25,.11,.055],DWOOD=[.11,.055,.035],WHITE=[.68,.67,.63],MARBLE=[.55,.55,.53],CREAM=[.60,.52,.36],
   RED=[.40,.038,.025],DRED=[.22,.025,.02],GOLD=[.62,.36,.035],ORANGE=[.56,.22,.025],GREEN=[.045,.21,.15],ROOFG=[.17,.19,.20],ROOFR=[.30,.075,.05],STEEL=[.24,.26,.28],BLACK=[.025,.025,.03],GILT=[.70,.45,.07],JADE=[.08,.30,.24],
   ICE=[.50,.66,.76],FOAM=[.76,.82,.86],WATER=[.22,.42,.52];
@@ -338,22 +339,6 @@ export function taroko(m,h){
     for(let i=0;i<20;i++){const a=i/20*2*PI,c=(i+1)/20*2*PI,R=5.4,p=[Math.sin(a)*R,Math.cos(a)*R],q=[Math.sin(c)*R,Math.cos(c)*R];stick([p[0],-.4,p[1]],[p[0],.95,p[1]],.09,WOOD,6,.4,.09,true);if(i)for(const y of[.45,.8])stick([p[0],y,p[1]],[q[0],y,q[1]],.055,WOOD,5,.6);}
     for(const x of[-1.15,1.15])box(x,1,6.3,.16,2,.16,WOOD,0,.3);box(0,1.6,6.3,2.7,1.15,.1,WOOD,0,.3);box(0,2.3,6.3,3,.14,.34,DWOOD,0,.9);plate(0,1.6,6.37,2.55,1.02,['碧綠神木','巒大杉　樹齡約三千年'],{bg:'#4a2a14',fg:'#f2e8cc'});
     solid(0,0,2.6,2.6);solid(0,6.3,1.4,.12);
-  }else if(m.k==='tg_portal'){
-    // road tunnel mouth: stone-faced arch in a rock slope, dark and closed 3 m in
-    const HW=4,SP=2.6,R=4,N=14,prof=[];/* inner outline, left foot over the crown to right foot */
-    prof.push([-HW,-.4],[-HW,1.2]);for(let i=0;i<=N;i++){const a=PI*i/N;prof.push([-Math.cos(a)*R,SP+Math.sin(a)*R*.86]);}prof.push([HW,1.2],[HW,-.4]);
-    const n=prof.length,outer=i=>{const [x,y]=prof[i],t=i/(n-1),a=PI*t;return [-Math.cos(a)*(8.6+1.4*hash(i,3)),-.8+Math.pow(Math.sin(a),.6)*(11.2+1.5*hash(i,5))];};
-    for(let i=0;i<n-1;i++){const [ax,ay]=prof[i],[bx,by]=prof[i+1],s=(x,y,k)=>[x*k,y>0?SP+(y-SP)*k:y,0],o=(x,y)=>s(x,y,1.2);
-      // lining, ring of dressed stones and the dark back
-      Q([ax,ay,.25],[bx,by,.25],[bx,by,-3],[ax,ay,-3],mul(CONC,.45),-.38);const A=o(ax,ay),B=o(bx,by),c=i&1?MARBLE:mul(CONC,.95);Q([ax,ay,.35],[bx,by,.35],[B[0],B[1],.35],[A[0],A[1],.35],c);Q([A[0],A[1],.35],[B[0],B[1],.35],[B[0],B[1],-.3],[A[0],A[1],-.3],c,.6);Q([ax,ay,.35],[bx,by,.35],[bx,by,.25],[ax,ay,.25],c);
-      tri([ax,ay,-3],[bx,by,-3],[0,1.5,-3],[.008,.008,.01]);}
-    tri([-HW,-.4,-3],[HW,-.4,-3],[0,1.5,-3],[.008,.008,.01]);
-    // rock face around the arch and the slope behind it
-    rock(n-1,3,(u,v,i,j)=>{const [x,y]=prof[i],ix=x*1.17,iy=y>0?SP+(y-SP)*1.17:y,[ox,oy]=outer(i),z=j===0?0:-.3+(hash(i,j,6)-.35)*1.5;return [ix+(ox-ix)*v,iy+(oy-iy)*v+(j&&j<3&&i&&i<n-1?(hash(i,j,1)-.5)*.6:0),z];},41,.55);
-    rock(n-1,4,(u,v,i,j)=>{const [ox,oy]=outer(i),k=1-.55*v*v;return [ox*(j?k*(.9+.2*hash(i,j,11)):1),j===0?oy:-.8+(oy+.8)*(1-.6*v),j===0?-.3+(hash(i,3,6)-.35)*1.5:-7*v];},57,.6);
-    {const last=i=>{const [ox,oy]=outer(i);return [ox*.45*(.9+.2*hash(i,4,11)),-.8+(oy+.8)*.4,-7];};for(let i=0;i<n-1;i++)rtri(last(i),last(i+1),[0,-.8,-7.3],i+90);}
-    box(0,SP+R*.86+1.22,.3,5.4,1.25,.45,MARBLE,0,.7);plate(0,SP+R*.86+1.22,.54,4.9,.98,m.t?.[0]||'九曲洞隧道',{bg:'#c9c6ba',fg:'#7a1208'});
-    for(const s of[-1,1]){box(s*(HW+.55),.4,.55,1.2,1.6,.5,STONE,0,-.38);for(let i=0;i<4;i++)box(s*(HW+.02),1.0+i*.02,.4-i*1,.05,.18,.3,[.9,.6,.1],.8);box(s*(HW-.06),3.1,-.6,.12,.25,.5,[1,.75,.35],1);solid(s*(HW+2.4),-2.5,2.35,3.2);}solid(0,-3.3,HW+.2,.35);
   }else if(m.k==='tg_monument'){
     // 中橫公路開路紀念碑: stepped terrace, tall marble stele under a small tiled cap, marble rails
     for(let i=0;i<3;i++)box(0,.15+i*.34-.15,0,9-i*1.5,.34+(i?0:.3),7-i*1.3,i===2?MARBLE:STONE,0,i===2?.6:-.38);
@@ -450,31 +435,10 @@ export function taroko(m,h){
       solid(0,s*HW,X,.16);}
     for(const e of[-1,1]){box(e*(X+.6),-.5-rise/2-.8,0,1.8,rise+1.5,2*HW+1.6,STONE,0,-.38);for(const s of[-1,1]){box(e*(X+.4),.9,s*(HW+.15),.7,2.2,.7,WHITE,0,.5);box(e*(X+.4),2.1,s*(HW+.15),.9,.2,.9,MARBLE,0,.8);lion(e*(X+.4),2.2,s*(HW+.15),e*PI/2,1.3,WHITE);vplate(e*(X+.77),.95,s*(HW+.15),.42,1.6,'砂卡礑橋',{bg:'#d9d6cb',fg:'#8a1408',ry:e*PI/2});solid(e*(X+.4),s*(HW+.15),.4,.4);}}
   }else if(m.k==='tg_halftunnel'){
-    // gallery cut into the marble, as at 燕子口 and 九曲洞: clear 7 m x 5.5 m, open to +z over a low stone parapet
-    const X=WD/2,n=Math.max(6,Math.round(WD/1.7)),nf=n*2,
-      // cross-section [z, y, jitter z, jitter y]: inner face from the road up the wall and out along the ceiling to the lip, and the matching outer side
-      IN=[[-3.8,-.5],[-3.95,.9],[-4.15,2.3],[-4.1,3.7],[-3.9,5.0],[-3.25,5.95],[-1.9,6.25],[-.3,6.3],[1.3,6.15],[2.7,5.95],[3.8,5.8],[4.35,5.95]],
-      OUT=[[-7.4,-1],[-8.0,1.2],[-8.4,3.2],[-8.3,5.4],[-7.9,7.5],[-7,9.2],[-5,10.3],[-2.6,10.7],[-.2,10.3],[1.9,9.4],[3.6,8.2],[4.7,7.1]],K=IN.length;
-    const jit=(i,k,out)=>{const [z,y]=(out?OUT:IN)[k],a=hash(i,k,out+1)-.5,c=hash(k,i,out+7)-.5,end=i===0||i===n;let zz=z,yy=y;
-      if(!out){const wall=k<5;if(wall)zz=z-Math.abs(a)*.85+.18;else{yy=y+c*.75+.1;zz=z+a*.5;}if(k===0)yy=y;if(k===4){yy=y+c*.5;zz=Math.min(z,zz);}yy=k>4?Math.max(5.55,yy):yy;zz=wall?Math.min(-3.55,zz):zz;}else{zz=z+a*(k<6?1.3:.9);yy=y+(k?c*1.2:0)+(k>4?(hash(Math.floor(i/2),3)-.5)*1.6:0);}
-      return [-X+WD*i/n+(end?0:(hash(i,k,out+3)-.5)*WD/n*.75),yy,zz];};
-    const lerp=(a,c,t)=>a.map((v,q)=>v+(c[q]-v)*t),
-      // twice as fine: points in between the coarse ones, pushed a little further into the rock or out of it
-      fine=(i,k,out)=>{const i0=i>>1,i1=(i+1)>>1,k0=k>>1,k1=(k+1)>>1,p=lerp(lerp(jit(i0,k0,out),jit(i1,k0,out),.5),lerp(jit(i0,k1,out),jit(i1,k1,out),.5),.5);if(!(i&1)&&!(k&1))return p;const d=hash(i,k,out+21)-.5,d2=hash(k,i,out+23)-.5;
-        if(!out&&k0<5){p[2]=Math.min(-3.55,p[2]+d*.45);}else if(!out){p[1]=Math.max(5.55,p[1]+d*.45);}else{p[2]+=d*.7;p[1]+=d2*.6;}if(i>0&&i<nf)p[0]+=d2*.3;return p;},KF=2*K-2;
-    rock(nf,KF,(u,v,i,k)=>fine(i,k,0),3);rock(nf,KF,(u,v,i,k)=>fine(i,k,1),19);
-    // lip and foot join the two skins; the two ends are closed
-    for(const k of[0,KF])for(let i=0;i<nf;i++){const a=fine(i,k,0),c=fine(i+1,k,0),d=fine(i+1,k,1),e=fine(i,k,1);rtri(a,c,d,i*7+k);rtri(a,d,e,i*7+k+.5);}
-    for(const i of[0,nf]){const mid=k=>{const p=lerp(fine(i,k,0),fine(i,k,1),.5);p[0]+=(i?1:-1)*(.2+.7*hash(i,k,13));return p;};for(let k=0;k<KF;k++){const A=fine(i,k,0),B=fine(i,k+1,0),C=mid(k),D=mid(k+1),E=fine(i,k,1),F=fine(i,k+1,1);for(const [p,q,r,t] of[[A,B,D,C],[C,D,F,E]]){rtri(p,q,r,i+k*3+p[2]);rtri(p,r,t,i+k*5+r[2]);}}}
-    // overhanging knobs under the lip
-    for(let i=1;i<n;i++){const x=-X+WD*i/n;if(hash(i,77)<.6){const y=6.2+.4*hash(i,8),z=3.9+.3*hash(i,9),r=.35+.3*hash(i,10),a=[x-r,y+.35,z-r],c=[x+r,y+.3,z-.1],d=[x,y+.4,z+r*.8],t=[x+.1,Math.max(5.6,y-r*.9),z];rtri(a,c,t,i);rtri(c,d,t,i+1);rtri(d,a,t,i+2);}}
-    // buttresses of rock at both mouths, outside the road
-    for(const e of[-1,1]){crag(e*(X-.6),5.0,-1.2,8.4,1.2,1.0,e+40,9,6);solid(e*(X-.6),5,1.1,1);crag(e*(X-.2),-6,-1.2,8.5,2,2.2,e+60,9,5);}
-    // parapet of squared stones with a coping, gaps for drainage
-    const np=Math.max(3,Math.round(WD/2.2));for(let i=0;i<np;i++){const x=-X+WD*(i+.5)/np,L=WD/np;box(x,.3,4.05,L-.18,.9,.55,i&1?STONE:mul(STONE,1.2),0,-.38);box(x,.83,4.05,L-.1,.18,.68,MARBLE,0,.75);}box(0,-.6,4.05,WD,1,.7,STONE,0,-.38);
-    // icicles along the lip and at the wall seeps, each hung from an edge of the rock itself
-    for(let i=0;i<n*3;i++){const c=Math.floor(hash(i,1,2)*nf),p=lerp(fine(c,KF-2,0),fine(c+1,KF-2,0),hash(i,3));icicle(p[0],p[1]+.05,p[2],.25+.9*hash(i,5)*hash(i,6),.07);}
-    for(let i=0;i<Math.round(WD/12)+1;i++){const c=Math.floor(nf*(.15+.65*hash(i,4)));for(let k=0;k<6;k++){const p=lerp(fine(c+(k>>1),6,0),fine(c+(k>>1)+1,6,0),(k&1)*.5);icicle(p[0],p[1]+.05,p[2]+.05,.8+1.8*hash(k,i,2),.13);}}
+    // gallery cut into the marble, as at 燕子口 and 九曲洞: clear 7.4 m x 5.6 m, open to +z behind a kerb with a railing of steel pipe; the rock is made in gallery.js
+    const X=WD/2,G=rockGallery(m,P,(x,z)=>h.ground(x,z));h.halls.push(G);
+    box(0,-.75,4.1,WD-.6,2.2,.46,CONC,0,.55);const np=Math.round(WD/2.1);for(let i=0;i<=np;i++)box(-X+.5+(WD-1)*i/np,.83,4.1,.07,1.0,.07,STEEL,0,.3);for(const [y,r] of[[.62,.022],[.86,.022],[1.10,.022],[1.34,.036]])stick([-X+.4,y,4.1],[X-.4,y,4.1],r,STEEL,5,.35);
+    for(const [x,y,z,l] of G.hang){const r=.018+.035*l;stick([x,y+.12,z],[x+.02*l,y-l*.45,z],r,[.60,.69,.74],5,.1,r*.55);stick([x+.02*l,y-l*.45,z],[x+.01,y-l,z],r*.55,[.66,.74,.78],4,.1,.004);}
     solid(0,-5.6,X,2);solid(0,4.05,X,.34);
   }
 }

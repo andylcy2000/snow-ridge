@@ -1,3 +1,4 @@
+import {json} from './file.js';
 import {metaOf} from './parts.js';
 import {Tr,Nm,wide} from './i18n.js';
 import {PICKS} from './picks.js';
@@ -20,7 +21,7 @@ export class WorldMap{
     addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;if(e.pointerType==='mouse'&&!e.buttons){P.delete(e.pointerId);return;}const dx=e.clientX-o[0],dy=e.clientY-o[1];this.moved+=Math.hypot(dx,dy);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)this.zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pd);pd=d;}else if(this.moved>4){this.an=null;this.cx-=dx/this.k();this.cy-=dy/this.k();this.draw();}});
     for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{P.delete(e.pointerId);pd=0;});
     el.addEventListener('wheel',e=>{if(e.target.closest('#wp,#wl'))return;e.preventDefault();this.zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0016));},{passive:false});addEventListener('resize',()=>this.shown&&this.draw());}
-  async load(){const d=await (await fetch('data/world.json')).json(),path=(L,close)=>{const p=new Path2D();for(const r of L){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];const X=mx(x/d.q),Y=my(cl(y/d.q,-80,84));i?p.lineTo(X,Y):p.moveTo(X,Y);}if(close)p.closePath();}return p;};this.land=path(d.land,1);this.border=path(d.border);this.lakes=path(d.lakes,1);}
+  async load(){const d=await json('data/world.json'),path=(L,close)=>{const p=new Path2D();for(const r of L){let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];const X=mx(x/d.q),Y=my(cl(y/d.q,-80,84));i?p.lineTo(X,Y):p.moveTo(X,Y);}if(close)p.closePath();}return p;};this.land=path(d.land,1);this.border=path(d.border);this.lakes=path(d.lakes,1);}
   size(){return [innerWidth,innerHeight];}
   k(){const [w,h]=this.size();return this.z*(w>760?Math.max((w-270)*.99,h*.8):Math.max(w*.985,h/.56));}
   // the list on the left covers part of the page: the middle of the map is the middle of what is left

@@ -48,19 +48,26 @@ void main(){
   // stone plinth on the timber and rendered houses
   float pl=st<2.5&&h1(sd+3.)>.35?.75:st>2.5&&st<3.5?.45:.0;if(p.y<pl){vec2 q=p/vec2(.52,.26);q.x+=.5*mod(floor(q.y),2.)+.18*h1(floor(q.y)+sd);vec2 f=fract(q),e=smoothstep(vec2(0.),vec2(.07,.13),min(f,1.-f));float m=mix(.85,e.x*e.y,det);vec3 s0=mix(vec3(.30,.29,.28),vec3(.33,.27,.21),step(.6,h1(sd+31.)));if(hotel)s0*=.8;a=mix(vec3(.17,.165,.16),mix(s0,s0*1.4,h2(floor(q)+sd))*(.65+.7*texture2D(tNoise,p*.8).g),m);g=vec2(0.);gl=.03;}
   a=mix(a,vec3(.84,.88,.93),smoothstep(.55,.75,smoothstep(.55,-.15,hg)*.85+(texture2D(tNoise,p*vec2(.5,.8)+sd).g-.42)*1.3)*.9);
+  // the wind blows from the north-west and leaves snow on the walls it meets: much while it snows, some rime afterwards
+  float wv=max(dot(N,vec3(-.80,0.,-.60)),0.)*(.34+.66*uSnowing);if(wv>.05)a=mix(a,vec3(.84,.88,.93),smoothstep(.0,.30,wv*.66+(n0-.5)*.55+(streak-.5)*.65+(grain-.5)*.35-.34)*.88);
   N=normalize(N-T*g.x-vec3(0.,1.,0.)*g.y);
   float sh=sunShadow(vP,N);
   // ---- openings --------------------------------------------------------------------------------------------
-  float fh=3.05,cwT=hotel?(h1(sd+5.)>.5?3.6:3.0):2.7,nx=max(1.,floor(W/cwT+.35)),cw=W/nx;vec2 c=vec2(floor(p.x/cw),floor(p.y/fh));vec2 q=vec2((p.x/cw-c.x-.5)*cw,p.y-c.y*fh),ce=vec2(0.,1.62),hf;float hid=h2(c+sd*17.),big=step(.55,h1(sd+7.));
+  float fh=3.05,cwT=hotel?(h1(sd+5.)>.5?3.6:3.0):2.7,nx=max(1.,floor(W/cwT+.35)),cw=W/nx,on;vec3 lampc;vec2 c=vec2(floor(p.x/cw),floor(p.y/fh));vec2 q=vec2((p.x/cw-c.x-.5)*cw,p.y-c.y*fh),ce=vec2(0.,1.62),hf;float hid=h2(c+sd*17.),big=step(.55,h1(sd+7.));
   hf=hotel?vec2(cw*mix(.30,.40,big),mix(.68,.92,big)):vec2(min(cw*.36,mix(.62,.95,h2(vec2(c.x,sd)))),mix(.52,.68,big));if(hotel&&big>.5)ce.y=1.38;
+  bool al=sd>400.;if(al)hf.x=min(hf.x,cw*.23);
   bool door=vS.w>.5&&vS.w<1.5&&c.y<.5&&abs(c.x-floor(nx*.5))<.5,has=vS.w<1.5&&(p.y>0.||c.y*fh+ce.y-hf.y-max(mix(vE.x,vE.y,(c.x+.1)/nx),mix(vE.x,vE.y,(c.x+.9)/nx))>.55)&&cw>1.3&&c.y*fh+ce.y+hf.y<H-.28;if(!hotel&&hid<.14)has=false;if(door){hf=vec2(min(cw*.42,hotel?1.35:.78),1.12);ce.y=1.12;has=p.y>0.;}
   if(kind>.5){ce=vec2(0.,0.);q=vec2(p.x-W*.5,p.y-H-.55);hf=vec2(.55,.42);has=vS.w<1.5&&W>6.;door=false;c=vec2(77.,9.);hid=h1(sd);}
-  vec3 col=lit(a,N,vP,sh,wrap,ao);if(gl>.05){vec3 R=reflect(-V,N);col+=envMap(R)*(.04+.4*pow(1.-clamp(dot(N,V),0.,1.),5.))*gl*2.;}
+  bool deep=has&&box2(q-ce,hf)<-px;/* wholly inside a window: nothing of the wall shows */vec3 col=vec3(0.);if(!deep)col=lit(a,N,vP,sh,wrap,ao);if(gl>.05&&!deep){vec3 R=reflect(-V,N);col+=envMap(R)*(.04+.4*pow(1.-clamp(dot(N,V),0.,1.),5.))*gl*2.;}
+  on=step(hotel?.62:.45,h1(hid*31.+sd));/* every room has a lamp of its own */lampc=mix(vec3(1.,.56,.24),vec3(1.,.78,.54),h1(hid*5.3))*(.70+.55*h1(hid*9.1));
+  if(uLit>.02&&vS.w>.5&&vS.w<1.5){/* lamp above the door */vec2 l=vec2(p.x-(floor(nx*.5)+.5)*cw,p.y-2.45);col+=a*vec3(1.,.66,.36)*uLit*ao*1.5/(1.+dot(l,l)*1.3);}
   if(has){vec2 o=q-ce;float s=box2(o,hf),tr=.085,inT=smoothstep(px,-px,s-tr);vec3 frm=hotel?mix(vec3(.10,.105,.11),vec3(.50,.51,.52),step(.5,h1(sd+11.))):mix(vec3(.72,.70,.66),vec3(.13,.085,.06),step(.45,h1(sd+11.)));
     // surround, sill with a ridge of snow, and the shadow it throws
     float sill=box2(o-vec2(0.,-hf.y-.075),vec2(hf.x+.13,.045));float shd=smoothstep(.0,-.22,o.y+hf.y+.12)*step(abs(o.x),hf.x+.12)*smoothstep(-.5,-.12,o.y+hf.y);col*=1.-.35*shd*(1.-step(.5,float(door)));
-    vec3 fN=normalize(vN),fc=lit(frm,fN,vP,sh,.1,ao);col=mix(col,fc*(.86+.14*smoothstep(tr,.02,s)),inT);
-    if(!door&&kind<.5){float sn=smoothstep(px,-px,box2(o-vec2(0.,-hf.y+.02),vec2(hf.x+.11,.05+.035*texture2D(tNoise,vec2(p.x*.6,sd)).g)));col=mix(col,lit(frm*1.1,normalize(fN+vec3(0.,.5,0.)),vP,sh,.1,1.),smoothstep(px,-px,sill));if(hid<.78)col=mix(col,lit(vec3(.86,.89,.94),normalize(fN+vec3(0.,.9,0.)),vP,sh,.2,1.),sn*step(-hf.y-.04,o.y));}
+    vec3 fN=normalize(vN),fc=vec3(0.);if(inT>0.&&!deep)fc=lit(frm,fN,vP,sh,.1,ao);if(uLit>.02&&s>-px)col+=a*lampc*(uLit*on*.24*exp(-max(s,0.)*2.4)*smoothstep(0.,.55,cw*.5-abs(q.x))*(kind>.5?1.:smoothstep(-.15,.5,min(q.y,fh-q.y))));
+    if(al&&!door&&kind<.5&&!deep){float sw=min(hf.x*.5,cw*.25-hf.x*.5-.10);float ss=box2(vec2(abs(o.x)-hf.x-.11-sw,o.y),vec2(sw,hf.y+.04));if(sw>.12&&ss<px+.10){vec3 pc=h1(sd+41.)<.36?vec3(.30,.040,.032):h1(sd+41.)<.70?vec3(.045,.115,.070):vec3(.17,.10,.06);float lv=fract(o.y/.075);col*=1.-.40*smoothstep(.10,.0,ss)*step(0.,ss);col=mix(col,lit(pc*(.78+.44*n0)*mix(.86,.62+.5*lv,det*step(ss,-.045)),normalize(vN+vec3(0.,.35*det*(lv-.4),0.)),vP,sh,.1,ao),smoothstep(px,-px,ss));}}
+    col=mix(col,fc*(.86+.14*smoothstep(tr,.02,s)),inT);
+    if(!door&&kind<.5&&!deep){float sn=smoothstep(px,-px,box2(o-vec2(0.,-hf.y+.02),vec2(hf.x+.11,.05+.035*texture2D(tNoise,vec2(p.x*.6,sd)).g)));float sm=smoothstep(px,-px,sill);if(sm>0.)col=mix(col,lit(frm*1.1,normalize(fN+vec3(0.,.5,0.)),vP,sh,.1,1.),sm);sn*=step(-hf.y-.04,o.y);if(hid<.78&&sn>0.)col=mix(col,lit(vec3(.86,.89,.94),normalize(fN+vec3(0.,.9,0.)),vP,sh,.2,1.),sn);}
     if(s<px){ // look through the opening: jambs, frame, glass, room
       vec3 vt=vec3(dot(V,T),V.y,max(dot(V,fN),.04));vec2 sl=vt.xy/vt.z;float rc=.13*smoothstep(120.,40.,d);vec2 r=o-sl*rc;float sr=box2(r,hf);
       if(sr>0.){vec2 t1=(abs(o)-hf)/min(abs(sl),vec2(1e3));vec3 jn=abs(r.x)-hf.x>abs(r.y)-hf.y?T*-sign(r.x):vec3(0.,-sign(r.y),0.);col=lit(jn.y>.5?vec3(.80,.84,.90):frm,jn,vP,sh*.35,.1,.62);}
@@ -69,8 +76,8 @@ void main(){
         // room behind: walls, floor, ceiling, a back wall with furniture, curtains
         vec3 ro=vec3(r.x,r.y+ce.y,0.),rd=vec3(-sl,1.);vec3 hb=vec3(cw*.5-.05,fh,3.2+1.6*hid);vec2 tx=vec2((sign(rd.x)*hb.x-ro.x)/(abs(rd.x)<1e-4?1e-4:rd.x),((rd.y>0.?hb.y-.35:0.)-ro.y)/(abs(rd.y)<1e-4?1e-4:rd.y));float tz=hb.z,tm=clamp(min(tx.x,tx.y),.02,tz);vec3 hpnt=ro+rd*tm;
         vec3 wc=mix(vec3(.62,.55,.44),vec3(.58,.60,.60),h1(hid*7.));vec3 rm=tm==tx.y?(rd.y>0.?vec3(.66):vec3(.30,.19,.11)*(.8+.4*step(.5,fract(hpnt.x*3.)))):wc;if(tm==tz){vec2 b=hpnt.xy;float f1=box2(b-vec2(cw*.12*(hid-.5)*4.,.55),vec2(.75,.55)),f2=box2(b-vec2(-.35,1.65),vec2(.32,.24));rm=mix(rm,vec3(.20,.13,.09),step(f1,0.));rm=mix(rm,mix(vec3(.35,.12,.08),vec3(.10,.22,.30),h1(hid*3.)),step(f2,0.));}
-        float on=step(hotel?.62:.45,h1(hid*31.+sd)),fall=exp(-hpnt.z*.42);vec3 day=(uHor*.55+uZen*.3+uSunCol*.16)*(.10+.42*fall),lampc=vec3(1.,.66,.34);
-        float lum=max(uNight*1.0,on*.10)*on;vec3 room=rm*(day+lampc*lum*(1.9-.22*hpnt.z)+lampc*uNight*.03);room+=lampc*lum*1.8*smoothstep(.34,.0,length(hpnt-vec3(0.,fh-.5,hb.z*.55)))*step(.01,uNight);
+        float fall=exp(-hpnt.z*.42);vec3 day=(uHor*.55+uZen*.3+uSunCol*.16)*(.10+.42*fall);
+        float lum=max(uLit,.10)*on;vec3 room=rm*(day+lampc*lum*(1.9-.22*hpnt.z)+lampc*uNight*.03);room+=lampc*lum*1.8*smoothstep(.34,.0,length(hpnt-vec3(0.,fh-.5,hb.z*.55)))*step(.01,uLit);
         float cu=.12+.55*hid*hid,cx=abs(ro.x-sl.x*.06),bl=step(.80,h1(hid*13.));if(!door){float fo=.78+.22*sin((ro.x-sl.x*.06)*46.+3.*sin(ro.y*1.2));vec3 cc=mix(vec3(.74,.71,.64),mix(vec3(.55,.42,.30),vec3(.42,.48,.52),h1(sd*3.)),.45*h1(sd+21.))*fo;vec3 cl=cc*(day*1.5+uSunCol*.10*sh+lampc*lum*.75);room=mix(room,cl,max(smoothstep(hf.x*(1.-cu)-px,hf.x*(1.-cu)+px,cx),bl*smoothstep(-.1-px,-.1+px,ro.y-ce.y+hf.y*(hid*1.6-.6))));}
         // the pane: each one sits at a slightly different angle, so reflections break from window to window
         float w1=texture2D(tNoise,r*.10+hp).r-.5,w2=texture2D(tNoise,r*.10+hp+.37).r-.5;vec3 gn=normalize(fN+T*((hp-.5)*.045+w1*.05)+vec3(0.,(h1(hp*9.)-.5)*.035+w2*.045,0.));vec3 R=reflect(-V,gn);if(dot(R,fN)<0.)R=reflect(R,fN);float cs=max(dot(gn,V),0.),F=.19+.81*pow(clamp(1.-cs,0.,1.),3.6);
@@ -84,7 +91,7 @@ void main(){
 export const houseMat=()=>mat({vertexShader:VERT,fragmentShader:FRAG,uniforms:{uLight:{value:0},uLVP:lightVP},vertexColors:true,side:THREE.DoubleSide});
 export const houseShadow=()=>mat({vertexShader:VERT,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',uniforms:{uLight:{value:1},uLVP:lightVP},vertexColors:true,side:THREE.DoubleSide,colorWrite:false});
 const WOODS=[[.40,.25,.15],[.27,.165,.11],[.47,.34,.22],[.20,.125,.09],[.34,.24,.17],[.17,.20,.19]],RENDER=[[.66,.62,.53],[.68,.67,.64],[.60,.50,.36],[.56,.42,.33],[.50,.54,.56],[.62,.60,.48]],STEEL=[[.20,.27,.34],[.38,.13,.10],[.17,.28,.23],[.46,.47,.47],[.30,.25,.21]],TILE=[[.56,.49,.40],[.42,.27,.20],[.62,.61,.58],[.36,.33,.31],[.58,.52,.46]],CONC=[[.48,.475,.455],[.54,.53,.50]],ROOF=[[.10,.11,.125],[.26,.075,.055],[.075,.14,.20],[.13,.10,.08],[.08,.17,.13]];
-const SNOW=[.88,.91,.95];
+const SNOW=[.88,.91,.95],ALPS=new Set(['wengen','zermatt','verbier','chamonix','courchevel','avoriaz','alpedhuez','stanton','cortina']); // painted shutters, wood and render
 export class HouseBuilder extends MB{
   constructor(){super();this.f=[];this.s=[];this.e=[];this.k=[3,0,0,0];this.g2=[0,0];}
   fill(f=[0,0,0,0]){while(this.s.length/4<this.p.length/3){this.f.push(...f);this.s.push(...this.k);this.e.push(0,0);}}
@@ -94,8 +101,8 @@ export class HouseBuilder extends MB{
   geo(){this.fill();const g=super.geo();g.setAttribute('aF',new THREE.BufferAttribute(new Float32Array(this.f),4));g.setAttribute('aS',new THREE.BufferAttribute(new Float32Array(this.s),4));g.setAttribute('aE',new THREE.BufferAttribute(new Float32Array(this.e),2));return slim(g);}
   // bw x bd plan, walls H high standing on y=0 (lowest ground), dy = height of the highest ground, near = full detail, yOf(u,v) = ground at a point
   house({M,bw,bd,H,dy,seed,near,key,gnd}){
-    const P=(x,y,z)=>V(x,y,z).applyMatrix4(M),big=bw*bd>420,hot=big||H-dy>10.5,r=k=>hs(seed,k),sd=fr(seed*.6180339)*40,tw=key==='yangming'||key==='hehuan'||key==='jiangjun';
-    let st=hot?(r(1)<.5?3:r(1)<.75?1:5):key==='fuji'?(r(1)<.6?2:0):tw?(r(1)<.40?3:r(1)<.65?5:r(1)<.85?1:4):(r(1)<.38?0:r(1)<.62?2:r(1)<.85?1:4);const pal=[WOODS,RENDER,WOODS,TILE,STEEL,CONC][st],wc=pal[Math.floor(r(2)*pal.length)].map(v=>v*(.9+.2*r(3))),rc=ROOF[Math.floor(r(4)*ROOF.length)],trim=r(5)<.5?[.14,.095,.07]:[.62,.60,.56],h=H-dy;
+    const P=(x,y,z)=>V(x,y,z).applyMatrix4(M),big=bw*bd>420,hot=big||H-dy>10.5,r=k=>hs(seed,k),sd0=fr(seed*.6180339)*40,tw=key==='yangming'||key==='hehuan'||key==='jiangjun',alp=!hot&&ALPS.has(key);
+    let st=hot?(r(1)<.5?3:r(1)<.75?1:5):key==='fuji'?(r(1)<.6?2:0):tw?(r(1)<.40?3:r(1)<.65?5:r(1)<.85?1:4):alp?(r(1)<.46?0:r(1)<.68?2:1):(r(1)<.38?0:r(1)<.62?2:r(1)<.85?1:4);const pal=[WOODS,RENDER,WOODS,TILE,STEEL,CONC][st],wc=pal[Math.floor(r(2)*pal.length)].map(v=>v*(.9+.2*r(3))),rc=ROOF[Math.floor(r(4)*ROOF.length)],sd=sd0+(alp?500:0),trim=r(5)<.5?[.14,.095,.07]:[.62,.60,.56],h=H-dy;
     // the entrance goes on the long side whose foot is nearest the snow surface
     const lx=bw>=bd,sides=[[0,1,bw,bd/2],[1,0,bd,bw/2],[0,-1,bw,bd/2],[-1,0,bd,bw/2]].map(([nx,nz,W,o])=>({nx,nz,W,o,g:gnd?gnd(nx*o*1.12,nz*o*1.12):0}));const front=sides.map((s,i)=>[Math.abs(s.g-dy)+(s.W>=Math.max(bw,bd)-.1?0:.6),i]).sort((a,b)=>a[0]-b[0])[0],door=near&&front[0]<1.4?front[1]:-1;
     sides.forEach((s,i)=>{const {nx,nz,W,o}=s,tx=nz,tz=-nx,q=(u,y)=>P(nx*o+tx*(u-W/2),y,nz*o+tz*(u-W/2)),y0=-1.5,n=V(nx,0,nz).transformDirection(M),N=[n,n,n,n];this.as(0,st,sd+i*3.7,i===door?1:0);const G=u=>gnd?gnd(nx*(o+.1)+tx*(u-W/2),nz*(o+.1)+tz*(u-W/2))-dy:0;this.g2=[G(0),G(W)];this.face([q(0,y0),q(W,y0),q(W,H),q(0,H)],[[0,y0-dy,W,h],[W,y0-dy,W,h],[W,h,W,h],[0,h,W,h]],wc,N);this.g2=[-99,-99];});
@@ -104,10 +111,10 @@ export class HouseBuilder extends MB{
     if(near){
       // entrance: canopy on posts, snow on top, two steps
       if(door>=0){const s=sides[door],cwT=st>2.5?(fr(Math.sin((sd+door*3.7+5)*127.1)*43758.5453)>.5?3.6:3):2.7,nx=Math.max(1,Math.floor(s.W/cwT+.35)),u=(Math.floor(nx*.5)+.5)*s.W/nx-s.W/2,A=(a,y,o)=>[s.nx*(s.o+o)+s.nz*(u+a),y,s.nz*(s.o+o)-s.nx*(u+a)],w=st>2.5?2.1:1.35,D=st>2.5?2.6:1.5,y=dy+2.62,Bx=(a,yy,o,W,Hh,Dd,c)=>{const p=A(a,yy,o);this.box(p[0],p[1],p[2],s.nx?Dd:W,Hh,s.nx?W:Dd,c,0,0,M);};
-        this.as(3);Bx(0,y,D/2,w*2,.14,D,rc);Bx(0,y-.14,D-.08,w*2,.18,.10,trim);for(const a of[-1,1]){Bx(a*(w-.12),dy+1.2,D-.14,.14,2.75,.14,trim);Bx(a*(w-.12),y-.16,D/2,.10,.14,D,trim);}Bx(0,dy-.10,.55,w*1.7,.30,1.1,[.36,.35,.34]);
+        (this.porch||=[]).push(P(...A(0,y-.2,D+.9)));this.as(3);Bx(0,y,D/2,w*2,.14,D,rc);Bx(0,y-.14,D-.08,w*2,.18,.10,trim);for(const a of[-1,1]){Bx(a*(w-.12),dy+1.2,D-.14,.14,2.75,.14,trim);Bx(a*(w-.12),y-.16,D/2,.10,.14,D,trim);}Bx(0,dy-.10,.55,w*1.7,.30,1.1,[.36,.35,.34]);
         this.as(2);const c=(a,yy,o)=>P(...A(a,yy,o)),n0=V(0,1,0),e=V(s.nx,.35,s.nz).transformDirection(M).normalize(),F=[0,0,0,0],G=[F,F,F,F],t=.34;this.face([c(-w-.03,y+t,.02),c(w+.03,y+t,.02),c(w+.02,y+t*.92,D-.12),c(-w-.02,y+t*.92,D-.12)],G,SNOW,[n0,n0,n0,n0]);this.face([c(-w-.02,y+t*.92,D-.12),c(w+.02,y+t*.92,D-.12),c(w+.05,y+.06,D+.07),c(-w-.05,y+.06,D+.07)],G,SNOW,[n0,n0,e,e]);for(const a of[-1,1])this.face([c(a*(w+.02),y+.05,.02),c(a*(w+.05),y+.05,D+.06),c(a*(w+.02),y+t*.92,D-.12),c(a*(w+.03),y+t,.02)],G,SNOW);}
       // balconies along the sunny long side of hotels
-      if(hot&&r(7)<.6&&h>6){const s=sides[lx?0:1],fl=Math.min(9,Math.floor((h-1.2)/3.05));for(let f=1;f<fl;f++){const y=dy+f*3.05+.02,D=1.25,W=s.W-1.2,q=(u,yy,o)=>P(s.nx*(s.o+o)+s.nz*u,yy,s.nz*(s.o+o)-s.nx*u);this.as(3,0,0,1);const p=[s.nx*(s.o+D/2),y,s.nz*(s.o+D/2)];this.box(p[0],p[1],p[2],s.nx?D:W,.16,s.nx?W:D,st===5?[.46,.455,.44]:[.55,.53,.50],0,0,M);this.as(5);const R=(a,b)=>{const L=a[1]===b[1]?Math.abs(a[0]-b[0]):Math.abs(a[1]-b[1]);this.face([q(a[0],y+.08,a[1]),q(b[0],y+.08,b[1]),q(b[0],y+1.1,b[1]),q(a[0],y+1.1,a[1])],[[0,0,L,1.02],[L,0,L,1.02],[L,1.02,L,1.02],[0,1.02,L,1.02]],trim);};R([-W/2,D],[W/2,D]);R([-W/2,0],[-W/2,D]);R([W/2,0],[W/2,D]);}}
+      if((hot&&r(7)<.6||alp&&r(7)<.55)&&h>5.2){/* on a chalet they run under the gable */const s=sides[(lx?0:1)^(hot?0:1)],fl=Math.min(9,Math.floor((h-1.2)/3.05));for(let f=1;f<fl;f++){const y=dy+f*3.05+.02,D=1.25,W=s.W-1.2,q=(u,yy,o)=>P(s.nx*(s.o+o)+s.nz*u,yy,s.nz*(s.o+o)-s.nx*u);this.as(3,0,0,1);const p=[s.nx*(s.o+D/2),y,s.nz*(s.o+D/2)];this.box(p[0],p[1],p[2],s.nx?D:W,.16,s.nx?W:D,st===5?[.46,.455,.44]:alp?trim:[.55,.53,.50],0,0,M);this.as(5);const R=(a,b)=>{const L=a[1]===b[1]?Math.abs(a[0]-b[0]):Math.abs(a[1]-b[1]);this.face([q(a[0],y+.08,a[1]),q(b[0],y+.08,b[1]),q(b[0],y+1.1,b[1]),q(a[0],y+1.1,a[1])],[[0,0,L,1.02],[L,0,L,1.02],[L,1.02,L,1.02],[0,1.02,L,1.02]],trim);};R([-W/2,D],[W/2,D]);R([-W/2,0],[-W/2,D]);R([W/2,0],[W/2,D]);}}
       // down-pipes and a flue
       this.as(3);for(const a of[-1,1])this.cyl(P(a*(bw/2-.35),-1,bd/2+.09),P(a*(bw/2-.35),H-.15,bd/2+.09),.05,.05,trim,6);
     }

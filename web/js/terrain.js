@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {U,COMMON,SURF,LIGHT,FEAT,mat} from './glsl.js';
 import {RELIEF,FAR} from './snowmap.js';
 import {RUBBLE} from './rubble.js';
+import {DET} from './farland.js';
 // the snow makes room for the skis: a groove under each of them, with the pushed-out snow banked up beside it.
 // A = middle of the running surface and half length, B = direction, rise along it, half width, C = rise across, depth, 0..1 pressed in
 const SKIS=/*glsl*/`
@@ -19,8 +20,7 @@ const VERT=/*glsl*/`
 #define VERTEX_LOD
 ${COMMON}${SURF}${FEAT}${SKIS}
 uniform float uGeo;uniform sampler2D tTrk0;uniform vec4 uTrk0;
-float rg(float g){return 1.-min(1.,abs(g-.5)*4.6);}
-float ridgeV(vec2 p){return rg(textureLod(tNoise,p/2600.,0.).g)*.58+rg(textureLod(tNoise,p.yx/930.+.31,0.).g)*.29+rg(textureLod(tNoise,p/330.+.7,0.).g)*.13;}
+uniform sampler2D tDet;
 attribute vec4 aNode; uniform float uSeg,uMin,uK,uFine;uniform vec3 uFoc; uniform float uAgl,uForestV; uniform vec2 uHoleV; uniform vec4 uPk; uniform vec3 uPkL; varying vec3 vP; varying float vD;
 void main(){
   vec2 g=position.xz; float st=aNode.z/uSeg; vec2 p=aNode.xy+g*st; float d=length(vec3(p.x-uCam.x,uAgl,p.y-uCam.z));
@@ -34,7 +34,7 @@ void main(){
   if(uPkL.z>.5){vec2 k=p-uPk.xy;float s=dot(k,uPk.zw),t=abs(k.y*uPk.z-k.x*uPk.w),in_=st*1.5+.6;if(s>in_&&s<uPkL.x-in_&&t<uPkL.y-in_)h-=9.;}
   #endif
   #ifndef CORE
-  float k3=CRAG;vec2 sv=textureLod(tSlope,guv(p),0.).rg;float A=smoothstep(.42,1.05,length(sv))*smoothstep(uForestV-300.,uForestV+350.,h)*smoothstep(0.,900.,max(abs(p.x)-uHoleV.x,abs(p.y)-uHoleV.y)); h+=A*(ridgeV(p/k3)-.42)*52.*sqrt(k3);
+  /* ribs and gullies stand out against the sky */vec2 hq=guv(p);float A=smoothstep(.0,900.,max(abs(p.x)-uHoleV.x,abs(p.y)-uHoleV.y))*mix(.45,1.,smoothstep(uForestV-300.,uForestV+350.,h));h+=A*(textureLod(tDet,hq,max(0.,log2(d*CRAG/3600.))).a-.5)*2.*RISE;
   #endif
   vP=vec3(p.x,h,p.y); vD=d; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);
 }`;
@@ -55,7 +55,7 @@ ${SKIS}${RELIEF}
 #ifdef PARK
 varying vec2 vSl;varying float vPt;
 #endif
-varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec3 uMarb;uniform vec4 uWood;
+varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1,tDet; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec3 uMarb;uniform vec4 uWood;
 float rg(float g){return 1.-min(1.,abs(g-.5)*4.6);}
 // ribs and gullies: noise stretched down the fall line on each vertical face
 float ribs(float u,float y,float o,vec2 a,vec2 b){vec2 q=vec2(u,y*.30);a.y*=.30;b.y*=.30;return rg(textureGrad(tNoise,q/1900.+o,a/1900.,b/1900.).g)*.44+rg(textureGrad(tNoise,q/640.+o*2.,a/640.,b/640.).g)*.33+rg(textureGrad(tNoise,q/210.-o,a/210.,b/210.).g)*.23;}
@@ -161,17 +161,17 @@ void main(){
   alb=mix(alb,fc*(.55+.9*cn),den*ff); N=mix(N,normalize(N+nz(p,60.,3.)),den*ff);} spark*=1.-tree*.5;
   float sh=sunShadow(vP,normalize(N));
   #else
-  vec3 cv=vec3(1.,0.,0.);
+  vec3 cv=vec3(1.,0.,0.);vec4 dt=texture2D(tDet,q);vec2 ds=(dt.rg-128./255.)*DET;tree=dt.b;
   #ifdef COVER
-  cv=texture2D(tCover,q).rgb; tree=cv.r;
+  cv=texture2D(tCover,q).rgb;
   #else
-  tree=smoothstep(1500.,900.,vP.y+nA.r*260.)*smoothstep(.05,.22,steep+nA.g*.1); cv.g=smoothstep(3.,-1.,vP.y+dot(p,p)/14.8e6);
+  cv.g=smoothstep(3.,-1.,vP.y+dot(p,p)/14.8e6);
   #endif
   #ifdef LAKE
   cv.g=max(cv.g,smoothstep(5.,2.,abs(vP.y+dot(p,p)/14.8e6-LAKE))*smoothstep(.03,.008,steep)); tree*=1.-cv.g; // one big lake with a level of its own, also beyond the land cover map
   #endif
-  float cn=texture2D(tNoise,p/230.).g*.45+texture2D(tNoise,p/71.).g*.35+texture2D(tNoise,p/160.+.4).b*.2; tree*=smoothstep(uForestEl+500.,uForestEl-200.,vP.y+nA.r*150.);
-  vec3 fc=mix(mix(vec3(.21,.185,.175),vec3(.29,.265,.25),uWood.w),mix(vec3(.06,.085,.075),vec3(.165,.125,.09),uWood.z),smoothstep(.35,.65,nA.r+(uWood.x+uWood.y-1.3)*.45)); fc=mix(fc,vec3(.72,.76,.82),.13+.5*smoothstep(uForestEl-500.,uForestEl+100.,vP.y));
+  float cn=texture2D(tNoise,p/230.).g*.45+texture2D(tNoise,p/71.).g*.35+texture2D(tNoise,p/160.+.4).b*.2;
+  vec3 fc=mix(mix(vec3(.21,.185,.175),vec3(.29,.265,.25),uWood.w),mix(vec3(.06,.085,.075),vec3(.165,.125,.09),uWood.z),smoothstep(.35,.65,nA.r+(uWood.x+uWood.y-1.3)*.45)); fc=mix(fc,vec3(.72,.76,.82),.07+.36*smoothstep(uForestEl-500.,uForestEl+100.,vP.y));
   // below the snow line: bare forest and brown-green hills
   if(uGeo>.5)fc=mix(vec3(.043,.072,.036),vec3(.60,.65,.68),.03+.30*smoothstep(300.,1000.,vP.y));
   // crowns of the evergreen forest: dark gaps and lightly snowed tops
@@ -179,7 +179,7 @@ void main(){
   if(d<16000.){float cr=TG(p/83.,83.).a*.55+TG(p/31.+.4,31.).g*.45;fc*=mix(1.,.45+1.15*smoothstep(.30,.68,cr),smoothstep(16000.,5000.,d));fc=mix(fc,vec3(.62,.67,.70),smoothstep(.52,.74,cr)*.30*smoothstep(180.,520.,vP.y)*smoothstep(16000.,5000.,d));}
   #endif
   float ns=1.-smoothstep(uSnowEl-220.,uSnowEl+220.,vP.y+nA.r*260.-130.); alb=mix(alb,mix(vec3(.13,.115,.07),vec3(.07,.10,.045),smoothstep(.35,.65,nA.g))*(.6+.8*cn),ns); fc=mix(fc,vec3(.045,.075,.040),ns*.85);
-  /* open land without snow is smooth: rough light would make it look like waves */N=normalize(N+nz(p,140.,5.)*(mix(.3,uGeo>.5?.3:.05,ns)+tree*mix(1.,uGeo>.5?1.:.45,ns))*smoothstep(30000.,3000.,d)); alb=mix(alb,fc*(.55+.9*cn),tree*smoothstep(.40,.62,cn+tree*.16)*.94);
+  /* open land without snow is smooth: rough light would make it look like waves */N=normalize(vec3(-sl.x-ds.x*mix(1.,.6,ns),1.,-sl.y-ds.y*mix(1.,.6,ns)));ao*=.50+.75*dt.a; alb=mix(alb,fc*(.30+1.35*cn),tree*smoothstep(.26,.52,cn+tree*.12)*.96);
   alb=mix(alb,mix(vec3(.52,.53,.56),vec3(.235,.235,.23),uGeo*ns)*(.6+.8*cn),cv.b*mix(.5,.88,uGeo*ns)); float wat=smoothstep(.4,.8,cv.g); alb=mix(alb,vec3(.045,.085,.13),wat); N=mix(N,vec3(0,1,0),wat); spark=0.;
   float sh=1.;
   #ifdef COVER
@@ -194,6 +194,9 @@ void main(){
   #ifdef CORE
   cA=smoothstep(mix(.72,.58,uCliff),mix(1.25,.98,uCliff),steep)*mix(mix(.35,.75,uCliff),1.,el)*smoothstep(1.,mix(-9.,-4.,uCliff),sd); if(uMarb.z>.5)cA=smoothstep(.78,1.25,steep+(nB.g-.5)*.5)*max(smoothstep(2.,-3.,sd),smoothstep(1.2,1.6,steep)); float k3=.45;
   #else
+  #ifndef COVER
+  cA=smoothstep(.26,.70,steep)*mix(.2,1.,el);
+  #endif
   cA*=1.-wat; float k3=CRAG;
   #endif
   #ifdef CORE
@@ -203,10 +206,33 @@ void main(){
   #ifdef PARK
   cA=0.;
   #endif
-  float rk=0.; if(cA>.01){N=normalize(N);vec2 T2=normalize(vec2(-sl.y,sl.x)+1e-5);float w=sl.x*sl.x/(sl.x*sl.x+sl.y*sl.y+1e-6);w=smoothstep(.25,.75,w);float e=max(3.,d*.0014),r0=ribF(p/k3,vP.y/k3,w,k3),r1=ribF((p+T2*e)/k3,vP.y/k3,w,k3),dr=(r1-r0)/e;
-    float fine=textureGrad(tNoise,vec2(p.x+p.y,vP.y*2.6)/150./k3,vec2(gX.x+gX.z,gX.y*2.6)/150./k3,vec2(gY.x+gY.z,gY.y*2.6)/150./k3).g,fine2=textureGrad(tNoise,vec2(p.x-p.y,vP.y*1.4)/38./k3,vec2(gX.x-gX.z,gX.y*1.4)/38./k3,vec2(gY.x-gY.z,gY.y*1.4)/38./k3).g; N=normalize(N-vec3(T2.x,0.,T2.y)*clamp(dr*46.*k3,-1.4,1.4)*cA+nz(p,31.*k3,1.6)*cA*smoothstep(20000.,1500.,d)*.45);
+  float rk=0.; if(cA>.01){N=normalize(N);vec2 T2=normalize(vec2(-sl.y,sl.x)+1e-5);float w=sl.x*sl.x/(sl.x*sl.x+sl.y*sl.y+1e-6);w=smoothstep(.25,.75,w);
+    #ifdef CORE
+    float e=max(3.,d*.0014),r0=ribF(p/k3,vP.y/k3,w,k3),r1=ribF((p+T2*e)/k3,vP.y/k3,w,k3),dr=(r1-r0)/e;
+    #else
+    // far off the ready-made picture holds all the eye can see; the finer ribs only near by
+    float r0=dt.a,dr=0.,nr=smoothstep(6500.,3500.,d);if(nr>0.){float e=max(3.,d*.0014),a=ribF(p/k3,vP.y/k3,w,k3),b=ribF((p+T2*e)/k3,vP.y/k3,w,k3);dr=(b-a)/e*nr;r0=mix(r0,a*.6+r0*.4,nr);}
+    #endif
+    
+    
+    #ifdef CORE
+    float fine=textureGrad(tNoise,vec2(p.x+p.y,vP.y*2.6)/150./k3,vec2(gX.x+gX.z,gX.y*2.6)/150./k3,vec2(gY.x+gY.z,gY.y*2.6)/150./k3).g,fine2=textureGrad(tNoise,vec2(p.x-p.y,vP.y*1.4)/38./k3,vec2(gX.x-gX.z,gX.y*1.4)/38./k3,vec2(gY.x-gY.z,gY.y*1.4)/38./k3).g;
+    #else
+    /* measured along the slope: a direction that happens to cross it would give level lines from afar */
+    vec3 gu=w>.5?vec3(p.y,gX.z,gY.z):vec3(p.x,gX.x,gY.x);
+    float fine=textureGrad(tNoise,vec2(gu.x,vP.y*.30)/150./k3,vec2(gu.y,gX.y*.30)/150./k3,vec2(gu.z,gY.y*.30)/150./k3).g,fine2=textureGrad(tNoise,vec2(gu.x,vP.y*.17)/38./k3+.3,vec2(gu.y,gX.y*.17)/38./k3,vec2(gu.z,gY.y*.17)/38./k3).g;
+    #endif
+    N=normalize(N-vec3(T2.x,0.,T2.y)*clamp(dr*46.*k3,-1.4,1.4)*cA+nz(p,31.*k3,1.6)*cA*smoothstep(20000.,1500.,d)*.45);
     rk=smoothstep(.30,.72,r0*.75+(fine-.5)*.9+(fine2-.5)*.45+(.80-N.y)*1.15)*smoothstep(.10,.75,cA)*(1.-tree*.75);
-    vec3 rc=mix(vec3(.075,.068,.066),vec3(.23,.20,.18),smoothstep(.3,.7,fine))*(.6+.8*fine2); if(uLava>.5)rc*=vec3(.42,.38,.38); if(uMarb.z>.5){float mb=smoothstep(uMarb.x,uMarb.y,p.x);if(mb>.01){vec3 br;rc=mix(rc,marble(vP.y,p,fine,fine2,d,br),mb);vec2 A=normalize(vec2(1.,sign(sl.x*sl.y)*-1.));N=normalize(N-(vec3(A.x,0.,A.y)*br.x+vec3(0.,1.,0.)*br.y)*mb*cA);
+    #ifndef CORE
+    /* seen from afar rock and snow part sharply: rock on the ribs and wherever it is too steep for snow, snow in the gullies */
+    if(nr<1.)rk=mix(smoothstep(-.02,.16,min((length(sl+ds*.7)-ROCK)*.62,.30)+(dt.a-.45)*1.05+(fine-.5)*.62+(fine2-.5)*.55)*smoothstep(.02,.30,cA)*(1.-tree*.85),rk,nr);
+    #endif
+    vec3 rc=mix(vec3(.075,.068,.066),vec3(.23,.20,.18),smoothstep(.3,.7,fine))*(.6+.8*fine2);
+    #ifndef CORE
+    rc*=.45+1.1*dt.a;
+    #endif
+    if(uLava>.5)rc*=vec3(.42,.38,.38); if(uMarb.z>.5){float mb=smoothstep(uMarb.x,uMarb.y,p.x);if(mb>.01){vec3 br;rc=mix(rc,marble(vP.y,p,fine,fine2,d,br),mb);vec2 A=normalize(vec2(1.,sign(sl.x*sl.y)*-1.));N=normalize(N-(vec3(A.x,0.,A.y)*br.x+vec3(0.,1.,0.)*br.y)*mb*cA);
 #ifdef MARB
 float fk=smoothstep(520.,180.,d)*mb;if(fk>.01){vec3 W=rubW(N),P=vP;P.y+=dot(p,vec2(.21,-.13));float t1,t2;vec4 f1=rub(P,W,21.,t1);f1.w=mix(1.,f1.w,.85);rc*=mix(1.,f1.w*(.58+1.1*t1),fk);vec3 fn=f1.xyz*3.2;float f2k=smoothstep(60.,18.,d);if(f2k>.01){vec4 f2=rub(P+3.7,W,4.3,t2);rc*=mix(1.,mix(1.,f2.w,.7)*(.55+.9*t2),f2k);fn+=f2.xyz*2.2*f2k;}N=normalize(N+fn*fk*cA);}
 #endif
@@ -220,7 +246,7 @@ rk=max(rk,smoothstep(1.25,1.9,steep)*(.86-.5*tree)*mb);}} alb=mix(alb,rc,rk*.94)
   #ifndef CORE
   // rivers and the sea mirror the sky at grazing angles
   #if defined(GEO)||defined(LAKE)
-  if(wat>.01){vec3 wn=normalize(vec3(0.,1.,0.)+nz(p,900.,.25)+nz(p,210.,.18)),rr=reflect(-V,wn);rr.y=abs(rr.y);float F=.04+.96*pow(1.-clamp(dot(vec3(0.,1.,0.),V),0.,1.),4.);c=mix(c,skyBase(normalize(rr))*.95,F*wat)+uSunCol*wat*pow(max(dot(normalize(rr),uSunDir),0.),60.)*.7;}
+  if(wat>.01){vec3 wn=normalize(vec3(0.,1.,0.)+(nz(p,900.,.25)+nz(p,210.,.18))*smoothstep(45000.,6000.,d)),rr=reflect(-V,wn);rr.y=abs(rr.y);float F=.04+.96*pow(1.-clamp(dot(vec3(0.,1.,0.),V),0.,1.),4.);c=mix(c,skyBase(normalize(rr))*.95,F*wat)+uSunCol*wat*pow(max(dot(normalize(rr),uSunDir),0.),60.)*.7;}
   #endif
   #endif
   // forward scatter + ice glints
@@ -247,17 +273,17 @@ rk=max(rk,smoothstep(1.25,1.9,steep)*(.86-.5*tree)*mb);}} alb=mix(alb,rc,rk*.94)
   gl_FragColor=vec4(fog(c,vP),1.);
 }`;
 export class Terrain{
-  constructor({crag=1,lake=0,size,cx=0,cz=0,min,seg=64,k=2.4,core=false,marb=false,cover=null,hole=null,data,forestEl=1000,max=900,geo=false}){
+  constructor({crag=1,lake=0,size,cx=0,cz=0,min,seg=64,k=2.4,core=false,marb=false,cover=null,det=null,hole=null,data,forestEl=1000,max=900,geo=false}){
     this.min=this.base=min;this.size=size;this.k=k;this.seg=seg;this.data=data;this.max=max;let L=0;while(min*(1<<L)<size)L++;this.levels=L;this.root=min*(1<<L);
     const n=seg+1,pos=new Float32Array(n*n*3),idx=[];for(let j=0,i=0;j<n;j++)for(let k=0;k<n;k++){pos[i++]=k;pos[i++]=0;pos[i++]=j;}
     for(let j=0;j<seg;j++)for(let k=0;k<seg;k++){const a=j*n+k,b=a+1,c=a+n,d=c+1;(j+k)&1?idx.push(a,c,b,b,c,d):idx.push(a,c,d,a,d,b);}
     const g=this.geo=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);
     this.attr=new THREE.InstancedBufferAttribute(new Float32Array(max*4),4).setUsage(THREE.DynamicDrawUsage);g.setAttribute('aNode',this.attr);g.instanceCount=0;
-    const un={uForestV:{value:forestEl},uHoleV:{value:new THREE.Vector2(hole?hole[2]+45:0,hole?hole[3]+45:0)},uSeg:{value:seg},uMin:{value:min},uK:{value:k},uAgl:{value:0},uForestEl:{value:forestEl},uSnowEl:{value:-1e4},uHole:{value:new THREE.Vector4(...(hole||[0,0,0,0]))},tCover:{value:cover}};
+    const un={uForestV:{value:forestEl},uHoleV:{value:new THREE.Vector2(hole?hole[2]+45:0,hole?hole[3]+45:0)},uSeg:{value:seg},uMin:{value:min},uK:{value:k},uAgl:{value:0},uForestEl:{value:forestEl},uSnowEl:{value:-1e4},uHole:{value:new THREE.Vector4(...(hole||[0,0,0,0]))},tCover:{value:cover},tDet:{value:det}};
     if(core){un.tTrk0=U.tTrk0;un.tTrk1=U.tTrk1;un.uTrk0=U.uTrk0;un.uTrk1=U.uTrk1;}
     else Object.assign(un,{tHeight:{value:data.height},tSlope:{value:data.slope},uHalf:{value:new THREE.Vector2(size/2,size/2)},uGrid:{value:new THREE.Vector2(data.n,data.n)},uCell:{value:data.cell},uSMOn:{value:0},tTS:{value:null}});
-    this.m=mat({vertexShader:VERT,fragmentShader:FRAG,uniforms:un,defines:{CRAG:crag.toFixed(1),...(core?{CORE:1}:{}),...(cover?{COVER:1}:{}),...(geo?{GEO:1}:{}),...(lake&&!core?{LAKE:lake.toFixed(1)}:{}),...(marb?{MARB:1}:{})}});
-    this.mesh=new THREE.Mesh(g,this.m);this.mesh.frustumCulled=false;this.box=new THREE.Box3();this.lo=data.lo??-450;this.hi=data.hi??5200;this.hAt=data.hAt;if(data.h)this.range({...data,...(core?{}:{rise:60,sink:45})});
+    this.m=mat({vertexShader:VERT,fragmentShader:FRAG,uniforms:un,defines:{CRAG:crag.toFixed(1),DET:DET.toFixed(1),RISE:cover?'24.':'75.',ROCK:cover?'.76':'.58',...(core?{CORE:1}:{}),...(cover?{COVER:1}:{}),...(geo?{GEO:1}:{}),...(lake&&!core?{LAKE:lake.toFixed(1)}:{}),...(marb?{MARB:1}:{})}});
+    this.mesh=new THREE.Mesh(g,this.m);this.mesh.frustumCulled=false;this.box=new THREE.Box3();this.lo=data.lo??-450;this.hi=data.hi??5200;this.hAt=data.hAt;if(data.h)this.range({...data,...(core?{}:cover?{rise:30,sink:30}:{rise:80,sink:80})});
   }
   // lowest and highest point of every tile, so that tiles above or below the picture are left out
   range({h,n,nx=n,nz=n,cell,rise=9,sink=9}){const m=Math.round(this.root/this.min),o=this.root/2,HX=(nx-1)*cell/2,HZ=(nz-1)*cell/2;let lo=new Float32Array(m*m).fill(1e9),hi=new Float32Array(m*m).fill(-1e9);

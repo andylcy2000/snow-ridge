@@ -1,4 +1,5 @@
 // Two players, one mountain, from A to B: meeting (at random or with a code), choosing the resort, the race and what it is worth.
+import {json} from './file.js';
 import {Tr,Nm,LANG} from './i18n.js';
 import {Live,mine,keepMine,open,known,shut} from './live.js';
 import {Rival,Teller} from './rival.js';
@@ -49,7 +50,7 @@ export class Versus{
     try{const q=(await this.routes())[k]?.[m.n];if(!q)throw new Error(k);const g=this.R={k,ci:q[0],b:[q[1],q[2]],d:q[3],drop:q[4],hour:m.h,weather:m.w,fresh:!!m.f};await this.C.load(k,()=>here());if(!here())return;this.C.place(g,this.side);g.by=this.C.W.H0(...g.b);/* the start as it really is: some runs begin a little further down in the game */{const p=this.C.ph.p;g.d=Math.hypot(p[0]-g.b[0],p[2]-g.b[1]);g.drop=Math.round(p[1]-g.by);}this.on=true;this.t0=null;this.fin=this.sent=false;this.tl=new Teller();this.see=1.5;this.rv.begin(this.foe.g,(this.C.S.suit+2)%4);this.heard=null;this.live.say({t:'ready'});
       T.clear();this.page('mid soft vw',`<div class="sheet"><h2>${esc(this.C.name(k))}</h2><p>${Tr`終點在 ${far(g.d)} 外,低 ${num(g.drop)} 公尺。`}</p><p>${this.C.sky()}</p><p class="note" role="status">${Tr('等對手準備好')}</p></div>`,true);T.esc=()=>this.leaveAsk();
     }catch(e){console.error(e);if(!here())return;this.live.say({t:'quit'});this.back(Tr('雪場資料沒有讀到,這場取消,不計場數。'));}}
-  async routes(){return this.J||=await fetch('data/versus.json').then(r=>{if(!r.ok)throw new Error('versus.json');return r.json();});}
+  async routes(){return this.J||=await json('data/versus.json');}
   // seconds since the start; negative while counting down
   get t(){return this.t0===null||this.t0===undefined?-99:(this.live.now()-this.t0)/1000;}
   // nobody moves before the start
