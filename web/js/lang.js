@@ -1321,6 +1321,13 @@ W 出發並蹲低,快到台端按空白鍵起跳;空中 W S 控制前傾、A D �
 藏王的樹冰與地藏尊 ¦ Snow monsters and Jizo at Zao ¦ 蔵王の樹氷とお地蔵様
 跳台與特技 ¦ Jumps and tricks ¦ ジャンプとトリック
 溫根的傍晚 ¦ Evening in Wengen ¦ ヴェンゲンの夕暮れ
+有進度另外保存著 ¦ some progress is kept aside ¦ 別に保管中の進行状況あり
+另外保存的進度 ¦ Progress kept aside ¦ 別に保管中の進行状況
+有一部分進度這一版讀不懂,已經另外保存,沒有刪除。遊戲修正後會自動接回,匯出存檔時也會一起帶走。 ¦ This version cannot read part of your progress. It is kept aside, not deleted. It rejoins by itself once the game is mended, and an exported save carries it along. ¦ 進行状況の一部をこの版では読み取れません。削除せず、別に保管しています。ゲームが直れば自動で元に戻り、書き出すファイルにも含まれます。
+先前的故事 ¦ Earlier story ¦ 以前のストーリー
+換回後,目前的故事會另外保存,之後還能再換回來。 ¦ Your present story is then kept aside, and you can change back later. ¦ 戻したあと、今のストーリーは別に保管され、あとで入れ替えられます。
+換回 {0} 年的故事 ¦ Return to the story in {0} ¦ {0}年のストーリーに戻す
+已換回先前的故事。 ¦ The earlier story is back. ¦ 以前のストーリーに戻しました。
 還沒匯出過 ¦ never exported ¦ 未書き出し
 {0} 天前匯出 ¦ last exported: {0} d ago ¦ {0} 日前に書き出し
 今天匯出過 ¦ exported today ¦ 本日書き出し済み
@@ -1469,8 +1476,6 @@ W 加速追上雪板,靠近後按 F 抓住。離人群不遠時按 E 吹哨,叫�
 以後每一片板子,我都要看到繫上安全繩。 ¦ From now on I want to see a leash on every single board. ¦ これからは、どのボードにも流れ止めが付いているか確かめます。
 下面的人到現在還在聊天,完全不知道剛才發生什麼事。 ¦ The people down there are still chatting. They have no idea what just happened. ¦ 下の人たちはまだおしゃべりしてるよ。何が起きたか全然知らない。
 不知道最好。 ¦ Better that way. ¦ 知らないのが一番です。
-`;
-const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>
 緊急通話 ¦ Emergency call ¦ 緊急通話
 按住紅鈕說話 ¦ Hold the red button to talk ¦ 赤いボタンを押しながら話す
 雪場控制室 ¦ Resort control room ¦ スキー場管理室
@@ -1506,7 +1511,8 @@ const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>
 開放中 ¦ Open ¦ 営業中
 風速 4 m/s  能見度 良好 ¦ Wind 4 m/s  Visibility good ¦ 風速 4 m/s  視界 良好
 出口 ¦ Exit ¦ 出口
-`,GSI='地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,'+A('https://maps.gsi.go.jp/development/ichiran.html','https://maps.gsi.go.jp/development/ichiran.html')+')',COP='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',OSM=A('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'),ODB=A('https://opendatacommons.org/licenses/odbl/1-0/','Open Database License (ODbL)'),LO=A('https://github.com/etalab/licence-ouverte/blob/master/open-licence.md','Licence Ouverte 2.0'),ESA='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',CC=A('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
+`;
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,GSI='地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,'+A('https://maps.gsi.go.jp/development/ichiran.html','https://maps.gsi.go.jp/development/ichiran.html')+')',COP='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',OSM=A('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'),ODB=A('https://opendatacommons.org/licenses/odbl/1-0/','Open Database License (ODbL)'),LO=A('https://github.com/etalab/licence-ouverte/blob/master/open-licence.md','Licence Ouverte 2.0'),ESA='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',CC=A('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
 // data credits: the wording that each licence asks for stays as it is in every language
 export const CREDIT={
 en:`Terrain and forest in Japan: ${GSI}. Terrain of Jiangjunshan, Hehuanshan, Yangmingshan, Chongli, Pyeongchang, High1, Muju, Valle Nevado, Cerro Catedral, Gulmarg and most of Whistler, the distant view of the resorts abroad and the Italian side of Zermatt: ${COP}. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Runs, lifts, buildings and summits: ${OSM}, data available under the ${ODB}, sorted and converted. Zermatt, Verbier, Wengen and the Swiss side of Avoriaz: swisstopo swissALTI3D. Chamonix, Alpe d'Huez, Courchevel and Avoriaz: IGN – RGE ALTI®, data updated 2026-10-01, modified, ${LO}. St. Anton: © BEV, ALS DTM 15.09.2024, modified, ${CC}. Cortina d'Ampezzo and Mount Etna: ${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')} (Tarquini et al. 2023, INGV), modified, CC BY 4.0. Narvik: ${A('https://www.kartverket.no/','© Kartverket')}, digital terrain model, modified, CC BY 4.0. Treble Cone: sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}, modified, CC BY 4.0. Part of Whistler: Natural Resources Canada HRDEM. Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}. Resorts in the USA: USGS 3DEP. People and props in the story scenes: MakeHuman and Poly Haven (CC0), modified. World map: Natural Earth. Forest at Hehuanshan and Yangmingshan: read from orthophotos of the National Land Surveying and Mapping Center, Ministry of the Interior, Taiwan (內政部國土測繪中心). Land cover: ${ESA}, modified, ${CC}. ${A('data/LICENSE.txt','Full licence notes')}. An unofficial work. For opening and closures see the notices of each resort.`,

@@ -1,7 +1,7 @@
 // The line to the other player: one WebSocket to the room service, which belongs to the site itself (address /live), and a clock both sides share.
 import {keep,obj} from './keep.js';
 const KEY='skiduel',PROTO=2,url=()=>(location.protocol==='https:'?'wss://':'ws://')+location.host+'/live';
-export const mine=keep(KEY,q=>{const F={k:[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString(16).padStart(2,'0')).join(''),n:''};if(q===undefined)return F;return obj(q)&&/^[0-9a-f]{32}$/.test(q.k)?{k:q.k,n:typeof q.n==='string'?q.n.slice(0,12):''}:undefined;});
+export const mine=keep(KEY,q=>{const F={k:[...crypto.getRandomValues(new Uint8Array(16))].map(v=>v.toString(16).padStart(2,'0')).join(''),n:''};if(q===undefined)return F;return obj(q)&&/^[0-9a-f]{32}$/.test(q.k)?{k:q.k,n:typeof q.n==='string'?q.n.slice(0,12):''}:undefined;},/* the older key is the one that the points hang on */(a,b)=>({k:b.k,n:a.n||b.n}));
 export const keepMine=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));}catch{}};
 export const known=()=>seen&&Date.now()<seen.till?seen:null;
 // is there still something left of today's allowance? {ok} or {ok:false, why:'quota'|'down', again: when it starts afresh}. Asked at most every five minutes,

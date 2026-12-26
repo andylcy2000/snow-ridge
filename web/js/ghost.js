@@ -2,6 +2,7 @@
 // same as those of the best times: resort|run|gear.
 import * as THREE from 'three';
 import {Rider} from './rider.js';
+import {MOVED} from './keep.js';
 const HZ=5,B=18,cl=(x,a,b)=>x<a?a:x>b?b:x,wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // ---------- storage
 let db=null;const open=()=>db||=new Promise((ok,no)=>{const q=indexedDB.open('snowridge',1);q.onupgradeneeded=()=>q.result.createObjectStore('ghosts');q.onsuccess=()=>ok(q.result);q.onerror=()=>{db=null;no(q.error);};q.onblocked=()=>{db=null;no(new Error('blocked'));};});
@@ -19,7 +20,7 @@ class Track{ // read
 export class Ghost{
   constructor(E){this.E=E;this.r=null;this.tr=null;this.rec=null;this.k='';this.a=0;}
   // a fresh attempt: k names run and gear, L is the length of the run (a rebuilt run makes old tracks useless)
-  async begin(k,L,gear,show){this.end();this.k=k;this.rec={L,gear,n:0,D:[],p:null};this.w=this.E.w;let g=null;try{g=await store.get(k);}catch{}if(g?.v===1){/* skied with the older physics: put aside */store.put('v1|'+k,g).catch(()=>{});g=null;}if(this.k!==k||!this.rec)return;this.old=sound(g)&&Math.abs(g.L-L)<2?g.t:0;if(!this.old||!show)return;this.tr=new Track(g);this.gear=gear;}
+  async begin(k,L,gear,show){this.end();this.k=k;this.rec={L,gear,n:0,D:[],p:null};this.w=this.E.w;let g=null;try{g=await store.get(k);/* the run had another name once */if(!g)for(const a in MOVED)if(k.startsWith(MOVED[a]+'|'))g||=await store.get(a+k.slice(MOVED[a].length));}catch{}if(g?.v===1){/* skied with the older physics: put aside */store.put('v1|'+k,g).catch(()=>{});g=null;}if(this.k!==k||!this.rec)return;this.old=sound(g)&&Math.abs(g.L-L)<2?g.t:0;if(!this.old||!show)return;this.tr=new Track(g);this.gear=gear;}
   end(){this.k='';this.tr=null;this.rec=null;this.old=0;this.hide();}
   hide(){if(this.r)this.r.root.visible=false;}
   // seconds behind (+) or ahead (−) of the ghost at s metres

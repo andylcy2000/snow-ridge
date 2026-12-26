@@ -1,10 +1,12 @@
 """Makes the edition for a public web site:  python tools/publish.py [--url https://name.pages.dev]
-Writes dist/ski-web/ (the folder to upload) from web/. Needs only Python; the result needs no server program, any host for plain files will do.
+Writes dist/ski-web/ (the folder to upload) from web/. Needs Python, and Chrome or Edge to try the saves of earlier versions with it (check_saves.py): when progress
+of players would be lost, the folder is moved to dist/ski-web-rejected and there is nothing to upload. The result needs no server program, any host for plain files will do.
 What is different from web/: no developer mode, no checking tools, code files are announced in the page head so that they arrive together,
 and what a site needs is added (404.html, _headers, picture and text for shared links). The game data stays readable, as the ODbL asks.
 Addresses carry a mark of what the files hold, so a browser asks for each file once and not again until it changes (js/file.js); .bin and .rgbe files are packed
 with gzip, and the pictures of the terrain become WebP without loss (a third smaller; needs Pillow, without it they stay PNG)."""
 import concurrent.futures,gzip,hashlib,html,io,json,pathlib,re,shutil,sys
+import check_saves
 ROOT=pathlib.Path(__file__).resolve().parent.parent;W=ROOT/'web';OUT=ROOT/'dist'/'ski-web'
 LIMIT=dict(files=1000,size=25*1024*1024)  # Cloudflare Pages, upload by drag and drop
 SKIP={'js/check.js','js/shots.js'}
@@ -70,7 +72,7 @@ def private():
         if f.is_file() and f.suffix in('.js','.json','.html','.css','.txt') or f.name=='_headers':
             m=bad.search(f.read_bytes().replace(REPO,b''))
             if m: raise SystemExit(f'{f}: {m[0]!r} should not be published')
-def main():
+def build():
     url=sys.argv[sys.argv.index('--url')+1].rstrip('/') if '--url' in sys.argv else ''
     if url and not re.fullmatch(r'https://[\w.-]+(/[\w./-]*)?',url): raise SystemExit('--url needs an address that starts with https://')
     if OUT.exists():
@@ -112,4 +114,13 @@ def main():
         if not re.fullmatch(r'[\w./-]+',k,re.A): raise SystemExit(f'{k}: letters that not every host takes')
     print(f'{OUT}\n{len(F)} files, {sum(f.stat().st_size for f in F)/1048576:.0f} MB, largest {big.name} {n/1048576:.1f} MB, {len(M)} code files')
     if len(F)>LIMIT['files'] or n>LIMIT['size']: raise SystemExit('over the limit of an upload by drag and drop')
+def main():
+    """what has not been tried does not stay where it would be uploaded from"""
+    BAD=OUT.with_name('ski-web-rejected');shutil.rmtree(BAD,ignore_errors=True);build();ok=False
+    try:
+        bad=check_saves.check(OUT)
+        if bad: raise SystemExit('Progress of players would be lost:\n  '+'\n  '.join(bad[:40]))
+        ok=True
+    finally:
+        if not ok: OUT.rename(BAD);print('moved to',BAD)
 if __name__=='__main__': main()

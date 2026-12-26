@@ -1,13 +1,13 @@
 // Exploration mode: skiing collects progress, progress opens every resort one after another, except 合歡山, which is kept for the end of the story.
 import {Tr} from './i18n.js';
 import {PICKS,COUNT,isPick} from './picks.js';
-import {keep,obj,num,strs,sums} from './keep.js';
+import {keep,obj,num,strs,sums,better,moved} from './keep.js';
 const ORDER=['gala','appi','naeba','rusutsu','teine','zao','tomamu','tsugaike','jiangjun','nozawa','kiroro','myoko','furano','yangming','fuji','etna','happo','shiga','pyeongchang','muju','high1','narvik','chongli','niseko','wengen','zermatt','vail','jackson','courchevel','avoriaz','chamonix','stanton','catedral','treble','palisades','cortina','verbier','valle','alta','gulmarg','snowmass','alpedhuez','bigsky','whistler'],START=3;
-const KEY='skifree',cost=i=>5+.35*i; // points for the i-th unlock after the first three
+const KEY='skifree',cost=i=>4+.28*i; // points for the i-th unlock after the first three
 // titles for the number of different runs skied
 export const RANKS=[[0,Tr('雪地新手')],[10,Tr('週末滑雪客')],[30,Tr('雪場常客')],[75,Tr('走線行家')],[150,Tr('山岳老手')],[300,Tr('雪稜行者')],[700,Tr('雪山傳說')],[1500,Tr('世界雪場通')]];
 export class Explore{
-  constructor(){this.s=keep(KEY,q=>{const F={km:0,pts:0,runs:0,seen:{},on:{},un:ORDER.slice(0,START),st:[],bar:0};if(q===undefined)return F;if(!obj(q))return;q={...F,...q};q.seen=sums(q.seen);q.on=sums(q.on||{});return [q.km,q.pts,q.runs,q.bar].every(v=>num(v)&&v>=0)&&q.seen&&q.on&&strs(q.un)&&strs(q.st)?q:undefined;});this.all=false;this.d=null;this.t=0;}
+  constructor(){this.s=keep(KEY,q=>{const F={km:0,pts:0,runs:0,seen:{},on:{},un:ORDER.slice(0,START),st:[],bar:0};if(q===undefined)return F;if(!obj(q))return;q={...F,...q};q.seen=sums(q.seen);q.on=sums(q.on||{});return [q.km,q.pts,q.runs,q.bar].every(v=>num(v)&&v>=0)&&q.seen&&q.on&&strs(q.un)&&strs(q.st)?q:undefined;},(a,b)=>{const m=a.pts>=b.pts?a:b,o=m===a?b:a;return {...o,...m,km:Math.max(a.km,b.km),runs:Math.max(a.runs,b.runs),seen:better(a.seen,b.seen),on:better(a.on,b.on,()=>true),un:[...new Set([...m.un,...o.un])],st:[...new Set([...m.st,...o.st])]};});moved(this.s.seen);moved(this.s.on);this.all=false;this.d=null;this.t=0;}
   save(){if(this.off)return;try{localStorage.setItem(KEY,JSON.stringify(this.s));}catch{}}
   // hehuan can only be reached from the end of the story
   open(k){k=k.split('@')[1]||({park:'jiangjun',jump:'chongli',race:'chongli',oly:'chongli'})[k]||k;return this.all||k!=='hehuan'&&(this.s.un.includes(k)||this.s.st.includes(k));}
