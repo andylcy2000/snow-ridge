@@ -4,6 +4,7 @@ import {U,COMMON,SURF,LIGHT,FEAT,mat} from './glsl.js';
 import {RELIEF,FAR} from './snowmap.js';
 import {RUBBLE} from './rubble.js';
 import {DET} from './farland.js';
+import {ICE} from './ice.js';
 // the snow makes room for the skis: a groove under each of them, with the pushed-out snow banked up beside it.
 // A = middle of the running surface and half length, B = direction, rise along it, half width, C = rise across, depth, 0..1 pressed in
 const SKIS=/*glsl*/`
@@ -27,7 +28,7 @@ void main(){
   float end=uK*2.*aNode.z,k=clamp((d-end*.78)/(end*.2),0.,1.);if(uFine>.5&&aNode.z<21.){end=uFoc.z*2.*aNode.z;k=clamp((length(p-uFoc.xy)-end*.78)/(end*.2),0.,1.);} g-=fract(g*.5)*2.*k; p=aNode.xy+g*st; p=clamp(p,-uHalf,uHalf);
   float h; if(d<700.)h=hCubic(p); else h=hLin(p);
   #ifdef CORE
-  if(d<260.){vec2 q=guv(p);vec4 m=texture2D(tM1,q);float sd=texture2D(tSd,q).r;float lk=uGeo*smoothstep(.1,.6,texture2D(tM2,q).g);float gm=grm(p).x,gr=clamp(gm,0.,1.),gu=clamp(-gm,0.,1.);m.b*=1.-gr;float un=max(m.a,clamp(-sd/6.,0.,1.))*(1.-lk)*(1.-gr);float wk=(1.-gr)*wildK(sd,m.a)*(1.-max(texture2D(tM2,q).g,texture2D(tM2,q).b));h+=((m.b*moguls(p)+un*pillow(p))*near(p,.20)+wk*wild(p)*near(p,.85))*smoothstep(260.,170.,d);if(uWear>.02){float hk=heapK(sd,m,length(textureLod(tSlope,q,0.).rg))*(1.-gr)*(1.-uGeo*smoothstep(.10,.34,texture2D(tM2,q).a));if(hk>.002)h+=hk*heaps(p)*near(p,.38)*smoothstep(260.,170.,d);} if(d<110.)h+=(1.-lk)*(1.-gr)*(1.+.8*gu)*chop(p)*mix(.55*mix(.42,1.,max(uPow*.4,smoothstep(0.,.45,uCord))),1.,un)*smoothstep(-3.,1.,sd+3.)*smoothstep(110.,60.,d)*near(p,0.)*(1.-m.r);}
+  if(d<260.){vec2 q=guv(p);vec4 m=texture2D(tM1,q);float sd=texture2D(tSd,q).r;float lk=smoothstep(.1,.6,texture2D(tM2,q).g);float gm=grm(p).x,gr=clamp(gm,0.,1.),gu=clamp(-gm,0.,1.);m.b*=1.-gr;float un=max(m.a,clamp(-sd/6.,0.,1.))*(1.-lk)*(1.-gr);float wk=(1.-gr)*wildK(sd,m.a)*(1.-max(texture2D(tM2,q).g,texture2D(tM2,q).b));h+=((m.b*moguls(p)+un*pillow(p))*near(p,.20)+wk*wild(p)*near(p,.85))*smoothstep(260.,170.,d);if(uWear>.02){float hk=heapK(sd,m,length(textureLod(tSlope,q,0.).rg))*(1.-gr)*(1.-uGeo*smoothstep(.10,.34,texture2D(tM2,q).a));if(hk>.002)h+=hk*heaps(p)*near(p,.38)*smoothstep(260.,170.,d);} if(d<110.)h+=(1.-lk)*(1.-gr)*(1.+.8*gu)*chop(p)*mix(.55*mix(.42,1.,max(uPow*.4,smoothstep(0.,.45,uCord))),1.,un)*smoothstep(-3.,1.,sd+3.)*smoothstep(110.,60.,d)*near(p,0.)*(1.-m.r);}
   if(d<700.)h+=feat(p,0.).r;
   if(uFine>.5&&d<14.&&length(p-uFoc.xy)<14.){vec2 u=(p-uTrk0.xy)/uTrk0.z;if(max(abs(u.x),abs(u.y))<.48){/* averaged over the spacing of the mesh: a steep wall crossing the grid at an angle would show teeth */float t=0.,e=max(st*.9,.045+.012*d)/uTrk0.z;u+=.5;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)t+=textureLod(tTrk0,u+vec2(i,j)*e,0.).r*(i==0?2.:1.)*(j==0?2.:1.);h+=t/16.*smoothstep(14.,8.,d)*(1.-uGeo*smoothstep(.10,.34,texture2D(tM2,guv(p)).a));}h=skiH(p,h);}
   // under the terrain park this mesh drops away; the park draws its own surface
@@ -45,7 +46,7 @@ ${COMMON}${SURF}
 attribute vec2 aSl;attribute float aPt;varying vec3 vP;varying float vD,vPt;varying vec2 vSl;
 void main(){vec2 p=position.xz;float h=position.y,d=length(position-uCam);if(d<110.)h+=chop(p)*.55*smoothstep(110.,60.,d)*near(p,0.);vP=vec3(p.x,h,p.y);vD=d;vSl=aSl;vPt=aPt;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`;
 export const FRAG=/*glsl*/`
-${COMMON}${SURF}${LIGHT}${FEAT}
+${COMMON}${SURF}${LIGHT}${FEAT}${ICE}
 #if defined(GEO)||defined(MARB)
 ${RUBBLE}
 #endif
@@ -88,9 +89,11 @@ void main(){
   vec3 snow=vec3(.86,.885,.92); vec3 alb=snow; float ao=1.,spark=1.,tree=0.,rough=1.;
   #ifdef CORE
   vec4 m1=texture2D(tM1,q),m2=texture2D(tM2,q); float sd=s4.b;vec2 gm=grm(p);float gr=clamp(gm.x,0.,1.),gu=clamp(-gm.x,0.,1.);m1.b*=1.-gr;
-  float on=smoothstep(-1.5,1.5,sd), un=max(m1.a,clamp(-sd/6.,0.,1.))*(1.-uGeo*smoothstep(.1,.6,m2.g))*(1.-gr),gro=on*(1.-m1.a)*(1.-m1.b*.8)*(1.-smoothstep(.04,.16,length(fx.yz)));ao*=1.-.30*smoothstep(.02,-.26,fx.x);
+  // ice, with a shore that is not drawn with a ruler; on it nothing of the snow below needs to be worked out
+  float wat=smoothstep(.45,.62,m2.g+(nB.g-.5)*.5*smoothstep(.02,.4,m2.g))*smoothstep(.02,.0,steep-.12);bool snw=wat<.99;
+  float on=smoothstep(-1.5,1.5,sd), un=max(m1.a,clamp(-sd/6.,0.,1.))*(1.-smoothstep(.1,.6,m2.g))*(1.-gr),gro=(1.-wat)*on*(1.-m1.a)*(1.-m1.b*.8)*(1.-smoothstep(.04,.16,length(fx.yz)));ao*=1.-.30*smoothstep(.02,-.26,fx.x);
   // relief: drifts, bumps, heaps, chatter and wind crust, painted beforehand by snowmap.js. Less of it right at the skis and on fresh corduroy
-  float vm=max(max(abs(p.x-uCam.x),abs(p.y-uCam.z)),abs(vP.y-uCam.y));vec4 rl=relief(p,vm);
+  float vm=max(max(abs(p.x-uCam.x),abs(p.y-uCam.z)),abs(vP.y-uCam.y));vec4 rl=vec4(0.,0.,1.,1.);if(snw)rl=relief(p,vm);
   float rk0=near(p,.75)*(1.-.88*gr)*(1.+.6*gu);
   #ifdef PARK
   rk0*=1.-.85*smoothstep(.7,1.8,steep);
@@ -102,13 +105,13 @@ void main(){
   if(px<1.6){float c1=gro*smoothstep(.030,.009,px)*(1.-.5*uSnowing);/* falling snow fills it up */ float ph=la*70.; /* how much of the corduroy is left */ float skied=max(gr,smoothstep(.50,.66,TG(p/37.+nA.rg*.3,37.).g*.6+nA.g*.45-(uCord-.45)*.62)); N+=T*sin(ph)*(.075+max(.085*gr,.075*crisp))*c1*skied; ao*=1.-.20*uFlat*c1*skied*(.5-.5*cos(ph));
   float pass=abs(fract(la/4.6)-.5)*2.; float seam=smoothstep(1.-.05-px*.35,1.,pass)*gro*smoothstep(1.6,.2,px)*skied; alb*=1.-.02*seam; N+=T*seam*.03;}}
   // loose crumbs thrown up by edges
-  if(d<38.){float cl=smoothstep(.50,.72,TG(p/9.+.2,9.).g)*smoothstep(38.,8.,d);if(cl>.01){float g=TG(p/2.3,2.3).b,g1=TG((p+vec2(.012,0.))/2.3,2.3).b,g2=TG((p+vec2(0.,.012))/2.3,2.3).b;N+=vec3(smoothstep(.55,.8,g)-smoothstep(.55,.8,g1),0.,smoothstep(.55,.8,g)-smoothstep(.55,.8,g2))*cl*.18;ao*=1.-.11*uFlat*cl*(smoothstep(.46,.60,g)-smoothstep(.60,.74,g));alb*=1.+.05*uFlat*cl*smoothstep(.62,.76,g);}}
+  if(d<38.&&snw){float cl=smoothstep(.50,.72,TG(p/9.+.2,9.).g)*smoothstep(38.,8.,d);if(cl>.01){float g=TG(p/2.3,2.3).b,g1=TG((p+vec2(.012,0.))/2.3,2.3).b,g2=TG((p+vec2(0.,.012))/2.3,2.3).b;N+=vec3(smoothstep(.55,.8,g)-smoothstep(.55,.8,g1),0.,smoothstep(.55,.8,g)-smoothstep(.55,.8,g2))*cl*.18;ao*=1.-.11*uFlat*cl*(smoothstep(.46,.60,g)-smoothstep(.60,.74,g));alb*=1.+.05*uFlat*cl*smoothstep(.62,.76,g);}}
   float nfz=smoothstep(170.,15.,d)*(1.-.65*max(gr,crisp*gro)); vec2 wp=vec2(p.x*.42+p.y*.91,(-p.x*.91+p.y*.42)*.30);
-  if(d<170.){N+=(nz(p,3.1,.42)*(.35+.65*un)+nz(wp,9.,.75)*(.20+.80*un))*nfz; if(d<45.)N+=nz(p,.93,.20)*smoothstep(45.,5.,d);}
+  if(d<170.&&snw){N+=(nz(p,3.1,.42)*(.35+.65*un)+nz(wp,9.,.75)*(.20+.80*un))*nfz; if(d<45.)N+=nz(p,.93,.20)*smoothstep(45.,5.,d);}
   alb=mix(alb,alb*vec3(.90,.95,1.02),smoothstep(.55,.75,nB.g)*on*(.6-.5*uFlat));
   if(un>.02){float fw=smoothstep(${(FAR*.75).toFixed(1)},${FAR.toFixed(1)},vm);if(fw>0.)N+=nz(p,31.,1.1)*(un*(1.-m1.r)*fw);}
   // grey weather: no shadows; what the eye finds is soft and wide: shallow swells and drifts, a little cooler where they are low, and hardly any grain right at the skis
-  if(uFlat>.5&&d<260.){float w=smoothstep(260.,25.,d)*(1.-.35*max(gr,crisp*gro)),g1=TG(p/5.3+.2,5.3).g-.5,g2=TG(vec2(p.x*.8+p.y*.6,(p.y*.8-p.x*.6)*.42)/19.,19.).g-.5,g3=d<14.?(TG(p/1.9,1.9).b-.5)*smoothstep(14.,2.,d):0.,h=(g1*.50+g2*1.10+g3*.16)*w;alb*=1.+vec3(.21,.18,.135)*h;}
+  if(uFlat>.5&&d<260.&&snw){float w=smoothstep(260.,25.,d)*(1.-.35*max(gr,crisp*gro)),g1=TG(p/5.3+.2,5.3).g-.5,g2=TG(vec2(p.x*.8+p.y*.6,(p.y*.8-p.x*.6)*.42)/19.,19.).g-.5,g3=d<14.?(TG(p/1.9,1.9).b-.5)*smoothstep(14.,2.,d):0.,h=(g1*.50+g2*1.10+g3*.16)*w;alb*=1.+vec3(.21,.18,.135)*h;}
   // player tracks
   vec2 w0=abs(p-uTrk0.xy)/uTrk0.z,w1=abs(p-uTrk1.xy)/uTrk1.z; float tk=0.;
   float dye=0.;
@@ -119,10 +122,10 @@ void main(){
   #if defined(CORE)&&!defined(PARK)
   if(uSkC[0].z+uSkC[1].z>.01&&max(abs(p.x-uSkA[0].x),abs(p.y-uSkA[0].z))<3.){float e=.022,a=skiD(p);N-=vec3(skiD(p+vec2(e,0.))-a,0.,skiD(p+vec2(0.,e))-a)/e*.80;tk=min(tk,0.)+a;}
   #endif
-  ao*=1.-clamp(-tk*(3.2+2.6*uFlat),0.,.45-.07*uFlat);
+  float cut=smoothstep(.001,.012,abs(tk));ao*=1.-clamp(-tk*(3.2+2.6*uFlat),0.,.45-.07*uFlat)*(1.-wat);
   tree=m1.r; ao*=1.-.42*tree*smoothstep(.1,.7,tree);
   float road=smoothstep(.35,.7,m2.r); alb=mix(alb,vec3(.50,.52,.55)*(.85+.3*nB.g),road*.8); spark*=1.-road;
-  float wat=smoothstep(.45,.75,m2.g); alb=mix(alb,mix(vec3(.055,.085,.11),vec3(.40,.48,.52),uGeo),wat*(1.-uSnowing*.4)*smoothstep(.02,.0,steep-.12)); spark*=1.-wat;
+  Ice ic;ic.gl=ic.sc=ic.sn=0.;ic.N=vec3(0.,1.,0.);ic.alb=alb;if(wat>.004){ic=ice(p,m2.g,d,nA,nB);/* skis leave fine white lines */if(cut>0.){cut*=.25+.9*smoothstep(.42,.66,TG(p/.83,.83).b);ic.sc=max(ic.sc,cut*.7);ic.alb=mix(ic.alb,vec3(.66,.75,.80),cut*.34*(1.-ic.sn));}alb=mix(alb,ic.alb,wat);N=mix(normalize(N),ic.N,wat);ao=mix(ao,1.,wat);spark*=1.-wat*(1.-.6*ic.sn);}
   float bare=0.;
   #if defined(CORE)&&!defined(GEO)
   // below the snow line the valley is brown grass
@@ -150,6 +153,7 @@ void main(){
   #endif
   if(abs(dye)>.02){float da=min(1.,abs(dye));alb=mix(alb,dye<0.?vec3(.74,.08,.07):vec3(.045,.20,.74),da*(.70+.26*smoothstep(.3,.7,TG(p/1.7,1.7).g)));spark*=1.-.7*da;}
   if(fx.w>.05){float pt=smoothstep(.25,.6,fx.w)*smoothstep(.10,.35,TG(p/2.1,2.1).g+.12);alb=mix(alb,vec3(.10,.30,.78),pt*.8);spark*=1.-pt;}
+  float sh;if(!snw){sh=sunShadow(vP,N);}else{
   float bu=m2.b; alb*=1.-.10*bu*smoothstep(.45,.7,nB.g);
   vec3 fc=mix(mix(vec3(.30,.27,.25),vec3(.40,.375,.35),uWood.w),mix(vec3(.075,.105,.085),vec3(.235,.175,.12),uWood.z),smoothstep(.25,.7,clamp(m1.g,uWood.x,uWood.y))); fc=mix(fc,vec3(.72,.76,.82),.16+.55*smoothstep(uForestEl-250.,uForestEl+150.,vP.y));
   if(uGeo>.5)fc=mix(vec3(.050,.082,.040),vec3(.60,.65,.68),.20+.24*smoothstep(350.,1000.,vP.y));
@@ -159,7 +163,7 @@ void main(){
   #endif
   if(d>1700.){float ff=smoothstep(1700.,3000.,d),cn=TG(p/47.,47.).g*.6+TG(p/17.,17.).g*.4,den=smoothstep(.92-tree*.95,1.12-tree*.95,cn+.22);
   alb=mix(alb,fc*(.55+.9*cn),den*ff); N=mix(N,normalize(N+nz(p,60.,3.)),den*ff);} spark*=1.-tree*.5;
-  float sh=sunShadow(vP,normalize(N));
+  sh=sunShadow(vP,normalize(N));}
   #else
   vec3 cv=vec3(1.,0.,0.);vec4 dt=texture2D(tDet,q);vec2 ds=(dt.rg-128./255.)*DET;tree=dt.b;
   #ifdef COVER
@@ -180,7 +184,13 @@ void main(){
   #endif
   float ns=1.-smoothstep(uSnowEl-220.,uSnowEl+220.,vP.y+nA.r*260.-130.); alb=mix(alb,mix(vec3(.13,.115,.07),vec3(.07,.10,.045),smoothstep(.35,.65,nA.g))*(.6+.8*cn),ns); fc=mix(fc,vec3(.045,.075,.040),ns*.85);
   /* open land without snow is smooth: rough light would make it look like waves */N=normalize(vec3(-sl.x-ds.x*mix(1.,.6,ns),1.,-sl.y-ds.y*mix(1.,.6,ns)));ao*=.50+.75*dt.a; alb=mix(alb,fc*(.30+1.35*cn),tree*smoothstep(.26,.52,cn+tree*.12)*.96);
-  alb=mix(alb,mix(vec3(.52,.53,.56),vec3(.235,.235,.23),uGeo*ns)*(.6+.8*cn),cv.b*mix(.5,.88,uGeo*ns)); float wat=smoothstep(.4,.8,cv.g); alb=mix(alb,vec3(.045,.085,.13),wat); N=mix(N,vec3(0,1,0),wat); spark=0.;
+  alb=mix(alb,mix(vec3(.52,.53,.56),vec3(.235,.235,.23),uGeo*ns)*(.6+.8*cn),cv.b*mix(.5,.88,uGeo*ns)); float wat=smoothstep(.4,.8,cv.g);
+  #ifdef GEO
+  alb=mix(alb,vec3(.045,.085,.13),wat); N=mix(N,vec3(0,1,0),wat);
+  #else
+  Ice ic;ic.gl=ic.sc=ic.sn=0.;ic.N=vec3(0.,1.,0.);ic.alb=alb;if(wat>.004){ic=ice(p,cv.g,d,nA,nB);/* no ice below the snow line */ic.alb=mix(ic.alb,vec3(.030,.062,.088),ns);ic.gl=mix(ic.gl,1.,ns);ic.sc*=1.-ns;alb=mix(alb,ic.alb,wat);N=mix(normalize(N),ic.N,wat);ao=mix(ao,1.,wat);}
+  #endif
+  spark=0.;
   float sh=1.;
   #ifdef COVER
   sh=texture2D(tTS,q).r;
@@ -245,9 +255,12 @@ rk=max(rk,smoothstep(1.25,1.9,steep)*(.86-.5*tree)*mb);}} alb=mix(alb,rc,rk*.94)
   vec3 c=lit(alb,N,vP,sh,.10,ao);
   #ifndef CORE
   // rivers and the sea mirror the sky at grazing angles
-  #if defined(GEO)||defined(LAKE)
+  #ifdef GEO
   if(wat>.01){vec3 wn=normalize(vec3(0.,1.,0.)+(nz(p,900.,.25)+nz(p,210.,.18))*smoothstep(45000.,6000.,d)),rr=reflect(-V,wn);rr.y=abs(rr.y);float F=.04+.96*pow(1.-clamp(dot(vec3(0.,1.,0.),V),0.,1.),4.);c=mix(c,skyBase(normalize(rr))*.95,F*wat)+uSunCol*wat*pow(max(dot(normalize(rr),uSunDir),0.),60.)*.7;}
   #endif
+  #endif
+  #if defined(CORE)||!defined(GEO)
+  if(wat>.004)c=gloss(c,ic,V,sh,wat);
   #endif
   // forward scatter + ice glints
   vec3 H=normalize(V+uSunDir); float fr=pow(1.-clamp(dot(N,V),0.,1.),4.); c+=uSunCol*sh*alb*(.10*fr*max(dot(-V,uSunDir)*.5+.5,0.)+.05*pow(max(dot(N,H),0.),24.))*max(ndl+.1,0.)*spark;

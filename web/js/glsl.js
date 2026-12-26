@@ -104,7 +104,7 @@ vec3 lit(vec3 alb,vec3 N,vec3 P,float sh,float wrap,float ao){
 float d=clamp((dot(N,uSunDir)+wrap)/(1.+wrap),0.,1.);/* the same for the light of a clear sky */vec3 A=ao/(1.-alb*.62*(1.-ao));return alb*(uSunCol*d*sh+A*ambient(N,1.)+lamps(P,N));}
 `;
 export function mat(o){return new THREE.ShaderMaterial({...o,uniforms:{...U,...(o.uniforms||{})}});}
-export function makeNoise(n=512){
+export function makeNoise(n=512,ln=null){
   const a=new Uint8Array(n*n*4),rnd=mulberry(5);
   const lat=[];for(let o=0;o<8;o++){const m=4<<o,q=new Float32Array(m*m);for(let i=0;i<q.length;i++)q[i]=rnd();lat.push([m,q]);}
   const val=(o,x,y)=>{const [m,q]=lat[o],u=x*m/n,v=y*m/n,i=u|0,j=v|0;let f=u-i,g=v-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const i1=(i+1)%m,j1=(j+1)%m;return (q[j*m+i]*(1-f)+q[j*m+i1]*f)*(1-g)+(q[j1*m+i]*(1-f)+q[j1*m+i1]*f)*g;};
@@ -112,8 +112,8 @@ export function makeNoise(n=512){
     const L=[];for(let o=0;o<7;o++)L.push(val(o,x,y));
     a[k]=255*Math.min(1,Math.max(0,.5+1.15*((L[0]*.5+L[1]*.27+L[2]*.14+L[3]*.09)-.5)));a[k+1]=255*(L[2]*.42+L[3]*.28+L[4]*.18+L[5]*.12);a[k+2]=255*(L[5]*.5+L[6]*.5);a[k+3]=255*rnd();}
   const t=new THREE.DataTexture(a,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;
-  // how much the green picture falls from one point to the next, to the right and down, twice as strong (128 = level)
-  const b=new Uint8Array(n*n*4);for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k+=4){const c=a[k+1];b[k]=128+2*(c-a[(y*n+(x+1)%n)*4+1]);b[k+1]=128+2*(c-a[((y+1)%n*n+x)*4+1]);b[k+3]=255;}
+  // blue and alpha: scratches and cracks of the ice (ice.js). How much the green picture falls from one point to the next, to the right and down, twice as strong (128 = level)
+  const b=new Uint8Array(n*n*4);for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k+=4){const c=a[k+1];b[k]=128+2*(c-a[(y*n+(x+1)%n)*4+1]);b[k+1]=128+2*(c-a[((y+1)%n*n+x)*4+1]);b[k+2]=ln?ln[k]:0;b[k+3]=ln?ln[k+1]:0;}
   const g=U.tGrad.value=new THREE.DataTexture(b,n,n);g.wrapS=g.wrapT=THREE.RepeatWrapping;g.magFilter=THREE.LinearFilter;g.minFilter=THREE.LinearMipmapLinearFilter;g.generateMipmaps=true;g.anisotropy=8;g.needsUpdate=true;return t;
 }
 export function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}

@@ -55,7 +55,7 @@ export class World{
   micro(x,z){const f=this.fl?this.fl(x,z):0;return f>.99?0:this.micro0(x,z)*(1-f);}
   micro0(x,z){
     const m=this.M(2,x,z),sd=this.SD(x,z);let r=0,un=Math.max(this.M(3,x,z),sd<0?Math.min(1,-sd/6):0);
-    if(m>.01)r+=m*moguls(x,z);if(this.meta.lakes){const t=Math.min(1,Math.max(0,(this.R(1,x,z)-.1)/.5));un*=1-t*t*(3-2*t);}if(un>.01)r+=un*pillow(x,z);
+    if(m>.01)r+=m*moguls(x,z);if(un>.01){/* ice is level */const t=Math.min(1,Math.max(0,(this.R(1,x,z)-.1)/.5));un*=1-t*t*(3-2*t);}if(un>.01)r+=un*pillow(x,z);
     return r;
   }
   // how much of the off-piste relief applies here: none on a run, all of it a dozen metres outside
