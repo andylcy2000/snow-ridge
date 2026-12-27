@@ -166,7 +166,7 @@ export class Forest{
       else{if(!gl_FrontFacing)N=-N;if(vC.r<.7&&vC.r>.06){float bk=texture2D(tNoise,vec2((vP.x+vP.z)*.9,vP.y*.16)).g;alb*=.55+.85*bk;}}
       float n=texture2D(tNoise,vP.xy*.13+vP.zz*.11).g;if(card<.5&&vC.r<.7&&vC.r>.06){float up=smoothstep(.15,.6,N.y+(n-.5)*.9);float wind=smoothstep(.35,.9,dot(N,vec3(-.8,.1,-.55))+(n-.5));alb=mix(alb*(.7+.6*n),vec3(.88,.91,.95),max(up,wind*.75));}
       if(fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)))<vR.y)discard;
-      vec3 c=lit(alb,N,vP,sunShadow(vP,N*2.),card>.5?.45:.12,card>.5?.92:.85);vec3 vv=normalize(vP-uCam);if(card>.5)c+=uSunCol*alb*pow(max(dot(vv,uSunDir),0.),6.)*.35;gl_FragColor=vec4(fog(c,vP),a);}`;
+      alb=thaw(alb,card>.5?vec3(.060,.085,.045):vec3(.13,.105,.085));vec3 c=lit(alb,N,vP,sunShadow(vP,N*2.),card>.5?.45:.12,card>.5?.92:.85);vec3 vv=normalize(vP-uCam);if(card>.5)c+=uSunCol*alb*pow(max(dot(vv,uSunDir),0.),6.)*.35;gl_FragColor=vec4(fog(c,vP),a);}`;
     const R=this.R=opt.near;this.uFade={value:R};
     this.near=this.models.map((m,i)=>{const N=opt.maxNear,g=new THREE.InstancedBufferGeometry();g.index=m.geo.index;for(const k in m.geo.attributes)g.setAttribute(k,m.geo.attributes[k]);const a=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4),b=new THREE.InstancedBufferAttribute(new Float32Array(N*4),4);a.setUsage(THREE.DynamicDrawUsage);b.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aI',a);g.setAttribute('aJ',b);g.instanceCount=0;
       const u={tCard:{value:this.tex},uFade:this.uFade,uLight:{value:0},uLVP:this.lightVP};const M=mat({vertexShader:TV,fragmentShader:FR,uniforms:u,vertexColors:true,side:THREE.DoubleSide,alphaToCoverage:true});const mesh=new THREE.Mesh(g,M);mesh.frustumCulled=false;mesh.renderOrder=1;this.group.add(mesh);
@@ -186,7 +186,7 @@ export class Forest{
     const BF=/*glsl*/`${COMMON}${SURF}${LIGHT}varying vec3 vP;varying vec2 vU;varying vec4 vX,vW;varying vec2 vR;uniform sampler2D tAlb,tNor;
     void main(){vec4 t=texture2D(tAlb,vU);float lod=max(0.,log2(max(length(dFdx(vU*vec2(${NV*256}.,${NM*384}.))),1e-3)));float a=t.a*(1.+lod*vW.z);a=clamp((a-.38)/max(fwidth(a),.02)+.5,0.,1.);if(a<.06)discard;vec3 alb=t.rgb/max(t.a,.05)*(.86+.28*vX.z);vec4 nn=texture2D(tNor,vU);vec3 n=nn.xyz/max(nn.a,.05)*2.-1.;
       float d=vX.w;if(fract(dot(floor(gl_FragCoord.xy),vec2(.7548,.5698)))>=vR.y)discard;
-      vec3 N=normalize(vec3(vX.y,0.,-vX.x)*n.x+vec3(0,1,0)*n.y+vec3(vX.x,0.,vX.y)*n.z);float fk=max(vW.w,0.),so=step(vW.w,-.5);alb*=1.-.22*fk;alb=mix(alb,vec3(.86,.89,.94),vW.x*mix(.42,.12,fk));
+      vec3 N=normalize(vec3(vX.y,0.,-vX.x)*n.x+vec3(0,1,0)*n.y+vec3(vX.x,0.,vX.y)*n.z);float fk=max(vW.w,0.),so=step(vW.w,-.5);alb*=1.-.22*fk;alb=mix(alb,vec3(.86,.89,.94),vW.x*mix(.42,.12,fk));alb=thaw(alb,mix(vec3(.060,.085,.045),vec3(.13,.10,.08),so));
       /* the light falls on the round tree and not on the flat picture that stands in its middle */float sh=d<200.?sunShadow(vP+N*vR.x,N*1.5):texture2D(tTS,guv(vP.xz)).r;vec3 c=lit(alb,N,vP,sh,mix(.4,.12,so),mix(.62+.38*(vW.y+.5),.85,so));vec3 vv=normalize(vP-uCam);c+=uSunCol*sh*alb*pow(max(dot(vv,uSunDir),0.),6.)*.3*(1.-so);gl_FragColor=vec4(fog(c,vP),a);}`;
     const bu={tAlb:{value:this.rtA.texture},tNor:{value:this.rtN.texture},uFade:this.uFade,uFar:{value:opt.far},uDim:{value:this.models.map(m=>new THREE.Vector4(m.w,m.h,.22,1))},uLight:{value:0},uLVP:this.lightVP};
     this.bm=mat({vertexShader:BV,fragmentShader:BF,uniforms:bu,alphaToCoverage:true,side:THREE.DoubleSide});

@@ -3,6 +3,8 @@
 // never thrown away. It is put aside under <key>_old, looked at again at every start, and joined to the present progress as soon as a
 // version of the game can read it (tools/check_saves.py tries the saves of all earlier versions before a new one goes out).
 export const num=Number.isFinite,obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),strs=a=>Array.isArray(a)&&a.every(k=>typeof k==='string'),/* a list of numbers by name; single entries that are no numbers are left out */sums=o=>obj(o)?Object.fromEntries(Object.entries(o).filter(([,v])=>num(v))):undefined;
+// stars and times of the special descents (moments.js)
+export const momentsOk=q=>obj(q)&&Object.values(q).every(d=>obj(d)&&num(d.n)&&num(d.t));
 // Runs that got another name or were replaced: 'resort|old name':'resort|new name'. Records, marks, stamps, ghosts and the days of the daily run follow.
 // The same pairs as in tools/plain_names.py; the old names are needed to find old records and are never shown
 export const MOVED={

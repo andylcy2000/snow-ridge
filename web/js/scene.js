@@ -8,11 +8,11 @@ import {Cine,room} from './cine.js';
 import {prop,surf,cloth,books,plain,box,soft,cyl,shell,view,canvas,skyView,curtain,skis,board,badge,helmet,wrap} from './sets.js';
 import {catGeo} from './vehgeo.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},D='data/sets/';
-const WHO={gp:Tr('爺爺'),dad:Tr('爸爸'),coach:Tr('教練'),boss:Tr('老闆'),scout:Tr('球探'),kid:Tr('學員'),love:Tr('另一半'),news:Tr('新聞主播'),tycoon:Tr('投資人'),gov:Tr('政府來信'),grandkid:Tr('孫子'),star:Tr('網美')};
+const WHO={gp:Tr('爺爺'),dad:Tr('爸爸'),coach:Tr('教練'),boss:Tr('老闆'),scout:Tr('球探'),kid:Tr('學員'),love:Tr('另一半'),news:Tr('新聞主播'),tycoon:Tr('投資人'),gov:Tr('政府來信'),grandkid:Tr('孫子'),star:Tr('網美'),rival:Tr('對手'),child:Tr('孩子')};
 
 const HAVE=new Set('kidm_in kidf_in kidm_out kidf_out teenm_out teenf_out adm_in adf_in adm_out adf_out midm_out midf_out oldm_in oldf_in oldm_out oldf_out'.split(' '));
 export function meId(o,where){const a=o.age,k=a<13?'kid':a<19?'teen':a<42?'ad':a<58?'mid':'old',g=o.g==='f'?'f':'m';for(const q of[`${k}${g}_${where}`,`${k}${g}_out`,`ad${g}_${where}`])if(HAVE.has(q))return q;}
-const CAST={gp:'gp_in',dad:'dad_in',coach:'coach_out',boss:'boss_out',scout:'scout_out',kid:'stud_out',tycoon:'tycoon_in',grandkid:'gkid_in'};
+const CAST={gp:'gp_in',dad:'dad_in',coach:'coach_out',boss:'boss_out',scout:'scout_out',kid:'stud_out',child:'stud_out',rival:'scout_out',tycoon:'tycoon_in',grandkid:'gkid_in'};
 const sun=(c,i,p,t,e=4,sm=2048)=>{const L=new THREE.DirectionalLight(c,i);L.position.set(...p);L.target.position.set(...t);L.castShadow=true;L.shadow.mapSize.set(sm,sm);L.shadow.bias=-.0003;L.shadow.normalBias=.012;L.shadow.radius=3.5;Object.assign(L.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:.1,far:30});const g=new THREE.Group();g.add(L,L.target);return g;};
 const lamp=(c,i,p,d=7,sh=false)=>{const L=new THREE.PointLight(c,i,d,2);L.position.set(...p);if(sh){L.castShadow=true;L.shadow.mapSize.set(1024,1024);L.shadow.bias=-.002;L.shadow.normalBias=.03;L.shadow.radius=4;}return L;};
 const shot=(p,l,fov=30,q={})=>({p:V(...p),l:V(...l),fov,...q});

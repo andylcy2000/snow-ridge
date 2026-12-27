@@ -50,6 +50,7 @@ void main(){
   a=mix(a,vec3(.84,.88,.93),smoothstep(.55,.75,smoothstep(.55,-.15,hg)*.85+(texture2D(tNoise,p*vec2(.5,.8)+sd).g-.42)*1.3)*.9);
   // the wind blows from the north-west and leaves snow on the walls it meets: much while it snows, some rime afterwards
   float wv=max(dot(N,vec3(-.80,0.,-.60)),0.)*(.34+.66*uSnowing);if(wv>.05)a=mix(a,vec3(.84,.88,.93),smoothstep(.0,.30,wv*.66+(n0-.5)*.55+(streak-.5)*.65+(grain-.5)*.35-.34)*.88);
+  if(N.y>.35)a=thaw(a,vec3(.15,.105,.085));
   N=normalize(N-T*g.x-vec3(0.,1.,0.)*g.y);
   float sh=sunShadow(vP,N);
   // ---- openings --------------------------------------------------------------------------------------------
@@ -77,7 +78,7 @@ void main(){
         vec3 ro=vec3(r.x,r.y+ce.y,0.),rd=vec3(-sl,1.);vec3 hb=vec3(cw*.5-.05,fh,3.2+1.6*hid);vec2 tx=vec2((sign(rd.x)*hb.x-ro.x)/(abs(rd.x)<1e-4?1e-4:rd.x),((rd.y>0.?hb.y-.35:0.)-ro.y)/(abs(rd.y)<1e-4?1e-4:rd.y));float tz=hb.z,tm=clamp(min(tx.x,tx.y),.02,tz);vec3 hpnt=ro+rd*tm;
         vec3 wc=mix(vec3(.62,.55,.44),vec3(.58,.60,.60),h1(hid*7.));vec3 rm=tm==tx.y?(rd.y>0.?vec3(.66):vec3(.30,.19,.11)*(.8+.4*step(.5,fract(hpnt.x*3.)))):wc;if(tm==tz){vec2 b=hpnt.xy;float f1=box2(b-vec2(cw*.12*(hid-.5)*4.,.55),vec2(.75,.55)),f2=box2(b-vec2(-.35,1.65),vec2(.32,.24));rm=mix(rm,vec3(.20,.13,.09),step(f1,0.));rm=mix(rm,mix(vec3(.35,.12,.08),vec3(.10,.22,.30),h1(hid*3.)),step(f2,0.));}
         float fall=exp(-hpnt.z*.42);vec3 day=(uHor*.55+uZen*.3+uSunCol*.16)*(.10+.42*fall);
-        float lum=max(uLit,.10)*on;vec3 room=rm*(day+lampc*lum*(1.9-.22*hpnt.z)+lampc*uNight*.03);room+=lampc*lum*1.8*smoothstep(.34,.0,length(hpnt-vec3(0.,fh-.5,hb.z*.55)))*step(.01,uLit);
+        float lum=max(uLit,.10*(1.-uNight))*on;vec3 room=rm*(day+lampc*lum*(1.9-.22*hpnt.z)+lampc*uNight*.03*step(.01,uLit));room+=lampc*lum*1.8*smoothstep(.34,.0,length(hpnt-vec3(0.,fh-.5,hb.z*.55)))*step(.01,uLit);
         float cu=.12+.55*hid*hid,cx=abs(ro.x-sl.x*.06),bl=step(.80,h1(hid*13.));if(!door){float fo=.78+.22*sin((ro.x-sl.x*.06)*46.+3.*sin(ro.y*1.2));vec3 cc=mix(vec3(.74,.71,.64),mix(vec3(.55,.42,.30),vec3(.42,.48,.52),h1(sd*3.)),.45*h1(sd+21.))*fo;vec3 cl=cc*(day*1.5+uSunCol*.10*sh+lampc*lum*.75);room=mix(room,cl,max(smoothstep(hf.x*(1.-cu)-px,hf.x*(1.-cu)+px,cx),bl*smoothstep(-.1-px,-.1+px,ro.y-ce.y+hf.y*(hid*1.6-.6))));}
         // the pane: each one sits at a slightly different angle, so reflections break from window to window
         float w1=texture2D(tNoise,r*.10+hp).r-.5,w2=texture2D(tNoise,r*.10+hp+.37).r-.5;vec3 gn=normalize(fN+T*((hp-.5)*.045+w1*.05)+vec3(0.,(h1(hp*9.)-.5)*.035+w2*.045,0.));vec3 R=reflect(-V,gn);if(dot(R,fN)<0.)R=reflect(R,fN);float cs=max(dot(gn,V),0.),F=.19+.81*pow(clamp(1.-cs,0.,1.),3.6);

@@ -56,7 +56,7 @@ ${SKIS}${RELIEF}
 #ifdef PARK
 varying vec2 vSl;varying float vPt;
 #endif
-varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1,tDet; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec3 uMarb;uniform vec4 uWood;
+varying vec3 vP; varying float vD; uniform sampler2D tCover,tTrk0,tTrk1,tDet; uniform vec4 uHole,uTrk0,uTrk1; uniform float uForestEl,uSnowEl,uGeo,uSnowC,uCliff,uLava,uCtr;uniform vec4 uGap[6];uniform vec3 uMarb;uniform vec4 uWood;
 float rg(float g){return 1.-min(1.,abs(g-.5)*4.6);}
 // ribs and gullies: noise stretched down the fall line on each vertical face
 float ribs(float u,float y,float o,vec2 a,vec2 b){vec2 q=vec2(u,y*.30);a.y*=.30;b.y*=.30;return rg(textureGrad(tNoise,q/1900.+o,a/1900.,b/1900.).g)*.44+rg(textureGrad(tNoise,q/640.+o*2.,a/640.,b/640.).g)*.33+rg(textureGrad(tNoise,q/210.-o,a/210.,b/210.).g)*.23;}
@@ -129,7 +129,10 @@ void main(){
   float bare=0.;
   #if defined(CORE)&&!defined(GEO)
   // below the snow line the valley is brown grass
-  if(uSnowC>0.){float gn=TG(p/47.,47.).g*.6+TG(p/11.,11.).g*.4,ns=1.-smoothstep(uSnowC-130.,uSnowC+130.,vP.y+nA.r*200.-100.);alb=mix(alb,mix(vec3(.13,.115,.07),vec3(.07,.10,.045),smoothstep(.35,.62,gn))*(.7+.6*nB.g),ns*(1.-road*.7)*(1.-wat));spark*=1.-ns;}
+  if(uSnowC>0.){float gn=TG(p/47.,47.).g*.6+TG(p/11.,11.).g*.4,ns=1.-smoothstep(uSnowC-130.,uSnowC+130.,vP.y+nA.r*200.-100.);
+  // a winter without snow: only what was made for the runs is left, and it has holes
+  if(uThaw>.5){float k=smoothstep(10.4,11.4,sd+(TG(p/13.,13.).g-.5)*2.6+(nB.g-.5)*.8);for(int i=0;i<6;i++){vec2 q=p-uGap[i].xy;k*=max(smoothstep(.90,1.06,abs(dot(q,uGap[i].zw))+(nB.r-.5)*.22),step(1600.,dot(q,q)));}ns*=1.-k;}
+  alb=mix(alb,mix(vec3(.13,.115,.07),vec3(.07,.10,.045),smoothstep(.35,.62,gn))*(.7+.6*nB.g),ns*(1.-road*.7)*(1.-wat));spark*=1.-ns;}
   #endif
   #ifdef GEO
   {float gn=texture2D(tNoise,p/47.).g*.6+texture2D(tNoise,p/11.).g*.4;

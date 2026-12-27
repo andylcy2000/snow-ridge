@@ -66,7 +66,17 @@ Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecomm
 CC0:https://creativecommons.org/publicdomain/zero/1.0/
 都經過修改。頭髮、臉部細節、雪具與房間是為本遊戲另外製作的。故事中的人物都是虛構的。
 
-十一、其他來源
+十一、音效(web/data/sound.mp3)
+錄音來自 BigSoundBank.com,作者 Joseph Sardin,CC0 1.0(公有領域貢獻),https://bigsoundbank.com/
+經過剪接、調整音量與循環處理。哨音等少數聲音由程式合成。
+
+十二、故事中未來事件的依據(只引用事實,沒有使用其圖文)
+2028 年 7 月 22 日日全蝕的路徑與時刻:Eclipse Predictions by Fred Espenak, NASA's GSFC,https://eclipse.gsfc.nasa.gov/
+2029 年 4 月 13 日小行星阿波菲斯接近地球:ESA,https://www.esa.int/Space_Safety/Planetary_Defence/Apophis
+2050 年的零度線高度(推估):瑞士 SLF 雪與雪崩研究所,https://www.slf.ch/en/news/climate-change-and-winter-sports/
+2050 年的阿爾卑斯山冰河體積(推估):Zekollari, Huss, Farinotti 2019, The Cryosphere
+
+十三、其他來源
 日本地形與林相:地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,https://maps.gsi.go.jp/development/ichiran.html)
 策馬特、韋爾比耶、溫根・格林德瓦、阿沃里亞(瑞士側)地形:© swisstopo (Federal Office of Topography swisstopo), swissALTI3D
 傑克遜霍爾、帕利塞茲太浩、韋爾、亞斯本雪堆山、阿爾塔・雪鳥、大天空地形:U.S. Geological Survey, 3DEP

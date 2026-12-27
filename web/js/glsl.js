@@ -8,14 +8,16 @@ export const U={
   uHalf:{value:new THREE.Vector2()},uGrid:{value:new THREE.Vector2()},uCell:f(5),
   tSM0:f(null),tSM1:f(null),tSMF:f(null),uSVP0:{value:new THREE.Matrix4()},uSVP1:{value:new THREE.Matrix4()},uSMOn:f(1),uMe:v3(0,-1e4,0),uMeR:f(1),tGrm:f(null),tRub:f(null),uFine:f(0),uFoc:v3(0,0,1.5),uSkA:{value:[0,1].map(()=>new THREE.Vector4())},uSkB:{value:[0,1].map(()=>new THREE.Vector4(0,1,0,0))},uSkC:{value:[0,1].map(()=>new THREE.Vector3())},uGrm:{value:new THREE.Vector4(0,0,1,0)},
   tTrk0:f(null),tTrk1:f(null),uTrk0:{value:new THREE.Vector4(0,0,1,1)},uTrk1:{value:new THREE.Vector4(0,0,1,1)},
-  uWear:f(0),uCord:f(.45),uPow:f(0),uGeo:f(0),uWood:{value:new THREE.Vector4(.3,1,0,0)},uSnowC:f(-1e4),uLava:f(0),uCtr:f(0),uCliff:f(0),uMarb:{value:new THREE.Vector3(1e9,2e9,0)},
+  uWear:f(0),uCord:f(.45),uPow:f(0),uGeo:f(0),uWood:{value:new THREE.Vector4(.3,1,0,0)},uSnowC:f(-1e4),uThaw:f(0),uGap:{value:Array.from({length:6},()=>new THREE.Vector4(1e6,1e6,1,0))},uLava:f(0),uCtr:f(0),uCliff:f(0),uMarb:{value:new THREE.Vector3(1e9,2e9,0)},
   uPk:{value:new THREE.Vector4()},uPkL:v3(),
   tFx:f(null),uFxN:f(0),uFxS:v3(1,1,4),uFx:{value:[0,1,2].map(()=>new THREE.Vector4())},uFxL:{value:[0,1,2].map(()=>new THREE.Vector4())},
   uLamp:{value:Array.from({length:8},()=>new THREE.Vector4(0,-1e4,0,0))},
 };
 export const COMMON=/*glsl*/`
 precision highp float; precision highp sampler2D;
-uniform float uTime,uFogD,uFogBase,uFogH,uOver,uNight,uLit,uMist,uMistB,uMistH,uSnowing,uStorm,uFlat,uCell,uSMOn;uniform vec3 uGust;
+uniform float uThaw,uTime,uFogD,uFogBase,uFogH,uOver,uNight,uLit,uMist,uMistB,uMistH,uSnowing,uStorm,uFlat,uCell,uSMOn;uniform vec3 uGust;
+// a winter without snow: what is white on trees and roofs turns to needles, bark and tiles
+vec3 thaw(vec3 a,vec3 to){if(uThaw>.5)a=mix(a,to*(.55+.6*a.g),smoothstep(.10,.34,min(a.r,min(a.g,a.b))));return a;}
 uniform float uMeR;uniform vec3 uMe,uCam,uSunDir,uSunCol,uZen,uHor,uGlow,uBounce,uAmb; uniform vec2 uHalf,uGrid;
 uniform sampler2D tNoise,tHeight,tSlope,tSd,tLat,tMic,tM1,tM2;
 vec3 skyBase(vec3 d){

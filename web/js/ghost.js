@@ -31,7 +31,11 @@ export class Ghost{
     if(!R.p)d[0]=d[1]=d[2]=0;d.forEach((v,i)=>b.setInt16(i*2,v,true));R.p=o.map((v,i)=>v+d[i]);b.setInt16(6,Math.round(wrap(ph.yaw)*1e4),true);b.setInt8(8,i8(ph.edge*80));b.setInt8(9,i8(ph.slip*80));b.setUint8(10,cl(ph.tuck,0,1)*255);b.setUint8(11,cl(ph.brk,0,1)*255);b.setInt8(12,i8(ph.flip*10));b.setUint8(13,(ph.grounded?1:0)|(ph.crash>0?2:0)|(ph.side<0?4:0)|(ph.grab>.5?8:0)|(ph.gait&7)<<4);b.setUint16(14,cl(Math.round(s*4),0,65535),true);b.setUint8(16,(ph.gP%1+1)%1*255);b.setUint8(17,cl(ph.gV*8,0,255));
     R.D.push(b);R.n++;if(R.n>HZ*3599)this.rec=null;}
   // the run is over in t seconds: keep it when it is the fastest one on record
-  async keep(t){const R=this.rec;this.rec=null;if(!R||R.D.length<3||this.old&&t>=this.old)return false;const L=R.D,d=new Uint8Array(L.length*B);L.forEach((b,i)=>d.set(new Uint8Array(b.buffer),i*B));try{await store.put(this.k,{v:2,t,L:R.L,at:Date.now(),x:R.x0[0],y:R.x0[1],z:R.x0[2],d});return true;}catch{return false;}}
+  async keep(g){this.rec=null;if(!g||this.old&&g.t>=this.old)return false;try{await store.put(this.k,g);return true;}catch{return false;}}
+  // the track of the run that has just ended, the best one or not
+  take(t){const R=this.rec;if(!R||R.D.length<3)return null;const L=R.D,d=new Uint8Array(L.length*B);L.forEach((b,i)=>d.set(new Uint8Array(b.buffer),i*B));return {v:2,t,L:R.L,at:Date.now(),x:R.x0[0],y:R.x0[1],z:R.x0[2],d};}
+  // somebody else's run in place of the own best one
+  rival(g){this.tr=new Track(g);this.gear=this.rec?.gear||this.gear;}
   body(){if(this.r&&this.r.gear===this.gear)return this.r;if(!this.r){const r=this.r=new Rider(this.gear,1,2),A=this.u={value:0},V={value:new THREE.Vector3(...[1.,.35,1.])};
       // violet and see-through, denser at the outline
       const soft=m=>{m.fragmentShader=m.fragmentShader.replace(/void main\(\)\{/,'uniform float uGA;uniform vec3 uGC;void main(){').replaceAll('gl_FragColor=vec4(fog(c,vP),1.);','float gr=pow(1.-abs(dot(normalize(vN),normalize(uCam-vP))),1.5);gl_FragColor=vec4(fog(vec3(.50,.01,.62)*(.22+min(dot(c,vec3(.3,.5,.2)),1.)*.9)+uGC*gr*.7,vP),uGA*(.80+.20*gr)*smoothstep(1.6,5.,length(uCam-vP)));');m.uniforms.uGA=A;m.uniforms.uGC=V;m.transparent=true;m.depthWrite=true;m.needsUpdate=true;};soft(r.bm);soft(r.mat);this.E.near.add(r.root);}else this.r.build(this.gear,1);return this.r;}

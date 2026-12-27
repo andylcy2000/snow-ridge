@@ -55,6 +55,10 @@ Figures were measured in the game itself, on a dedicated graphics card and on in
 - **Ride with weight.** Edges bite, skis skid, speed builds with the slope. Carve, brake, jump, spin and flip on skis or a snowboard.
 - **Explore 45 resorts.** From Happo-One to Whistler, Chamonix, Gulmarg and Treble Cone. Start with three and unlock the rest by skiing.
 - **Live a story.** A child born in Taiwan in 1990, a grandfather's old newspaper, and a ski area that no longer exists. Race, teach, rescue, and grow old with the snow.
+- **Survive the mountain.** Outrun an avalanche, find your way home through a blizzard, ski by headlamp in a blackout, jump crevasses. Fourteen of these moments are woven into the story, from its first years to its last.
+- **Meet the real future.** Stand under the total solar eclipse of 22 July 2028 and watch the asteroid Apophis pass on 13 April 2029, both on their computed dates. A green winter and a shrinking glacier follow research estimates.
+- **Expect the unexpected.** In Explore mode a stranger may challenge you halfway down, a squall may hide the slope, or a board may shoot past without its rider.
+- **Send a challenge.** One link holds your whole run. A friend opens it and races your ghost, with no account and nothing stored on a server.
 - **Race a friend.** Two players, one mountain, from A to B by any way you like. Meet at random or with an invite code, collect points and level up.
 - **Compete.** Gate racing against an opponent, ski jumping, moguls, big air and a terrain park.
 - **Drive.** A snow groomer and a rescue snowmobile, both with full cockpits.
@@ -78,6 +82,7 @@ Playable in **English, 中文 and 日本語**.
 | <kbd>X</kbd> | Hold for contour lines |
 | <kbd>C</kbd> / drag | Change the camera / look around |
 | <kbd>V</kbd> / <kbd>B</kbd> | Snow groomer / rescue snowmobile |
+| <kbd>Z</kbd> | Hold to look behind you |
 | <kbd>M</kbd> / <kbd>O</kbd> | Map / photo mode |
 | <kbd>Esc</kbd> | Pause, all controls, settings |
 
@@ -115,6 +120,6 @@ Give this repository a ⭐ so that more people find it. Snow Ridge is free. If y
 
 © 2026 The author of Snow Ridge. **All rights reserved.** You are welcome to play it, share the link and post pictures and videos. The source is here to read, not to copy, modify, re-host or sell. The full terms are in [`web/LICENSE.txt`](web/LICENSE.txt).
 
-Third-party data and software keep their own licences, among them © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), Three.js (MIT) and AMD FSR 1.0 (MIT). Every source is credited in [`web/data/LICENSE.txt`](web/data/LICENSE.txt).
+Third-party data and software keep their own licences, among them © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), Three.js (MIT) and AMD FSR 1.0 (MIT). Recorded sounds by Joseph Sardin, [BigSoundBank](https://bigsoundbank.com/) (CC0). Every source is credited in [`web/data/LICENSE.txt`](web/data/LICENSE.txt).
 
 This is an unofficial fan project, not endorsed by any resort or organisation named in it.

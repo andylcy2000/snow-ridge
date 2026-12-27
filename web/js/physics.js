@@ -54,7 +54,7 @@ export class Physics{
       this.frame();vf=dot(v,this.f);vr=dot(v,this.r);const F=this.f,R=this.r;
       const ga=[G*n[1]*n[0],G*(n[1]*n[1]-1),G*n[1]*n[2]];let af=dot(ga,F),ar=dot(ga,R);
       const hold=lerp(1,.35,this.brk);const vrT=-Math.sin(this.slip)*sp;let lat=-((vr-vrT)/dt+ar);const mx=aMax*hold;this.skid=ap(this.skid,Math.max(Math.abs(vr),Math.abs(vrT))+this.brk*sp*.8,10,dt);if(Math.abs(lat)>mx)lat=mx*Math.sign(lat);ar+=lat;
-      const mu=g.mu+.034*un+.012*mog+.02*road+.010*sn.fresh+.005*(sn.chop||0)+.014*sn.slush-.009*sn.ice-.007*ice+(sn.T<-14?.004:0),cd=lerp(g.cdStand,g.cdTuck,this.tuck);
+      const mu=g.mu+.30*(sn.mud||0)+.034*un+.012*mog+.02*road+.010*sn.fresh+.005*(sn.chop||0)+.014*sn.slush-.009*sn.ice-.007*ice+(sn.T<-14?.004:0),cd=lerp(g.cdStand,g.cdTuck,this.tuck);
       if(sp>.05){const wedge=this.brk*g.brake*(1-.26*sn.ice+.10*dep)*gn*(sp<1?sp:1),fr=(mu*(1+.5*(this.gl-1))+.28*this.balance(dt,{sp,stp,un,mog,sd,steer,e0,tgt,dem:v2*kap/(1+.13*fa)/(G*n[1]*this.load*(.44+gripS*.96))}))*gn+wedge+cd*sp*sp+dep*(.0015*sp*sp+.058*sp)+sink*(this.gait===1?.5:1.25)*Math.min(1,sp/1.5)+Math.min(3,Math.max(0,Math.abs(vr)-Math.abs(vrT))*.16)+g.scrub*gn*Math.sin(Math.abs(this.slip));const k=Math.min(1/dt,fr/sp);af-=vf*k;ar-=vr*k;if(pop>.02&&sp>4&&sp<23)af+=.35*pop*(1-this.brk);
         if(this.brk>.5&&sp<1.2){v[0]*=.94;v[1]*=.94;v[2]*=.94;}}
       else if(this.brk>.3||!i.tuck&&Math.abs(af)<(mu+.05)*gn){af=0;v[0]=v[1]=v[2]=0;}

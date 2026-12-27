@@ -17,7 +17,7 @@ void main(){vec3 N=normalize(vN),V=normalize(uCam-vP);if(dot(N,V)<0.)N=-N;float 
 float n1=texture2D(tNoise,q*1.7+vS).g,n2=texture2D(tNoise,q*7.3).g,cor=length(max(vec2(.16)-min(q,vS-q),0.))*1.1;float fr=smoothstep(.055,.0,e-cor*.35-(n1-.5)*.07)*(.35+.9*smoothstep(.35,.75,n2))*uFr;
 float s=0.;for(int i=0;i<3;i++){float a=1.1+float(i)*.83;vec2 r=mat2(cos(a),-sin(a),sin(a),cos(a))*q;float t=texture2D(tNoise,vec2(r.x*.35,r.y*9.+float(i)*.37)).g;s+=smoothstep(.735,.765,t)*smoothstep(.5,.62,texture2D(tNoise,r*.9+float(i)).g);}
 float sun=pow(max(dot(-V,uSunDir),0.),6.),smear=smoothstep(.55,.8,texture2D(tNoise,q*.9+.21).g);vec3 li=uHor*.55+uZen*.3+uSunCol*sun*.9;
-float a=clamp(fr*.72+s*.10*(.25+sun*2.)+smear*(.012+.10*sun),0.,.9);vec3 c=li*a+calm(envMap(R),1.)*F*.55*(1.-uNight*.6)+vec3(1.,.82,.55)*uNight*F*.10;gl_FragColor=vec4(c,a+F*.35);}`,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
+float a=clamp(fr*.72+s*.10*(.25+sun*2.)+smear*(.012+.10*sun),0.,.9);vec3 c=li*a+calm(envMap(R),1.)*F*.55*(1.-uNight*.6)+vec3(1.,.82,.55)*uNight*min(uLit,1.)*F*.10;gl_FragColor=vec4(c,a+F*.35);}`,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor});
 class In extends CB{
   constructor(){super();this.g=[];this.f=[];}
   // flat pane, corners in order; w,h in metres

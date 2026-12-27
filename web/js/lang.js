@@ -1508,9 +1508,431 @@ W 加速追上雪板,靠近後按 F 抓住。離人群不遠時按 E 吹哨,叫�
 開放中 ¦ Open ¦ 営業中
 風速 4 m/s  能見度 良好 ¦ Wind 4 m/s  Visibility good ¦ 風速 4 m/s  視界 良好
 出口 ¦ Exit ¦ 出口
+難忘時刻 ¦ Moments to remember ¦ 忘れられない滑走
+雪崩、暴風雪、七人齊發 ¦ An avalanche, a storm, seven at once ¦ 雪崩、吹雪、7 人同時スタート
+。已得 {0} / 9 顆星 ¦ . {0} / 9 stars ¦ 。獲得した星 {0} / 9
+三場只有這座山會給你的滑行。雪場不用先解鎖。 ¦ Three descents only the mountain can give you. No resort has to be unlocked first. ¦ 山だけが見せてくれる 3 つの滑走。スキー場の解放は不要です。
+逃離雪崩 ¦ Outrun the avalanche ¦ 雪崩から逃げろ
+海拔 3,800 公尺的大雪坡在你身後崩落。趕在它前面滑到谷底 ¦ A great snow slope at 3,800 m breaks loose behind you. Reach the valley before it does ¦ 標高 3,800 m の大斜面が背後で崩れ落ちる。追いつかれる前に谷底へ
+滑到谷底 ¦ Reach the valley ¦ 谷底まで滑り切る
+一次都沒被埋住 ¦ Never get buried ¦ 一度も埋まらない
+而且沒有摔倒 ¦ And without a fall ¦ さらに転倒なし
+暴風雪歸途 ¦ The way home in the storm ¦ 吹雪の帰り道
+平安下山 ¦ Get down safely ¦ 無事に下山する
+體溫剩 35% 以上 ¦ With 35% warmth or more left ¦ 体温 35% 以上で下山
+體溫剩 60% 以上,而且沒有摔倒 ¦ With 60% or more, and without a fall ¦ 体温 60% 以上、さらに転倒なし
+七人齊發 ¦ Seven at once ¦ 7 人同時スタート
+所有人同時從山頂出發,沒有旗門,路線自己選 ¦ Everybody starts at the top together. No gates: choose your own line ¦ 全員が山頂から同時に出発。旗門はなく、ラインは自由
+前五名 ¦ Top five ¦ 5 位以内
+前三名 ¦ Top three ¦ 3 位以内
+第一名 ¦ First place ¦ 1 位
+昨夜的新雪還沒站穩。滑下去,留意背後 ¦ Last night's snow has not settled. Ski down and mind your back ¦ 昨夜の新雪はまだ不安定。背後に気をつけて滑ろう
+雪崩! ¦ Avalanche! ¦ 雪崩だ!
+往下衝,不要停。按住 Z 回頭看 ¦ Straight down, don't stop. Hold Z to look back ¦ 止まらず真っすぐ下へ。Z を押している間、後ろが見える
+被雪埋住了 ¦ Buried in the snow ¦ 雪に埋まった
+提示 ¦ Hint ¦ ヒント
+雪崩會配合坡度加速。直線衝刺時按住 W,跌倒後盡快起身 ¦ The steeper the slope, the faster it comes. Hold W on the straights and get up quickly after a fall ¦ 斜面が急なほど雪崩は速い。直滑降では W を押し続け、転んだらすぐ立ち上がろう
+被雪崩追上了 ¦ The avalanche caught you ¦ 雪崩に追いつかれた
+留意背後的聲音 ¦ Listen for what is behind you ¦ 背後の音に注意
+雪崩在後方 {0} m ¦ Avalanche {0} m behind ¦ 雪崩は {0} m 後方
+最近的時候 ¦ Closest ¦ 最接近
+被埋住 ¦ Buried ¦ 埋没
+看不見下面了。從一盞火光滑到下一盞 ¦ You can't see the way down. Ski from one torch to the next ¦ 下が見えない。灯りから次の灯りへ
+太冷了,巡邏隊把你接了回來 ¦ Too cold: the ski patrol brought you back ¦ 冷えすぎた。パトロールが連れ戻してくれた
+火光在風雪中只看得到一百多公尺。跟著距離變化修正方向 ¦ In this storm a torch shows from little more than 100 m. Watch the distance and correct your line ¦ 吹雪の中では灯りは百メートル余りしか届かない。距離の変化を見て方向を直そう
+第 {0} 盞 ¦ Torch {0} ¦ {0} つ目の灯り
+暖和一點了 ¦ A little warmer ¦ 少し暖まった
+錯過了一盞 ¦ You missed one ¦ 灯りを一つ逃した
+繼續往下找 ¦ Look for the next one below ¦ さらに下を探そう
+快到了,沿著雪道滑到底 ¦ Almost there: follow the run to the end ¦ あと少し。コースに沿って下まで
+體溫 {0}% ¦ Warmth {0}% ¦ 体温 {0}%
+,火光 {0} / {1} 約 {2} m ¦ , torch {0} / {1} about {2} m away ¦ 、灯り {0} / {1} まで約 {2} m
+(越來越遠) ¦ (getting further) ¦ (離れている)
+火光 ¦ Torch ¦ 灯り
+剩下的體溫 ¦ Warmth left ¦ 残りの体温
+找到的火光 ¦ Torches found ¦ 見つけた灯り
+七個人,一個終點。你一動,所有人就出發 ¦ Seven skiers, one finish. Everybody starts when you move ¦ 7 人、ゴールは一つ。あなたが動けば全員がスタート
+第 {0} 名 / 7 ¦ Place {0} / 7 ¦ {0} 位 / 7
+,前面的人 {0} m ¦ , next one {0} m ahead ¦ 、前の人まで {0} m
+先前最佳 ¦ Best before ¦ これまでのベスト
+下一顆星:{0} ¦ Next star: {0} ¦ 次の星:{0}
+其他時刻 ¦ Other moments ¦ ほかの滑走
+W 加速往下衝,按住 Z 回頭看 ¦ W to race down, hold Z to look back ¦ W で加速、Z を押している間は後ろを見る
+看距離變化找火光,靠近就能取暖 ¦ Find the torches by the distance; come close to get warm ¦ 距離の変化で灯りを探し、近づいて暖まる
+一夜大雪之後,巡邏隊需要人在開放前滑過雪道確認狀況。上面的新雪隨時可能滑落 ¦ After a night of heavy snow, the patrol needs someone to check the run before opening. The new snow above may come down at any moment ¦ 一晩の大雪のあと、オープン前にコースの状況を確かめる人が必要だ。上の新雪はいつ崩れてもおかしくない
+按住回頭看 ¦ Hold to look back ¦ 押している間、後ろを見る
+連段中斷 ¦ Chain lost ¦ 連続技が途切れた
+貼樹而過 ¦ Tree shave ¦ 木をかすめた
+滑行評價 75 分以上 ¦ Style marks of 75 or more ¦ 滑走評価 75 点以上
+{0} 以內滑完 ¦ Finish within {0} ¦ {0} 以内に滑り切る
+時速衝到 {0} km/h,不能摔倒 ¦ Reach {0} km/h without a fall ¦ 転ばずに時速 {0} km を出す
+鑽進雪道外的樹林,滑滿 100 m ¦ Ski 100 m through the trees beside the run ¦ コース脇の林の中を 100 m 滑る
+一次飛越 {0} m ¦ Fly {0} m in one jump ¦ 1 回のジャンプで {0} m 飛ぶ
+連段拿到 {0} 分 ¦ Score {0} in one chain ¦ 連続技で {0} 点を取る
+達成一顆星 ¦ A star! ¦ 星を獲得
+最佳連段 ¦ Best chain ¦ 最高の連続技
+按住 W 出發 ¦ Hold W to set off ¦ W を長押しして出発
+走吧 ¦ Off we go ¦ さあ行こう
+按 A 或 D 轉彎,在雪怪之間左右穿梭 ¦ Press A or D to turn. Weave between the snow monsters ¦ A か D でターン。樹氷の間を縫って滑ろう
+就是這樣 ¦ That's it ¦ その調子
+太快了就按住 S 煞車 ¦ Too fast? Hold S to brake ¦ 速すぎたら S を長押しでブレーキ
+隨時都停得下來 ¦ You can stop whenever you like ¦ いつでも止まれる
+按住 W 再轉彎就是刻滑,板子切進雪裡,幾乎不掉速 ¦ Hold W while turning to carve: the edge bites and you hardly lose speed ¦ W を押したままターンするとカービング。エッジが雪に食い込み、ほとんど減速しない
+漂亮的弧線 ¦ A clean arc ¦ きれいな弧だ
+按住空白鍵蓄力,放開就起跳 ¦ Hold Space to load up, let go to jump ¦ スペースキーを長押しでためて、離すとジャンプ
+在空中按 A 或 D 還能轉體 ¦ In the air, A or D spins you ¦ 空中で A か D を押すと回転できる
+按住 Z 回頭,看看你滑過的地方 ¦ Hold Z to look back at where you came from ¦ Z を長押しで振り返り、滑ってきた斜面を見る
+剩下的雪道都是你的 ¦ The rest of the run is yours ¦ 残りのコースは君のもの
+藏王,清晨 ¦ Zao, early morning ¦ 蔵王、早朝
+三公里長的緩坡,兩旁是結滿冰雪的「樹冰」 ¦ Three gentle kilometres between trees buried in ice, the "snow monsters" ¦ 両側に樹氷が並ぶ 3 km のゆるやかな斜面
+跌倒很正常,幾秒後會自己站起來。坡愈陡就要滑得愈慢 ¦ Falling is normal. You get up by yourself in a few seconds. The steeper it is, the slower you should go ¦ 転ぶのは普通のこと。数秒で自動的に起き上がる。急な所ほどゆっくり滑ろう
+你的第一趟 ¦ Your first run ¦ はじめての 1 本
+清晨的藏王,滿山都是結滿冰雪的樹。一條三公里長的緩坡,邊滑邊學,大約四分鐘。 ¦ Zao at sunrise, a whole mountain of trees buried in ice. Three gentle kilometres, learning as you go. About four minutes. ¦ 朝の蔵王。山いっぱいの樹氷。3 km のゆるい斜面を滑りながら覚える、約 4 分。
+想一步一步練習 ¦ Practise step by step ¦ 一つずつ練習したい
+我會滑,直接看世界地圖 ¦ I know how, show me the world map ¦ 滑れるので世界地図へ
+第一趟完成 ¦ First run done ¦ はじめての 1 本、完走
+圖鑑蓋下了第一個印章,藏王也為你打開了。 ¦ Your first stamp is in the album, and Zao is now open to you. ¦ 図鑑に最初のスタンプが押され、蔵王が開放された。
+接下來:滑完雪道會解鎖更多雪場。按 M 看地圖,滑到纜車旁按 F 搭乘。 ¦ Next: finishing runs opens more resorts. Press M for the map, and F beside a lift to ride it. ¦ 次は:コースを滑り切ると新しいスキー場が開く。M で地図、リフトのそばで F を押すと乗れる。
+看看難忘時刻 ¦ See the unforgettable moments ¦ 忘れられない瞬間を見る
+跳過,打開世界地圖 ¦ Skip to the world map ¦ とばして世界地図へ
+第一次來?從藏王的清晨開始,邊滑邊學 ¦ New here? Start with sunrise at Zao and learn as you ski ¦ はじめて?朝の蔵王から、滑りながら覚えよう
+風雪裡看不清地圖,跟著火光走 ¦ You can't read a map in this storm. Follow the lights ¦ 吹雪で地図は読めない。灯りをたどろう
+傍晚的暴風雪,能見度只剩一百多公尺,也沒有地圖。沿著火光下山,別讓身體冷透 ¦ A storm at dusk: you see little more than a hundred metres, and there is no map. Follow the lights down before the cold gets you ¦ 夕暮れの吹雪。見えるのは百メートルあまり、地図もない。灯りをたどり、体が冷え切る前に下山しよう
+,前方 {0} m,寬 {1} m ¦ , {0} m ahead, {1} m wide ¦ 、{0} m 先、幅 {1} m
+,有人在喊,約 {0} m ¦ , someone is calling, about {0} m away ¦ 、呼ぶ声、約 {0} m
+,被撞 {0} 次 ¦ , hit {0} times ¦ 、衝突 {0} 回
+W 往前,A D 轉彎,S 煞車 ¦ W to go, A D to turn, S to brake ¦ W で前進、A D でターン、S でブレーキ
+{0} 塊 ¦ {0} lumps ¦ {0} 個
+一夜下了七十公分。繩子外面的雪還沒站穩,誰都不准過去。 ¦ Seventy centimetres in one night. The snow beyond the rope has not settled. Nobody goes past it. ¦ 一晩で七十センチ積もった。ロープの外の雪はまだ落ち着いていない。誰も越えるな。
+一次都沒掉下去,也沒有摔倒 ¦ Never fall in, and no other falls ¦ 一度も落ちず、転倒もなし
+一次都沒被撞到,也沒有摔倒 ¦ Never get hit, and no falls ¦ 一度も当たらず、転倒もなし
+七個人同時出發,路線自己選,先到終點的贏 ¦ Seven start together and pick their own line. First to the finish wins ¦ 七人同時スタート。ラインは自由、先に着いた者の勝ち
+七個人同時從山頂出發 ¦ Raced six others from the summit, all at once ¦ 七人同時に山頂からスタートした
+下午兩點以後就要封閉。上面已經有東西在動了。 ¦ We close at two. Something up there is already moving. ¦ 二時には閉鎖する。上でもう何か動き始めている。
+今天太熱了。你聽,上面的雪開始鬆了。 ¦ Too warm today. Listen, the snow up there is coming loose. ¦ 今日は暖かすぎる。聞こえるか、上の雪がゆるみ始めた。
+今晚的最後一趟,三個同伴已經滑在前面 ¦ Last run of the night. Three friends are already ahead of you ¦ 今夜最後の一本。仲間三人はもう先を滑っている
+他們會等巡邏隊來接 ¦ They will wait for the patrol ¦ パトロールが迎えに行く
+他會跟在你後面 ¦ They will follow you down ¦ あなたの後ろについてくる
+你閉上眼睛,想像自己就在那片風雪裡。 ¦ You close your eyes and picture yourself in that storm. ¦ 目を閉じて、その吹雪の中にいる自分を思い浮かべた。
+停電之夜 ¦ Lights out ¦ 停電の夜
+停電了! ¦ The power is out! ¦ 停電だ!
+停電的夜裡,把同伴帶下山 ¦ Led friends down the mountain on the night the power failed ¦ 停電の夜、仲間を連れて山を下りた
+全山停電,只剩頭燈。把三個同伴帶下山,電池用完就看不見了 ¦ The whole mountain is dark and you have one headlamp. Lead three friends down before the battery dies ¦ 山全体が停電、頼りはヘッドランプだけ。電池が切れる前に仲間三人を連れて下りよう
+冰河又移動了。滑過去,把新裂開的地方一道道記下來 ¦ The glacier has moved again. Ski across it and record each new crack ¦ 氷河がまた動いた。滑りながら新しい割れ目を一つずつ記録しよう
+冰河在雪底下裂開了。看到藍色的縫,就跳過去 ¦ The glacier has split under the snow. When you see a blue gap, jump it ¦ 雪の下で氷河が割れている。青い裂け目が見えたら跳び越えよう
+冰河巡查 ¦ Glacier patrol ¦ 氷河の見回り
+冰河裂隙 ¦ Crevasses ¦ クレバス
+前面有裂隙! ¦ Crevasse ahead! ¦ 前方にクレバス!
+午後的雪又濕又重,上面開始有雪塊滾下來 ¦ The afternoon snow is wet and heavy, and lumps are starting to roll down ¦ 午後の雪は湿って重い。上から雪の塊が転がり始めた
+又停電了 ¦ Lights out again ¦ また停電
+合歡山,那一夜 ¦ Hehuanshan, that night ¦ 合歓山、あの夜
+同伴 ¦ Friend ¦ 仲間
+回到故事 ¦ Back to the story ¦ ストーリーに戻る
+回到故事或首頁後,下次會從這一段重新開始。 ¦ If you leave now, you will start this part again next time. ¦ ここで離れると、次回はこの場面の最初から始まります。
+在暴風雪中跟著火光下山 ¦ Followed the torches down through a blizzard ¦ 吹雪の中、火の明かりをたどって下りた
+在滾落的大雪塊之間滑下山 ¦ Skied down between great rolling lumps of snow ¦ 転がり落ちる雪塊の間を滑り下りた
+夜間滑雪再一趟就結束。三個人先下去了,你殿後。 ¦ One more run and night skiing is over. Three have gone ahead, you come last. ¦ ナイターはあと一本で終わりだ。三人は先に行った。君が最後尾だ。
+夜間滑雪的燈全滅了,還有三個人在雪道上。只有你帶著頭燈 ¦ Every light on the night run is out and three people are still on it. Only you have a headlamp ¦ ナイターの照明が全部消え、コースにまだ三人いる。ヘッドランプを持っているのはあなただけ
+大雪塊從後面滾下來。看畫面下方的箭頭,閃到旁邊 ¦ Great lumps of snow roll down from behind. Watch the arrows at the bottom of the screen and move aside ¦ 大きな雪塊が後ろから転がってくる。画面下の矢印を見て横によけよう
+就到這裡,故事繼續 ¦ Leave it here and go on ¦ ここまでにして先へ進む
+帶下山的同伴 ¦ Friends led down ¦ 連れて下りた仲間
+平安回到營房 ¦ Safe at the barracks ¦ 無事に兵舎へ
+後面! ¦ Behind you! ¦ 後ろ!
+從一支火把滑到下一支 ¦ Ski from one torch to the next ¦ たいまつからたいまつへ滑ろう
+從雪崩前面滑了出來 ¦ Outran an avalanche ¦ 雪崩から滑って逃げきった
+我只在繩子裡面滑。 ¦ I'll stay inside the rope. ¦ ロープの内側だけ滑ります。
+我滑一趟,把還在裡面的人叫出來。 ¦ I'll ski it once and call out anyone still in there. ¦ 一本滑って、まだ中にいる人を呼び出してきます。
+所以才好看。 ¦ That is why people watch. ¦ だから面白いんだ。
+找到第 {0} 個人 ¦ Found friend {0} ¦ {0} 人目を見つけた
+把三個同伴都帶下來 ¦ Bring all three friends down ¦ 仲間三人全員を連れて下りる
+按住空白鍵蓄力,到裂隙邊緣放開。白色的雪橋也能過 ¦ Hold Space to crouch and let go at the edge. White snow bridges also hold ¦ スペースキーを押してため、縁で離す。白いスノーブリッジも渡れる
+按住空白鍵蓄力,到邊緣再放開。跳不過就找雪橋 ¦ Hold Space and let go at the edge. If it is too wide, look for a snow bridge ¦ スペースキーを押し続け、縁で離す。跳べないときはスノーブリッジを探そう
+按住空白鍵蓄力,在裂隙邊緣放開跳過去,或找到雪橋 ¦ Hold Space and let go at the edge to jump each crevasse, or find a snow bridge ¦ スペースキーでため、縁で離してクレバスを跳び越えるか、スノーブリッジを探そう
+掉下去 ¦ Fell in ¦ 落下
+掉進裂隙! ¦ Into the crevasse! ¦ クレバスに落ちた!
+故事繼續 ¦ Continue the story ¦ ストーリーを続ける
+故事裡經歷過的驚險時刻,可以隨時再滑一次。目前 {0} / {1} 顆星。 ¦ Ski the dangers you met in the story again whenever you like. {0} / {1} stars so far. ¦ ストーリーで乗り越えた危機を、いつでももう一度滑れます。現在 {0} / {1} 個の星。
+整座山停電,只剩你的頭燈。三個同伴還在雪道上 ¦ The whole mountain has lost power. You have a headlamp, and three friends are still on the run ¦ 山全体が停電。明かりはあなたのヘッドランプだけ。仲間三人がまだコースにいる
+整座山都暗了。打開頭燈,把三個同伴一個個帶下去 ¦ The whole mountain is dark. Switch on your headlamp and collect your three friends one by one ¦ 山が真っ暗になった。ヘッドランプをつけて、仲間三人を一人ずつ連れて下りよう
+春天的午後,比人還高的雪塊從後面滾下來 ¦ A spring afternoon, and lumps of snow taller than you come rolling from behind ¦ 春の午後、背丈より高い雪塊が後ろから転がってくる
+昨晚冰河動了,回程的路上裂開好幾道。 ¦ The glacier moved last night. The way back has split in several places. ¦ 昨夜、氷河が動いた。帰り道に割れ目がいくつもできている。
+晚上八點半,最後一趟 ¦ Half past eight, the last run ¦ 夜八時半、最後の一本
+暴風雪裡只看得到一百多公尺。沿著火光下山,別讓身體冷透 ¦ In the blizzard you can see little more than a hundred metres. Follow the torches down and do not freeze ¦ 吹雪で見えるのは百メートルほど。火の明かりをたどり、体を冷やしきらないように下りよう
+最多掉下去一次 ¦ Fall in once at most ¦ 落下は一回まで
+最多被撞倒兩次 ¦ Get knocked down twice at most ¦ 倒されるのは二回まで
+最後一支火把旁邊,有人遞給你一碗熱湯。 ¦ Beside the last torch, someone hands you a bowl of hot soup. ¦ 最後のたいまつのそばで、誰かが温かいスープを差し出してくれた。
+有一天傍晚,暴風雪突然來了。我們幾個人還在山頂上,下面什麼都看不見。 ¦ One evening a blizzard came out of nowhere. A few of us were still on the summit and could see nothing below. ¦ ある夕方、急に吹雪になった。何人かでまだ山頂にいて、下は何も見えなかった。
+有些地方有雪橋,有些沒有。繩子綁好,該跳的時候不要猶豫。 ¦ Some have snow bridges, some do not. Tie in, and when you have to jump, do not hesitate. ¦ スノーブリッジがある所も、ない所もある。ロープを結べ。跳ぶときは迷うな。
+氣溫回升,上面的雪塊開始滾落。趕在封閉以前把最後一趟滑完 ¦ It is warming up and lumps of snow are breaking loose. Finish the last run before the slope closes ¦ 気温が上がり、上の雪塊が転がり始めた。閉鎖の前に最後の一本を滑りきろう
+沒有旗門,沒有分道。七個人一起出發,先到村子的贏。 ¦ No gates, no lanes. Seven start together and the first to the village wins. ¦ 旗門もレーンもない。七人同時に出て、先に村に着いた者の勝ちだ。
+海拔 3,700 公尺的冰河裂開了。一道一道跳過去 ¦ A glacier at 3,700 m has cracked open. Jump the gaps one by one ¦ 標高 3,700 m の氷河が割れた。一つずつ跳び越えよう
+滑到冰河下面 ¦ Reach the foot of the glacier ¦ 氷河の下まで滑りきる
+滑到山下 ¦ Reach the bottom ¦ 下まで滑りきる
+滾落的雪塊 ¦ Rolling snow ¦ 転がる雪塊
+燈怎麼一直在閃? ¦ Why do the lights keep flickering? ¦ どうして明かりがちらつくの?
+營房那邊的人出來點火把,一支接一支。看到火光就滑過去,烤一下手,再找下一支。 ¦ The men at the barracks came out and lit torches, one after another. We skied to a flame, warmed our hands and looked for the next. ¦ 兵舎の仲間が出てきて、たいまつを一本ずつともしてくれた。火が見えたらそこまで滑り、手を温めて、次の火を探したんだ。
+爺爺,我剛才好像真的在那裡。 ¦ Grandpa, it felt as if I was really there. ¦ おじいちゃん、本当にそこにいたみたいだった。
+爺爺說過這件事。看到火光就滑過去,烤一下手,再找下一支。 ¦ Grandpa told me about this. Ski to a flame, warm your hands, look for the next. ¦ 祖父から聞いた話だ。火が見えたらそこまで滑り、手を温めて、次の火を探す。
+發電機也沒反應。雪道上還有三個人。 ¦ The generator is dead too. Three people are still on the run. ¦ 発電機も動かない。コースにまだ三人いる。
+看畫面下方的紅色箭頭,閃到旁邊 ¦ Watch for red arrows at the bottom of the screen and move aside ¦ 画面下の赤い矢印を見て、横によけよう
+看距離找同伴,靠近時按住 S 煞車,他就會跟上 ¦ Use the distance to find your friends. Hold S to brake beside one and they will follow ¦ 距離を見て仲間を探す。近づいたら S を押して減速すると、ついてくる
+空拍圖上多了幾條藍線,我們得知道有多寬。 ¦ The aerial photo shows new blue lines. We need to know how wide they are. ¦ 空撮写真に青い線が増えている。幅を確かめないといけない。
+箭頭指出雪塊從哪一側過來,紅色代表正對著你 ¦ Arrows show which side the lumps come from. Red means one is heading straight for you ¦ 矢印は雪塊が来る側を示す。赤はまっすぐ向かってくる印
+繞得過去嗎? ¦ Can we go around? ¦ 回り道はできますか?
+繩索拉住了你 ¦ The rope caught you ¦ ロープが止めてくれた
+繼續故事就會遇到 ¦ You will meet this in the story ¦ ストーリーを進めると出会います
+纜車停了,上面還有人。我們會沿路點火把,看得到多少算多少。 ¦ The lift has stopped and people are still up there. We will light torches along the way, for whatever they can see of them. ¦ リフトが止まり、上にまだ人がいる。道沿いにたいまつをともす。少しでも見えればいい。
+老線路了。頭燈帶著,以防萬一。 ¦ Old wiring. Take a headlamp, just in case. ¦ 古い配線だからな。念のためヘッドランプを持っていけ。
+而且電池剩 20% 以上,沒有摔倒 ¦ And with 20% battery left and no falls ¦ さらに電池を 20% 以上残し、転倒なし
+被撞倒 ¦ Knocked down ¦ 倒された回数
+被雪塊撞倒了 ¦ Knocked down by a lump of snow ¦ 雪塊に倒された
+越過冰河上的裂隙 ¦ Crossed the crevasses of a glacier ¦ 氷河のクレバスを越えた
+越過裂隙 ¦ Crevasses crossed ¦ 越えたクレバス
+跳過 {0} / {1} 道裂隙 ¦ Crevasses {0} / {1} ¦ クレバス {0} / {1}
+跳過去就知道了。 ¦ I'll know once I have jumped them. ¦ 跳べば分かります。
+跳過這一段 ¦ Skip this part ¦ この場面をとばす
+這一次由巡邏隊接手。 ¦ The patrol took over this time. ¦ 今回はパトロールが引き継いだ。
+還沒遇到 ¦ Not met yet ¦ まだ出会っていない
+那一夜每個人都平安回來了。雪會嚇人,可是雪裡面也有人等你。 ¦ Everyone came back safely that night. Snow can frighten you, but there are people waiting for you in it too. ¦ あの夜は全員無事に帰ってきた。雪は怖いこともある。でも、雪の中にも待っていてくれる人がいる。
+那你們怎麼下山? ¦ How did you get down? ¦ どうやって下りたの?
+那個聲音是什麼? ¦ What is that sound? ¦ あの音は何?
+那如果大家搶同一條路呢? ¦ What if everyone wants the same line? ¦ みんなが同じラインを狙ったら?
+錯過了一個人 ¦ You passed someone ¦ 一人通り過ぎた
+閃過 ¦ Dodged ¦ よけた数
+閃過 {0} 塊 ¦ Dodged {0} ¦ {0} 個よけた
+開始故事 ¦ Start the story ¦ ストーリーを始める
+雪塊,比你還高。別回頭等它,現在就往下滑! ¦ Lumps of snow, taller than you. Don't wait to see them. Go, now! ¦ 雪の塊だ。君より大きい。待っていないで、今すぐ滑れ!
+雪崩在你身後崩落。趕在它前面滑到谷底 ¦ An avalanche breaks loose behind you. Stay ahead of it to the valley floor ¦ 後ろで雪崩が起きた。追いつかれる前に谷底まで滑りきろう
+雪橋 ¦ Snow bridge ¦ スノーブリッジ
+雪沒有看見那條繩子。 ¦ The snow did not see the rope. ¦ 雪にそのロープは見えなかった。
+頭燈 {0}%,同伴 {1} / 3 ¦ Headlamp {0}%, friends {1} / 3 ¦ ヘッドランプ {0}%、仲間 {1} / 3
+頭燈剩下的電 ¦ Battery left ¦ 電池の残り
+頭燈是滿的,我去帶他們。 ¦ My headlamp is charged. I'll bring them down. ¦ ヘッドランプは充電してある。連れてきます。
+頭燈沒電了,巡邏隊把你們接了下去 ¦ The headlamp died and the patrol brought you down ¦ ヘッドランプの電池が切れ、パトロールに連れて下りてもらった
+頭燈的電只夠滑到山下。看到同伴時煞車到時速 20 公里以下,他就會跟上 ¦ The battery lasts just long enough to reach the bottom. Slow to under 20 km/h beside a friend and they will follow ¦ 電池は下まで滑る分しかない。仲間のそばで時速 20 km 以下に落とすと、ついてくる
+,在這裡停下來 ¦ , stop here ¦ 、ここで止まろう
+,太遠了 ¦ , too far behind ¦ 、離れすぎ
+,火把 {0} / {1} 約 {2} m ¦ , torch {0} / {1}, about {2} m ¦ 、たいまつ {0} / {1} 約 {2} m
+,觀景處 {0} m ¦ , lookout in {0} m ¦ 、展望地点まで {0} m
+,跟緊一點 ¦ , stay closer ¦ 、もっと近くに
+2 分 58 秒。整座山都安靜下來 ¦ 2 minutes 58 seconds. The whole mountain falls silent ¦ 2 分 58 秒。山全体が静まり返る
+2028 年 7 月 22 日,月亮的影子掃過紐西蘭。全食只有 2 分 58 秒 ¦ 22 July 2028. The shadow of the moon sweeps across New Zealand, and totality lasts 2 minutes 58 seconds ¦ 2028 年 7 月 22 日、月の影がニュージーランドを横切る。皆既はわずか 2 分 58 秒
+2028 年 7 月 22 日下午,月亮的影子會掃過紐西蘭南島。 ¦ On the afternoon of 22 July 2028 the shadow of the moon will sweep across the South Island of New Zealand. ¦ 2028 年 7 月 22 日の午後、月の影がニュージーランドの南島を横切ります。
+45% 的路程跟在雪痕上 ¦ Stay on the track for 45% of the way ¦ 45% 以上を跡の上で滑る
+70% 以上,而且沒有摔倒 ¦ 70% or more, and no falls ¦ 70% 以上、しかも転倒なし
+W 加速、S 減速,滑在孩子留下的雪痕上 ¦ W for more speed, S for less. Ski in the track the child leaves ¦ W で加速、S で減速。子どもが残した跡の上を滑ろう
+「你以前不會停下來的。」 ¦ "You never used to stop." ¦ 「昔のお前なら止まらなかった」
+一半以上的交叉很漂亮 ¦ Half of the crossings done well ¦ 半分以上の交差がきれい
+一支都沒漏,體溫一直在 30% 以上,也沒有摔倒 ¦ Miss none, never drop below 30% warmth, no falls ¦ 一本も逃さず、体温を常に 30% 以上に保ち、転倒なし
+一起到了 ¦ Arrived together ¦ 一緒に着いた
+下午 4 點 14 分。月亮的影子正從海上過來 ¦ 4:14 in the afternoon. The shadow of the moon is coming in from the sea ¦ 午後 4 時 14 分。月の影が海の上を近づいてくる
+並肩滑到終點 ¦ Side by side to the finish ¦ 並んでゴールへ
+九歲那年我滑在你前面。我想知道現在還是不是。 ¦ When we were nine I was ahead of you. I want to know if I still am. ¦ 九歳のとき、俺はお前の前を滑っていた。今もそうか知りたいんだ。
+今天換孩子帶路。跟著那道小小的雪痕 ¦ Today the child leads. Follow the small track ¦ 今日は子どもが先頭。小さな跡についていこう
+今天換我帶路。你不可以超過我。 ¦ Today I lead. You are not allowed to pass me. ¦ 今日はぼくが先頭。追い越しちゃだめだよ。
+他們得在黑暗裡多走一段 ¦ They will have a longer way in the dark ¦ みんなは暗い中を長く歩くことになる
+他在終點等你,伸出手。「九歲那年也是這樣。」 ¦ He waits at the finish and holds out his hand. "Just like when we were nine." ¦ 彼はゴールで待っていて、手を差し出した。「九歳のときもこうだったな」
+他自己站起來了 ¦ He got up by himself ¦ 相手は自分で起き上がった
+以前都是你在前面回頭看。今天換孩子回頭看你。 ¦ It was always you who looked back. Today the child looks back at you. ¦ これまで振り返るのはいつもあなただった。今日は子どもがあなたを振り返る。
+你們停在坡底回頭看。整面坡上只有一串 8。 ¦ You stop at the bottom and look back. On the whole slope there is only a chain of eights. ¦ 下で止まって振り返る。斜面には 8 の字の連なりだけが残っていた。
+你先到了終點,回頭看了很久。 ¦ You were first at the finish, and looked back for a long time. ¦ あなたは先にゴールし、長いあいだ振り返っていた。
+你有在看嗎?這個彎我練很久! ¦ Are you watching? I practised this turn for ages! ¦ 見てる?このターン、ずっと練習したんだ!
+你滑得太急,只從眼角看見天黑了一下。 ¦ You were in a hurry, and only saw it grow dark from the corner of your eye. ¦ 急いでいたあなたは、空が暗くなるのを横目で見ただけだった。
+你的線 ¦ Your line ¦ あなたのライン
+做出你不會後悔的選擇 ¦ Make a choice you will not regret ¦ 後悔しない選択をする
+停下來,還是一個人滑到終點? ¦ Stop, or go on to the finish alone? ¦ 止まるか、一人でゴールするか
+全世界的人都在找地方看。你卻想在滑雪的時候看? ¦ The whole world is looking for a place to watch. And you want to see it on skis? ¦ 世界中の人が見る場所を探しているのに、滑りながら見たいの?
+全食剩下 {0} ¦ Totality: {0} left ¦ 皆既の残り {0}
+全食剩下 {0}。趁影子還在,滑完最後一段 ¦ Totality: {0} left. Ski the rest while the shadow lasts ¦ 皆既の残り {0}。影があるうちに最後まで滑ろう
+全食快三分鐘。夠我停下來看,再滑完最後一段。 ¦ It lasts almost three minutes. Enough to stop and look, and then ski the last part. ¦ 皆既は三分近く続く。止まって眺めて、最後まで滑る時間はあるよ。
+兩個人一起滑完最後一段 ¦ Ski the last part together ¦ 最後は二人で滑ろう
+兩條線歪歪斜斜的,可是整面坡都是你們的。 ¦ The two lines are crooked, but the whole slope was yours. ¦ 二本の線はゆがんでいる。でも斜面はまるごと二人のものだった。
+八成以上很漂亮,而且沒有摔倒 ¦ 80% done well, and no falls ¦ 八割以上がきれいで、転倒なし
+到了!換我等你! ¦ I'm here! Now I wait for you! ¦ 着いた!今度はぼくが待つ番!
+到觀景處按住 S 停下來,鏡頭會轉向太陽 ¦ Hold S to stop at the lookout. The view turns to the sun ¦ 展望地点で S を押して止まると、視点が太陽を向く
+合歡山忽然起了暴風雪,四個人還在山頂 ¦ A sudden blizzard on Hehuanshan, and four people still on the summit ¦ 合歓山が急に吹雪に。四人がまだ山頂にいる
+同伴往右,你就往左。兩個人的雪痕會畫出一串 8 ¦ When your friend goes right, you go left. Your two tracks draw a chain of eights ¦ 仲間が右へ行ったら、あなたは左へ。二人の跡が 8 の字をつないでいく
+和同伴在新雪上畫出一串 8 ¦ Drew a chain of eights in new snow with a friend ¦ 仲間と新雪に 8 の字を連ねた
+和第一次測試時的對手再滑一次同一條雪道 ¦ One more race with the rival of your first test ¦ 最初のテストのライバルと、もう一度勝負しよう
+和老對手比了最後一場 ¦ Raced an old rival one last time ¦ 昔のライバルと最後の勝負をした
+四個人還在山頂 ¦ Four people are still on the summit ¦ まだ四人が山頂にいる
+四個人都下來了,只是走得比較慢。 ¦ All four came down. It only took them longer. ¦ 四人とも下りてきた。少し時間がかかっただけだ。
+在全食開始以前滑到觀景處停下來,再趁月影還在時滑下山 ¦ Reach the lookout and stop before totality, then ski down while the shadow lasts ¦ 皆既の前に展望地点で止まり、月の影があるうちに下まで滑ろう
+在合歡山的暴風雪裡點亮火把 ¦ Lit the torches in a blizzard on Hehuanshan ¦ 合歓山の吹雪の中でたいまつをともした
+在月影裡滑到山下 ¦ Reached the bottom in the shadow ¦ 月の影の中で下まで滑った
+在紐西蘭看見日全食 ¦ Saw a total eclipse of the sun in New Zealand ¦ ニュージーランドで皆既日食を見た
+在觀景處停下來看見全食 ¦ Stop at the lookout and see totality ¦ 展望地点で止まって皆既を見る
+在觀景處看見全食 ¦ Saw totality from the lookout ¦ 展望地点で皆既を見た
+太陽回來了 ¦ The sun is back ¦ 太陽が戻ってきた
+好,你轉哪裡,我就轉哪裡。 ¦ All right. Where you turn, I turn. ¦ わかった。きみが曲がる所で曲がるよ。
+孩子在坡底等你,雪鏡推到額頭上,笑得比誰都得意。 ¦ The child waits at the bottom, goggles pushed up, grinning from ear to ear. ¦ 子どもは下で待っていた。ゴーグルを額に上げて、誰よりも得意そうに笑っている。
+孩子滑在前面,你跟著那道小小的雪痕 ¦ The child skis ahead and you follow the small track ¦ 子どもが前を滑り、あなたは小さな跡についていく
+孩子滑在前面。跟著那道雪痕,不要跟丟 ¦ The child skis ahead. Follow the track and do not lose it ¦ 子どもが前を滑る。跡を見失わずについていこう
+孩子的雪痕 ¦ The child's track ¦ 子どもの跡
+對手倒在 {0} m 外 ¦ Your rival is down, {0} m away ¦ ライバルが {0} m 先で倒れている
+對手摔倒了! ¦ Your rival has fallen! ¦ ライバルが転倒した!
+後來每次有人問起,你都說不清楚那三分鐘有多安靜。 ¦ Whenever people asked later, you could never explain how quiet those three minutes were. ¦ あとで誰に聞かれても、あの三分間の静けさはうまく言葉にできなかった。
+後面的人看見了 ¦ They can see it ¦ 後ろの人たちに見えた
+快一點,你變慢了! ¦ Hurry up, you've got slow! ¦ 早く、遅くなったね!
+我往右,你就往左。滑完回頭看,就知道了。 ¦ When I go right, you go left. Look back at the bottom and you'll see. ¦ 私が右へ行ったら、あなたは左。下で振り返ればわかるよ。
+所以你就打電話給我? ¦ So you called me? ¦ それで電話してきたのか?
+把沿路的火把一支一支點亮,他們會跟著光下來 ¦ Light the torches one by one. They will follow the light down ¦ 道沿いのたいまつを一本ずつともそう。みんなは光をたどって下りてくる
+換你點火把 ¦ Your turn to light the way ¦ 今度はあなたが火をともす
+換孩子帶路 ¦ The child leads ¦ 子どもが先頭
+整面坡都還沒有人滑過。一個人只能畫出一條線。 ¦ Nobody has skied this slope yet. One person can only draw one line. ¦ まだ誰も滑っていない斜面。一人では線が一本しか描けない。
+新雪上兩個人各畫一條線。他往右,你往左 ¦ Two people each draw a line in new snow. One goes right, the other left ¦ 新雪に二人でそれぞれ線を描く。相手が右なら、あなたは左
+日全食 ¦ Total eclipse ¦ 皆既日食
+暴風雪裡把沿路的火把點亮,帶四個人下山 ¦ Light the torches in a blizzard and bring four people down ¦ 吹雪の中でたいまつをともし、四人を下ろそう
+最多漏掉一支火把 ¦ Miss one torch at most ¦ 逃すたいまつは一本まで
+最後一個人經過火把時停了一下,把手靠近火光。你想起爺爺說過的話。 ¦ The last of them stopped at a torch and held out his hands to the flame. You remembered what your grandfather told you. ¦ 最後の一人がたいまつの前で止まり、手を火にかざした。祖父の言葉を思い出した。
+最後一場對決 ¦ The last duel ¦ 最後の対決
+有 ¦ Yes ¦ はい
+比對手先到 ¦ Arrive before your rival ¦ ライバルより先に着く
+沒有人記得是誰先過線的。 ¦ Nobody remembers who crossed the line first. ¦ どちらが先にゴールしたか、誰も覚えていない。
+清晨的新雪上只有兩個人。他往右,你往左,畫出一串 8 ¦ Early morning, new snow, only the two of you. One goes right, the other left: a chain of eights ¦ 早朝の新雪に二人だけ。相手は右、あなたは左。8 の字をつないでいく
+滑到終點 ¦ Reach the finish ¦ ゴールまで滑る
+漂亮的交叉 ¦ Good crossings ¦ きれいな交差
+漂亮的交叉 {0} / {1} ¦ Good crossings {0} / {1} ¦ きれいな交差 {0} / {1}
+火把給我。我知道要怎麼帶他們下來。 ¦ Give me the torches. I know how to bring them down. ¦ たいまつをください。どうやって下ろすかは知っています。
+看距離變化找火把,靠近就能點亮,也會暖和一點 ¦ Use the distance to find each torch. Get close to light it, and to warm up a little ¦ 距離の変化を見てたいまつを探そう。近づくと火がつき、少し温まる
+第 {0} 支火把 ¦ Torch {0} ¦ {0} 本目のたいまつ
+第一次測試時滑在你前面的那個孩子,約你再比一次 ¦ The child who skied ahead of you at your first test wants one more race ¦ 最初のテストで前を滑っていたあの子から、もう一度勝負の誘い
+而且趁月影還在時滑到山下,沒有摔倒 ¦ And reach the bottom while the shadow lasts, with no falls ¦ さらに月の影があるうちに下まで滑り、転倒なし
+膝蓋的醫生說,今年是最後一年。 ¦ My knee doctor says this is the last year. ¦ 膝の医者に、今年が最後だと言われた。
+觀景處 ¦ Lookout ¦ 展望地点
+跟在雪痕上 ¦ On the track ¦ 跡の上
+跟在雪痕上 {0} ¦ On the track {0} ¦ 跡の上 {0}
+跟好喔,我轉哪裡你就轉哪裡! ¦ Stay close! Turn where I turn! ¦ ついてきて!ぼくが曲がる所で曲がってね!
+跟著孩子的雪痕滑下山 ¦ Followed the child's track down the mountain ¦ 子どもの跡をたどって山を下りた
+跟著標示的線滑:同伴在右邊時你在左邊,距離不要拉開 ¦ Follow the marked line: when your friend is on the right, be on the left. Do not drop back ¦ 示されたラインを滑ろう。仲間が右にいるときは左へ。離れすぎないように
+這裡我昨天發現的,雪最軟! ¦ I found this bit yesterday, the snow is softest here! ¦ ここ、きのう見つけたんだ。雪がいちばん柔らかいよ!
+那兩個人呢? ¦ And two? ¦ 二人なら?
+錯過了一支 ¦ You missed one ¦ 一本逃した
+鑽石環 ¦ Diamond ring ¦ ダイヤモンドリング
+雙人八字 ¦ Figure eights ¦ 二人で 8 の字
+離全食還有 {0} ¦ Totality in {0} ¦ 皆既まで {0}
+雪回來以後,你常常上合歡山量積雪。那天傍晚,天氣說變就變,四個人還在山頂。 ¦ Since the snow came back you often went up Hehuanshan to measure it. That evening the weather turned at once, with four people still on the summit. ¦ 雪が戻ってから、あなたはよく合歓山で積雪を測っていた。その夕方、天気が急に変わり、四人がまだ山頂にいた。
+點亮火把時身體也會暖起來。跟著距離變化找下一支 ¦ Lighting a torch warms you too. Use the distance to find the next ¦ たいまつをともすと体も温まる。距離の変化を見て次を探そう
+點亮的火把 ¦ Torches lit ¦ ともしたたいまつ
+下午 4 點 15 分,山脊上。月亮的影子正從海上過來 ¦ 4:15 in the afternoon, on the ridge. The shadow of the moon is coming in from the sea ¦ 午後 4 時 15 分、稜線の上。月の影が海の上を近づいてくる
+,先在山脊上等 ¦ , wait here on the ridge ¦ 、稜線の上で待とう
+在山脊上看見全食 ¦ Saw totality from the ridge ¦ 稜線の上で皆既を見た
+站在山脊上看見全食 ¦ See totality from the ridge ¦ 稜線の上で皆既を見る
+先在山脊上等全食開始,再趁月影還在時滑下山 ¦ Wait on the ridge for totality, then ski down while the shadow lasts ¦ 稜線で皆既の始まりを待ち、月の影があるうちに滑り下りよう
+先站在山脊上等,鏡頭會轉向太陽。看夠了再按 W 出發 ¦ Wait on the ridge and the view turns to the sun. Press W when you have seen enough ¦ 稜線で待つと視点が太陽を向く。見終えたら W で出発
+全食剩下 {0}。看夠了就按 W 出發 ¦ Totality: {0} left. Press W when you have seen enough ¦ 皆既の残り {0}。見終えたら W で出発
+全食剩下 {0}。趁影子還在,滑到山下 ¦ Totality: {0} left. Reach the bottom while the shadow lasts ¦ 皆既の残り {0}。影があるうちに下まで滑ろう
+這封戰帖讀不出來 ¦ This challenge cannot be read ¦ この挑戦状は読み取れません
+連結可能沒有複製完整,或是對方用的版本不同。請對方再傳一次。 ¦ The link may have been cut short, or it was made with a different version. Ask for it to be sent again. ¦ リンクが途中で切れているか、相手のバージョンが違うようです。もう一度送ってもらってください。
+一位朋友 ¦ A friend ¦ 友だち
+戰帖 ¦ Challenge ¦ 挑戦状
+對方的幽靈會和你一起出發。天氣和時間都和對方滑的時候一樣,先到終點的贏。 ¦ Their ghost starts together with you, in the same weather and at the same hour as their run. First to the finish wins. ¦ 相手のゴーストが一緒にスタートします。天気も時刻も相手が滑ったときと同じ。先にゴールしたほうが勝ちです。
+接受挑戰 ¦ Accept ¦ 受けて立つ
+先不要 ¦ Not now ¦ やめておく
+署名(可以空白) ¦ Your name (optional) ¦ 名前(空欄でも可)
+複製連結 ¦ Copy link ¦ リンクをコピー
+已複製。貼給朋友,對方打開就能和你的幽靈比。 ¦ Copied. Send it to a friend: opening it lets them race your ghost. ¦ コピーしました。友だちに送ると、開くだけであなたのゴーストと競争できます。
+瀏覽器不讓網頁複製,請選取下面的連結自己複製: ¦ The browser did not allow copying. Select the link below and copy it: ¦ ブラウザーがコピーを許可しませんでした。下のリンクを選んでコピーしてください:
+連結沒有做成功,請再滑一次。 ¦ The link could not be made. Please ski the run again. ¦ リンクを作れませんでした。もう一度滑ってください。
+{0} 向你下戰帖 ¦ {0} challenges you ¦ {0} からの挑戦状
+{0} 的時間 ¦ {0}'s time ¦ {0} のタイム
+你贏了 {0} 秒 ¦ You won by {0} s ¦ {0} 秒差で勝ち
+慢了 {0} 秒 ¦ {0} s behind ¦ {0} 秒遅れ
+2029 年 4 月 13 日深夜。整座山把燈都關了 ¦ Late on 13 April 2029. The whole mountain has turned off its lights ¦ 2029年4月13日の深夜。山じゅうの明かりが消えた
+最近的一刻。離地面不到三萬兩千公里 ¦ The closest moment: less than 32,000 km above the ground ¦ 最接近の瞬間。地表から3万2千キロ足らず
+你趕上了。23:45 會是最近的一刻 ¦ You made it. It will be closest at 23:45 ¦ 間に合った。最接近は23:45
+它正在遠離地球 ¦ It is leaving the Earth behind ¦ 地球から遠ざかっていく
+看見小行星飛過 ¦ Saw the asteroid pass ¦ 小惑星の通過を見た
+山谷是綠的。只剩這一條造雪機鋪出來的雪 ¦ The valley is green. Only this strip of machine-made snow is left ¦ 谷は緑色。残っているのは造雪機が作ったこの一筋の雪だけ
+雪板卡進泥土 ¦ The skis stuck in the mud ¦ 板が土に刺さった
+跳過的缺口 ¦ Gaps cleared ¦ 跳び越えた切れ目
+滑到草地上 ¦ On the grass ¦ 草の上を滑った時間
+冰河退到這裡了。往下滑,就是往回走 ¦ The glacier has drawn back to here. Skiing down is going back in time ¦ 氷河はここまで後退した。滑り下りることは、時をさかのぼること
+離得太遠,沒看清楚 ¦ Too far away to read ¦ 遠すぎて読めなかった
+經過的年份 ¦ Years passed ¦ 通った年
+就是那個移動的光點。離 23:45 還有 {0} ¦ That moving point of light. {0} until 23:45 ¦ あの動く光の点。23:45まであと {0}
+離 23:45 還有 {0} ¦ {0} until 23:45 ¦ 23:45まであと {0}
+還看得到,觀景處 {0} m ¦ Still in sight, viewpoint {0} m ¦ まだ見える、展望所まで {0} m
+跳過融雪的缺口 {0} / {1} ¦ Melted gaps cleared {0} / {1} ¦ 雪の切れ目 {0} / {1}
+{0} 秒 ¦ {0} s ¦ {0} 秒
+經過的年份 {0} / {1} ¦ Years passed {0} / {1} ¦ 通った年 {0} / {1}
+,下一支 {0},{1} m ¦ , next {0}, {1} m ¦ 、次は {0}、{1} m
+這條雪道已經改過,戰帖不能用了 ¦ This run has changed since, so the challenge no longer works ¦ このコースは変更されたため、挑戦状は使えません
+回敬一封戰帖 ¦ Send a challenge back ¦ 挑戦状を送り返す
+向朋友下戰帖 ¦ Challenge a friend ¦ 友だちに挑戦状を送る
+草地 ¦ Grass ¦ 草地
+{0} 的幽靈在你旁邊。{1} 是要打敗的時間 ¦ {0}'s ghost is beside you. The time to beat is {1} ¦ {0} のゴーストが隣にいます。目標タイムは {1}
+小行星之夜 ¦ Night of the asteroid ¦ 小惑星の夜
+2029 年 4 月 13 日 23:45,小行星阿波菲斯從離地面不到三萬兩千公里處飛過 ¦ 13 April 2029, 23:45: the asteroid Apophis passes less than 32,000 km above the ground ¦ 2029年4月13日23:45、小惑星アポフィスが地表から3万2千キロ足らずを通過する
+在觀景處看見它飛過 ¦ See it pass from the viewpoint ¦ 展望所から通過を見る
+只剩一條白帶 ¦ One white ribbon ¦ 一筋の白い帯
+暖冬的山谷是綠的,只有雪道上還有造雪機鋪的雪。依研究推估的情景 ¦ In a warm winter the valley is green, with machine-made snow on the run alone. A scene after research estimates ¦ 暖冬の谷は緑色で、雪はコースに造雪機がまいた分だけ。研究の推定にもとづく情景
+滑到村子 ¦ Reach the village ¦ 村まで滑る
+最多踩進一個缺口 ¦ Hit one gap at most ¦ 切れ目に入るのは1回まで
+全部跳過,幾乎沒碰到草地,也沒有摔倒 ¦ Clear them all, hardly touch the grass, and never fall ¦ すべて跳び越え、草にほとんど触れず、転ばない
+冰河的年份 ¦ Years of the glacier ¦ 氷河の年
+一支支標示牌記著冰河從前的邊緣。往下滑,就是往回走。位置是示意 ¦ Signs mark where the glacier once ended. Skiing down is going back in time. Their places are illustrative ¦ 標識がかつての氷河の端を示す。滑り下りることは、時をさかのぼること。位置は目安です
+滑到最下面 ¦ Reach the bottom ¦ いちばん下まで滑る
+經過六個年份 ¦ Pass six of the years ¦ 6つの年を通る
+九個年份都經過,也沒有摔倒 ¦ Pass all nine years without a fall ¦ 9つの年をすべて通り、転ばない
+整座山關了燈。在 23:45 以前滑到觀景處停下來 ¦ The mountain is dark. Reach the viewpoint and stop there before 23:45 ¦ 山は明かりを消した。23:45までに展望所へ滑り、そこで止まる
+草地上只剩一條雪。留在雪上,融雪的缺口要跳過去 ¦ Only a strip of snow on the grass. Stay on it, and jump the melted gaps ¦ 草の上に残る一筋の雪。雪の上を滑り、解けた切れ目は跳び越える
+沿著標示牌往下滑,經過冰河從前到過的地方 ¦ Follow the signs down, past the places the glacier once reached ¦ 標識に沿って、かつて氷河が届いていた場所を滑り下りる
+在山上看見小行星飛過地球旁邊 ¦ Watched an asteroid pass the Earth from the mountain ¦ 山の上で、地球のそばを通る小惑星を見た
+2029 年 4 月 13 日晚上,三百多公尺寬的小行星阿波菲斯會從離地面不到三萬兩千公里處飛過,比同步衛星還近。它不會撞上地球。 ¦ On the evening of 13 April 2029 the asteroid Apophis, over three hundred metres wide, will pass less than 32,000 km above the ground, closer than the geostationary satellites. It will not hit the Earth. ¦ 2029年4月13日の夜、幅300メートルを超える小惑星アポフィスが、地表から3万2千キロ足らずを通り過ぎる。静止衛星より近い。地球には衝突しない。
+整個山谷說好了,今晚把燈全部關掉。用眼睛就看得到它。 ¦ The whole valley has agreed to turn off every light tonight. You can see it with the naked eye. ¦ 谷じゅうで申し合わせて、今夜は明かりを全部消す。肉眼で見えるんだ。
+23 點 45 分最近。那我們要在那之前滑到觀景處。 ¦ It is closest at 23:45. So we have to be at the viewpoint before then. ¦ 最接近は23時45分。その前に展望所まで滑らないと。
+在暖冬的山谷裡滑過最後一條雪 ¦ Skied the last strip of snow in a warm winter ¦ 暖冬の谷で、最後の一筋の雪を滑った
+暖冬又來了。早在 2023 年,瑞士的雪地研究所就推估,若不減緩暖化,零度線到 2050 年會升到海拔 1,100 到 1,300 公尺。 ¦ Another warm winter. Back in 2023 the Swiss snow institute estimated that, if warming is not slowed, the zero-degree level would climb to between 1,100 and 1,300 metres by 2050. ¦ また暖冬だ。2023年にはもう、スイスの雪の研究所が、温暖化を抑えなければ0度の高さは2050年までに標高1,100~1,300メートルに上がると推定していた。
+村子就在 1,274 公尺。今年山谷裡只剩造雪機鋪的這一條,中間還融了幾個洞。 ¦ The village lies at 1,274 metres. This year the machine-made strip is all the valley has, and it has melted through in places. ¦ 村は1,274メートル。今年の谷に残るのは造雪機がまいたこの一筋だけで、ところどころ解けて切れている。
+那就跳過去。只要還有一條雪,就滑得到家。 ¦ Then we jump. As long as there is one strip of snow, we can ski home. ¦ なら跳び越えよう。雪が一筋でもあれば、家まで滑って帰れる。
+沿著冰河從前的邊緣滑下山 ¦ Skied down past the old edges of the glacier ¦ かつての氷河の端をたどって滑り下りた
+最上面那支牌子是 2040 年。再往下是 2035,一直到 2000。每一支都是冰河到過的地方。 ¦ The top sign says 2040. Below it comes 2035, and so on down to 2000. The glacier once reached every one of them. ¦ いちばん上の標識は2040年。その下が2035年、そして2000年まで続く。どれも氷河が届いていた場所だ。
+所以往下滑,就是往回走。 ¦ So skiing down is going back in time. ¦ つまり、滑り下りることは時をさかのぼることなんだね。
+2019 年的研究推估,阿爾卑斯山的冰河到 2050 年會少掉大約一半的體積。你想起這些年份裡的自己。 ¦ A study from 2019 estimated that the glaciers of the Alps would lose about half their volume by 2050. You think of who you were in each of these years. ¦ 2019年の研究は、アルプスの氷河が2050年までに体積の約半分を失うと推定した。あなたは、それぞれの年の自分を思い出す。
+途中事件 ¦ On the way ¦ 途中の出来事
+你先到終點 ¦ You finished first ¦ 先にゴールした
+對方先到終點 ¦ The other skier finished first ¦ 相手が先にゴールした
+甩開了雪崩 ¦ Outran the avalanche ¦ 雪崩を振り切った
+「敢不敢比到終點?」 ¦ “Race you to the finish?” ¦ 「ゴールまで勝負しない?」
+旁邊的人追上來了。先到終點的贏 ¦ Someone is pulling up beside you. First to the finish wins ¦ 後ろから追いついてきた人がいる。先にゴールしたほうが勝ち
+比到終點 ¦ Race to the finish ¦ ゴールまで勝負
+並排 ¦ Side by side ¦ 横並び
+有片板子滑走了! ¦ A runaway board! ¦ 板が流れていった!
+追上去,靠近就能抓住 ¦ Go after it: get close enough and you catch it ¦ 追いかけて。近づけばつかめる
+滑走的雪板 ¦ Runaway board ¦ 流れた板
+抓到滑走的雪板 ¦ Caught the runaway board ¦ 流れた板をつかまえた
+雪板滑到底下去了 ¦ The board got away downhill ¦ 板は下まで流れていった
+陣風來了 ¦ A squall ¦ 突風だ
+地上的雪被捲起來。看著腳下,跟著雪道邊的標桿滑 ¦ The wind is lifting the snow. Watch your feet and follow the marker poles ¦ 地面の雪が舞い上がる。足元を見て、コース脇のポールに沿って滑ろう
+陣風 ¦ Squall ¦ 突風
+能見度很差,放慢一點 ¦ Poor visibility, slow down ¦ 視界が悪い。速度を落として
+風停了 ¦ The wind has dropped ¦ 風がやんだ
+穿過了陣風,沒有摔倒 ¦ Through the squall without a fall ¦ 転ばずに突風を抜けた
+後面有雪塊! ¦ Snowballs behind you! ¦ 後ろから雪塊!
+閃到旁邊 ¦ Move aside ¦ 横によけて
+雪塊全部閃過了 ¦ Dodged every one of them ¦ 雪塊をすべてよけた
+雪崩 ¦ Avalanche ¦ 雪崩
+它在上面停住了 ¦ It has come to rest above you ¦ 上のほうで止まった
+對方領先 {0} m ¦ {0} m behind ¦ 相手が {0} m リード
+你領先 {0} m ¦ {0} m ahead ¦ {0} m リード
+前方 {0} m ¦ {0} m ahead of you ¦ 前方 {0} m
+被撞 {0} 次 ¦ Hits: {0} ¦ 衝突 {0} 回
+被雪塊撞倒 {0} 次 ¦ Falls from snowballs: {0} ¦ 雪塊に {0} 回倒された
+在後方 {0} m ¦ {0} m behind you ¦ 後方 {0} m
+趕到觀景處,按住 S 停下來。鏡頭會自己找到那個光點 ¦ Get to the viewpoint and hold S to stop. The camera finds the point of light by itself ¦ 展望所に着いたら S を押し続けて止まる。カメラが光の点を自動で映します
+留在白色的雪上。到缺口前按住空白鍵,邊緣放開跳過去 ¦ Stay on the white snow. Hold Space before a gap and let go at the edge to jump it ¦ 白い雪の上を滑る。切れ目の手前でスペースキーを押し続け、縁で放して跳び越える
+從每支標示牌旁邊滑過,牌子上是那一年的冰河邊緣 ¦ Ski close by each sign: it marks the edge of the glacier in that year ¦ 標識のそばを滑り抜ける。それぞれ、その年の氷河の端を示しています
+一個光點慢慢走過整片星空。沒有人說話,直到它看不見。 ¦ A point of light crossed the whole sky of stars, slowly. Nobody spoke until it was gone. ¦ ひとつの光の点が、星空をゆっくり横切った。見えなくなるまで、誰も口をきかなかった。
+你滑到山下時,大家還抬著頭。它已經走遠了。 ¦ When you got down, everybody was still looking up. It was already far away. ¦ 滑り下りたとき、みんなはまだ空を見上げていた。それはもう遠くへ行ってしまっていた。
+你在村口脫下雪板,回頭看。綠色的山上只有一條白線。 ¦ At the edge of the village you took off your skis and looked back. A single white line on a green mountain. ¦ 村の入り口で板を外して振り返る。緑の山に、白い線が一本だけ。
+最下面那支牌子寫著 2000。那一年你還在學怎麼停下來。 ¦ The lowest sign says 2000. That year you were still learning how to stop. ¦ いちばん下の標識には2000とある。その年、あなたはまだ止まり方を習っていた。
+有幾個年份你滑得太快,沒看清楚。人生好像也是這樣。 ¦ You went past some of the years too fast to read them. Life seems to be like that too. ¦ 速すぎて読めなかった年がいくつかある。人生も、そんなものかもしれない。
+途中的突發事件 ¦ Sudden events on the way ¦ 途中の突発イベント
+探索模式裡,滑到一半可能有人找你比賽、遇到陣風、落雪或雪崩。每日一條雪道、戰帖和雙人對戰都不會出現。 ¦ In exploration, someone may challenge you halfway down, or you may meet a squall, rolling snow or an avalanche. Never in the daily run, in challenges or in two-player races. ¦ 探索モードでは、途中で勝負を挑まれたり、突風や落雪、雪崩に遭ったりすることがあります。毎日の1本、挑戦状、二人対戦では起こりません。
 `;
 const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,GSI='地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,'+A('https://maps.gsi.go.jp/development/ichiran.html','https://maps.gsi.go.jp/development/ichiran.html')+')',COP='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',OSM=A('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'),ODB=A('https://opendatacommons.org/licenses/odbl/1-0/','Open Database License (ODbL)'),LO=A('https://github.com/etalab/licence-ouverte/blob/master/open-licence.md','Licence Ouverte 2.0'),ESA='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',CC=A('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
 // data credits: the wording that each licence asks for stays as it is in every language
 export const CREDIT={
-en:`Terrain and forest in Japan: ${GSI}. Terrain of Jiangjunshan, Hehuanshan, Yangmingshan, Chongli, Pyeongchang, High1, Muju, Valle Nevado, Cerro Catedral, Gulmarg and most of Whistler, the distant view of the resorts abroad and the Italian side of Zermatt: ${COP}. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Runs, lifts, buildings and summits: ${OSM}, data available under the ${ODB}, sorted and converted. Zermatt, Verbier, Wengen and the Swiss side of Avoriaz: swisstopo swissALTI3D. Chamonix, Alpe d'Huez, Courchevel and Avoriaz: IGN – RGE ALTI®, data updated 2026-10-01, modified, ${LO}. St. Anton: © BEV, ALS DTM 15.09.2024, modified, ${CC}. Cortina d'Ampezzo and Mount Etna: ${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')} (Tarquini et al. 2023, INGV), modified, CC BY 4.0. Narvik: ${A('https://www.kartverket.no/','© Kartverket')}, digital terrain model, modified, CC BY 4.0. Treble Cone: sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}, modified, CC BY 4.0. Part of Whistler: Natural Resources Canada HRDEM. Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}. Resorts in the USA: USGS 3DEP. People and props in the story scenes: MakeHuman and Poly Haven (CC0), modified. World map: Natural Earth. Forest at Hehuanshan and Yangmingshan: read from orthophotos of the National Land Surveying and Mapping Center, Ministry of the Interior, Taiwan (內政部國土測繪中心). Land cover: ${ESA}, modified, ${CC}. ${A('data/LICENSE.txt','Full licence notes')}. An unofficial work. For opening and closures see the notices of each resort.`,
-ja:`日本の地形と森林:${GSI}。将軍山、合歓山、陽明山、崇礼、平昌、High1、茂朱、バジェネバド、セロ・カテドラル、グルマルグとウィスラーの大部分の地形、海外スキー場の遠景とツェルマットのイタリア側:${COP}。コペルニクス計画を法律または委託により担当する機関は、Copernicus WorldDEM-30 のいかなる利用についても責任を負いません。コース、リフト、建物、山頂:${OSM}、データは ${ODB} の下で利用でき、整理・変換しています。ツェルマット、ヴェルビエ、ウェンゲン、アヴォリアーズのスイス側:swisstopo swissALTI3D。シャモニー、ラルプ・デュエズ、クールシュヴェル、アヴォリアーズ:IGN – RGE ALTI®、データ更新日 2026-10-01、加工、${LO}。サンアントン:© BEV、ALS DTM 15.09.2024、加工、${CC}。コルティナ・ダンペッツォ、エトナ火山:${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')}(Tarquini et al. 2023、INGV)、加工、CC BY 4.0。ナルビク:${A('https://www.kartverket.no/','© Kartverket')}、数値地形モデル、加工、CC BY 4.0。トレブルコーン:Sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}、加工、CC BY 4.0。ウィスラーの一部:Natural Resources Canada HRDEM、Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}。米国の各スキー場:USGS 3DEP。物語の人物と小道具:MakeHuman、Poly Haven(CC0)、加工。世界地図:Natural Earth。合歓山、陽明山の森林判読:内政部國土測繪中心の正射画像。土地被覆:${ESA}、加工、${CC}。${A('data/LICENSE.txt','ライセンスの詳細')}。非公式の作品です。実際の営業や閉鎖の状況は各スキー場の案内をご確認ください。`};
+en:`Terrain and forest in Japan: ${GSI}. Terrain of Jiangjunshan, Hehuanshan, Yangmingshan, Chongli, Pyeongchang, High1, Muju, Valle Nevado, Cerro Catedral, Gulmarg and most of Whistler, the distant view of the resorts abroad and the Italian side of Zermatt: ${COP}. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Runs, lifts, buildings and summits: ${OSM}, data available under the ${ODB}, sorted and converted. Zermatt, Verbier, Wengen and the Swiss side of Avoriaz: swisstopo swissALTI3D. Chamonix, Alpe d'Huez, Courchevel and Avoriaz: IGN – RGE ALTI®, data updated 2026-10-01, modified, ${LO}. St. Anton: © BEV, ALS DTM 15.09.2024, modified, ${CC}. Cortina d'Ampezzo and Mount Etna: ${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')} (Tarquini et al. 2023, INGV), modified, CC BY 4.0. Narvik: ${A('https://www.kartverket.no/','© Kartverket')}, digital terrain model, modified, CC BY 4.0. Treble Cone: sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}, modified, CC BY 4.0. Part of Whistler: Natural Resources Canada HRDEM. Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}. Resorts in the USA: USGS 3DEP. People and props in the story scenes: MakeHuman and Poly Haven (CC0), modified. Sounds: ${A('https://bigsoundbank.com/','BigSoundBank.com')}, Joseph Sardin (CC0), edited. World map: Natural Earth. Future events in the story: the 2028 eclipse after ${A('https://eclipse.gsfc.nasa.gov/','Eclipse Predictions by Fred Espenak, NASA\'s GSFC')}, the asteroid Apophis in 2029 after ${A('https://www.esa.int/Space_Safety/Planetary_Defence/Apophis','ESA')}, the warm winter and the glacier after estimates by ${A('https://www.slf.ch/en/news/climate-change-and-winter-sports/','SLF')} and Zekollari et al. 2019. Forest at Hehuanshan and Yangmingshan: read from orthophotos of the National Land Surveying and Mapping Center, Ministry of the Interior, Taiwan (內政部國土測繪中心). Land cover: ${ESA}, modified, ${CC}. ${A('data/LICENSE.txt','Full licence notes')}. An unofficial work. For opening and closures see the notices of each resort.`,
+ja:`日本の地形と森林:${GSI}。将軍山、合歓山、陽明山、崇礼、平昌、High1、茂朱、バジェネバド、セロ・カテドラル、グルマルグとウィスラーの大部分の地形、海外スキー場の遠景とツェルマットのイタリア側:${COP}。コペルニクス計画を法律または委託により担当する機関は、Copernicus WorldDEM-30 のいかなる利用についても責任を負いません。コース、リフト、建物、山頂:${OSM}、データは ${ODB} の下で利用でき、整理・変換しています。ツェルマット、ヴェルビエ、ウェンゲン、アヴォリアーズのスイス側:swisstopo swissALTI3D。シャモニー、ラルプ・デュエズ、クールシュヴェル、アヴォリアーズ:IGN – RGE ALTI®、データ更新日 2026-10-01、加工、${LO}。サンアントン:© BEV、ALS DTM 15.09.2024、加工、${CC}。コルティナ・ダンペッツォ、エトナ火山:${A('https://doi.org/10.13127/tinitaly/1.1','TINITALY 1.1')}(Tarquini et al. 2023、INGV)、加工、CC BY 4.0。ナルビク:${A('https://www.kartverket.no/','© Kartverket')}、数値地形モデル、加工、CC BY 4.0。トレブルコーン:Sourced from the ${A('https://data.linz.govt.nz/','LINZ Data Service')}、加工、CC BY 4.0。ウィスラーの一部:Natural Resources Canada HRDEM、Contains information licensed under the ${A('https://open.canada.ca/en/open-government-licence-canada','Open Government Licence – Canada')}。米国の各スキー場:USGS 3DEP。物語の人物と小道具:MakeHuman、Poly Haven(CC0)、加工。効果音:${A('https://bigsoundbank.com/','BigSoundBank.com')}、Joseph Sardin(CC0)、編集。世界地図:Natural Earth。物語の未来の出来事:2028年の日食は ${A('https://eclipse.gsfc.nasa.gov/','Eclipse Predictions by Fred Espenak, NASA\'s GSFC')}、2029年の小惑星アポフィスは ${A('https://www.esa.int/Space_Safety/Planetary_Defence/Apophis','ESA')}、暖冬と氷河は ${A('https://www.slf.ch/en/news/climate-change-and-winter-sports/','SLF')} と Zekollari et al. 2019 の推定による。合歓山、陽明山の森林判読:内政部國土測繪中心の正射画像。土地被覆:${ESA}、加工、${CC}。${A('data/LICENSE.txt','ライセンスの詳細')}。非公式の作品です。実際の営業や閉鎖の状況は各スキー場の案内をご確認ください。`};

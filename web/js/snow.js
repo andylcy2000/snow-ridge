@@ -10,7 +10,7 @@ export const snowLine=c=>{if(c.weather==='storm')return Tr('大雪不停,雪道�
 export class Snow{
   constructor(w,cond,sun){this.w=w;this.cond=cond;this.sun=sun;}
   // S.fix: prepared snow that is the same for everybody (lesson, gates, jumps, terrain park)
-  at(S,o){if(S.onIce){o.bare=o.dep=o.slush=o.fresh=o.chop=0;o.hard=1;o.ice=.9;o.T??=-4;return o;}const {w}=this,p=S.p,un=S.un||0,sd=S.sd??1,mog=S.mog||0;const bare=o.bare=w.meta.vents?sm(.12,.34,w.R(3,p[0],p[2])):0;o.dep=un*(sd<-3?1:.55)*(1-.8*mog)*(1-bare);if(!this.cond||S.fix||w.park||w.jump||S.ft){o.hard=.55;o.ice=o.slush=o.fresh=o.chop=0;o.T=-4;return o;}
+  at(S,o){if(S.onIce){o.bare=o.dep=o.slush=o.fresh=o.chop=0;o.hard=1;o.ice=.9;o.T??=-4;return o;}const {w}=this,p=S.p,un=S.un||0,sd=S.sd??1,mog=S.mog||0;o.mud=0;if(w.thaw){let m=sm(10.2,9.2,sd);for(const g of w.thaw){const x=p[0]-g[0],z=p[2]-g[1];if(x*x+z*z<1600&&Math.abs(x*g[2]+z*g[3])<1)m=1;}o.mud=m;}const bare=o.bare=w.meta.vents?sm(.12,.34,w.R(3,p[0],p[2])):0;o.dep=un*(sd<-3?1:.55)*(1-.8*mog)*(1-bare);if(!this.cond||S.fix||w.park||w.jump||S.ft){o.hard=.55;o.ice=o.slush=o.fresh=o.chop=0;o.T=-4;return o;}
     const {hour:h,weather:W}=this.cond(),q=W==='clear'?1:W==='cloud'?.4:.1,n=S.n,s=this.sun,heat=Math.exp(-(((h-14)/3.5)**2));
     const T=o.T=cl(2-.0055*p[1]-((w.meta.lat||40)-36)*.7,-20,1.5)+5*heat*q,lit=W==='clear'?Math.max(0,n[0]*s.x+n[1]*s.y+n[2]*s.z):W==='cloud'?.2:0,warm=sm(-5,3,T+8*heat*lit);
     const worn=w.worn||0,g=1-cl(un*1.6),chop=o.chop=worn*g*(1-mog)*(.45+.55*patch(p[2]*.8+31,p[0]*.8));const fresh=o.fresh=Math.max(W==='storm'?.85:W==='snow'?cl(.45+.03*(h-7),.45,.8):0,w.pow?.95-.35*worn:0)*(1-.6*warm),firm=Math.max(1-sm(8.5,11.5,h),.8*sm(16.5,20,h))*(W==='clear'?1:W==='cloud'?.6:.15)*(1-warm);
