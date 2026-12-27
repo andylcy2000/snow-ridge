@@ -9,7 +9,16 @@ import {at,json as js,bytes} from './file.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),D='data/acted/',cl=(x,a,b)=>x<a?a:x>b?b:x;
 const attr=(a,n,z)=>new THREE.BufferAttribute(a,n,z);
 const TL=new THREE.TextureLoader(),img=(u,srgb=true)=>{let ok;pics.pending.push(new Promise(r=>ok=r));const t=TL.load(at(u),ok,undefined,()=>{console.warn('no picture '+u);ok();});t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=pics.max;return t;};
-const json=u=>js(D+u),bin=u=>bytes(D+u);
+const json=u=>js(D+u),bin=async u=>unpack(await bytes(D+u));
+// The files are packed by tools/pack_acted.py: lists of numbers as differences, low and high bytes apart, and what several files hold alike once in a file of its own
+const alike=new Map();
+async function unpack(b){const v=new DataView(b);if(b.byteLength<8||v.getUint32(0)!==0x53525031)return b;let at=8+v.getUint32(4,true);const [size,H]=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,at-8))),I=new Uint8Array(b),O=new ArrayBuffer(size+3&~3);
+  for(const [o,w,c,s,k,q] of H){const n=w*c;if(s<0){let p=alike.get(k);if(!p){p=bin(`acts/${k}.bin`);p.catch(()=>alike.delete(k));alike.set(k,p);}new Uint8Array(O,o,n).set(new Uint8Array(await p,q,n));continue;}
+    const a=w===1?new Uint8Array(O,o,c):w===2?new Uint16Array(O,o,c):new Uint32Array(O,o,c);if(w===1)a.set(I.subarray(at,at+c));else if(w===2)for(let i=0,l=at,h=at+c;i<c;i++)a[i]=I[l++]|I[h++]<<8;else for(let i=0,x=at,y=at+c,z=y+c,t=z+c;i<c;i++)a[i]=I[x++]|I[y++]<<8|I[z++]<<16|I[t++]<<24;at+=n;
+    if(!k){if(s)for(let i=s;i<c;i++)a[i]+=a[i-s];}
+    // the movements of a cloth: every one has its own size of step
+    else{const B=new Int16Array(O,o,c),m=c/k.length;for(let j=0;j<k.length;j++){const e=(j+1)*m,z=k[j];for(let i=j*m+s;i<e;i++)B[i]+=B[i-s];for(let i=j*m;i<e;i++){const x=Math.floor(B[i]*z+.5);B[i]=x>32767?32767:x<-32767?-32767:x;}}}}
+  return O;}
 // bodies and rooms are used by several scenes one after the other: the last few stay in memory
 const kept=new Map(),keep=(u,f,n=4)=>{let p=kept.get(u);if(p){kept.delete(u);kept.set(u,p);return p;}p=f();p.catch(()=>kept.delete(u));kept.set(u,p);while(kept.size>n)kept.delete(kept.keys().next().value);return p;};
 const both=u=>keep(u,()=>Promise.all([json(u+'.json'),bin(u+'.bin')]),7);
