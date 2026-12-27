@@ -39,6 +39,21 @@ class Ground{
     // where runs cross, neighbouring cells follow different runs: blur the correction so no ledge is left
     for(let p=0;p<(pass<3?3:1);p++){const B=D.slice();for(let j=1;j<nz-1;j++)for(let i=1,q=j*nx+1;i<nx-1;i++,q++)D[q]=(B[q]*4+(B[q-1]+B[q+1]+B[q-nx]+B[q+nx])*2+B[q-nx-1]+B[q-nx+1]+B[q+nx-1]+B[q+nx+1])/16;}
     const out=H.slice();for(let q=0;q<H.length;q++)out[q]+=D[q];this.h=out;}
+  // Real pistes are cut into the hillside: hardly any slope across, whatever the mountain does there. The survey (30 m in most places) shows only the mountain, so a run that
+  // traverses it leaned by up to 37 degrees and threw everybody off. Here each run is turned level about its centre line as far as its kind asks for, the difference to the
+  // hillside is spread over the banks beside it (a membrane: held on the runs and 45 m out, relaxed in between, also where two runs meet).
+  bench(){const {nx,nz,cell,hx,hz,h:H,cd,cid,cs:CS,latA,sd,m2}=this,N=H.length,cs=this.meta.courses,Q=16,ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);},decks=!!this.meta.decks?.length;
+    const X=cs.map(c=>{const n=Math.max(2,Math.ceil(c.L/5)+1),st=c.L/(n-1),e=new Float32Array(n),wd=new Float32Array(n),x=new Float32Array(n),z=new Float32Array(n);let i=1;for(let k=0;k<n;k++){const s=k*st;while(i<c.s.length-1&&c.s[i]<s)i++;const f=Math.min(1,(s-c.s[i-1])/(c.s[i]-c.s[i-1]||1)),p=c.pts[i-1],q=c.pts[i];x[k]=p[0]+(q[0]-p[0])*f;z[k]=p[1]+(q[1]-p[1])*f;}
+      const lim=Math.tan(((c.surf==='g'?[3,5,7,9]:[5,8,11,15])[c.level-1]??7)/57.3);if(c.park)return {e,wd,st};
+      for(let k=0;k<n;k++){const a=Math.max(0,k-2),b=Math.min(n-1,k+2),l=Math.hypot(x[b]-x[a],z[b]-z[a])||1,ux=(x[b]-x[a])/l,uz=(z[b]-z[a])/l,w=Math.max(2.5,this.SD(x[k],z[k])),r=Math.max(5,Math.min(w,Q)*.8);wd[k]=w;
+        const g=(this.H0(x[k]-uz*r,z[k]+ux*r)-this.H0(x[k]+uz*r,z[k]-ux*r))/(2*r);/* wide open slopes keep more of theirs: there is room */const m=lim*(1+ss(24,44,w));e[k]=Math.sign(g)*Math.max(0,Math.abs(g)-m)*ss(30,75,Math.min(hx-Math.abs(x[k]),hz-Math.abs(z[k])));/* at the border the ground has to meet the mountains around */}
+      for(let p=0;p<6;p++){const o=e.slice();for(let k=0;k<n;k++)e[k]=(o[Math.max(0,k-1)]+2*o[k]+o[Math.min(n-1,k+1)])/4;}return {e,wd,st};});
+    // 1 = held on a run, 2 = free (banks, and where neighbours belong to other runs or another part of the same one)
+    const K=new Uint8Array(N),D=new Float32Array(N),L=[];
+    for(let q=0;q<N;q++){const id=cid[q];if(id<0||cd[q]>45)continue;const i=q%nx,j=(q-i)/nx;if(!i||!j||i===nx-1||j===nz-1||decks&&this.under(i*cell-hx,j*cell-hz)!==null)continue;/* houses keep the ground they were built on */if(m2[q*4+2]>120&&sd[q]<-1)continue;const o=X[id],k=Math.min(o.e.length-1,Math.round(CS[q]/o.st)),w=Math.max(4,Math.min(Q,o.wd[k]+1));K[q]=2;
+      if(cd[q]<=w){let odd=false;const u=cd[q]<9?1:2;/* beside another run at least the middle of each stays level */for(const r of[q-u,q+u,q-u*nx,q+u*nx])if(r>=0&&r<N&&cid[r]>=0&&(cid[r]!==id&&cd[r]<w||cid[r]===id&&Math.abs(CS[r]-CS[q])>45)){odd=true;break;}D[q]=Math.max(-10,Math.min(10,-o.e[k]*latA[q]));if(!odd)K[q]=1;}}
+    for(let q=0;q<N;q++)if(K[q]===2)L.push(q);const I=Int32Array.from(L);for(let p=0;p<46;p++)for(let a=0;a<I.length;a++){const q=p&1?I[I.length-1-a]:I[a];D[q]+=1.35*((D[q-1]+D[q+1]+D[q-nx]+D[q+nx])/4-D[q]);}
+    for(let q=0;q<N;q++)if(D[q])H[q]+=D[q];}
   // a winch cat irons out the metre-scale lumps the elevation model leaves on a wide piste; the big rolls stay
   roll(){const {nx,nz}=this,W=new Float32Array(this.h.length);for(let q=0;q<W.length;q++){const t=Math.min(1,Math.max(0,(this.sd[q]-4)/8));W[q]=t*t*(3-2*t);}let H=this.h;for(let p=0;p<7;p++){const O=H.slice();for(let j=1;j<nz-1;j++)for(let i=1,q=j*nx+1;i<nx-1;i++,q++){if(!W[q])continue;const b=(H[q]*4+(H[q-1]+H[q+1]+H[q-nx]+H[q+nx])*2+H[q-nx-1]+H[q-nx+1]+H[q+nx-1]+H[q+nx+1])/16;O[q]+=(b-H[q])*W[q];}H=O;}this.h=H;}
   // nearest run centreline: distance (obstacle clearance) and signed lateral offset (groomer direction)
@@ -59,7 +74,7 @@ export async function core(F,m,step){
     const tmp=new Float32Array(N);for(let p=0;p<2;p++){for(let j=0;j<nz;j++)for(let i=0,r=j*nx;i<nx;i++)tmp[r+i]=.25*(sd[r+Math.max(0,i-1)]+sd[r+Math.min(nx-1,i+1)])+.5*sd[r+i];for(let j=0;j<nz;j++){const r=j*nx,a=Math.max(0,j-1)*nx,c=Math.min(nz-1,j+1)*nx;for(let i=0;i<nx;i++)sd[r+i]=.25*(tmp[a+i]+tmp[c+i])+.5*tmp[r+i];}}
     w.sd=sd; const M1=w.m1=new Uint8Array(N*4),M2=w.m2=new Uint8Array(N*4);
     for(let j=0,i=0;j<nz;j++)for(let k=0;k<nx;k++,i++){const a=i*4,q=(Math.min(m3.h-1,j>>1)*m3.w+Math.min(m3.w-1,k>>1))*4;M1[a]=m1.d[a+1];M1[a+1]=m1.d[a+2];M1[a+2]=m2.d[a];M1[a+3]=m2.d[a+1];M2[a]=m2.d[a+2];/* where a run crosses a lake the ice lies under its snow */{const s=sd[i];M2[a+1]=s>-4?m3.d[q]*Math.min(1,Math.max(0,-s/4)):m3.d[q];}M2[a+2]=m3.d[q+1];M2[a+3]=m3.d[q+2];}
-    w.trim();w.lengths();w.index();for(let k=0;k<4;k++)w.grade(k);w.roll();w.abut();
+    w.trim();w.lengths();w.index();for(let k=0;k<3;k++)w.grade(k);w.bench();w.grade(3);w.bench();w.roll();w.abut();
     const hf=new Uint16Array(N);for(let i=0;i<N;i++)hf[i]=half(sd[i]);
     swells(w);if(m.lakes)w.shore();else calm(w);step?.();
     let lo=1e9,hi=-1e9;for(let i=0;i<N;i+=7){const v=w.h[i];if(v<lo)lo=v;if(v>hi)hi=v;}w.lo=lo;w.hi=hi;
