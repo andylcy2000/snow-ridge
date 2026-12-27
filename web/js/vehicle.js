@@ -5,6 +5,7 @@ import {U,COMMON,SURF,LIGHT,mat} from './glsl.js';
 import {carMat,objShadow,paneMat} from './props.js';
 import {catGeo,sledGeo,akjaGeo,crossGeo} from './vehgeo.js';
 import {catPit,sledPit} from './cockpit.js';
+import {brim} from './physics.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(x,a,b)=>x<a?a:x>b?b:x,ease=(r,dt)=>1-Math.exp(-r*dt),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),G=9.81;
 // ---------- groomed snow: strips drawn into a window round the player (r amount, g metres from the middle of the pass) plus a half-metre grid for the physics
 const CH=32,CN=64,SZ=320;
@@ -68,7 +69,7 @@ export class Vehicle{
       this.yaw+=this.om*dt;const s2=Math.sin(this.yaw),c2=Math.cos(this.yaw);
       // turning swings the nose first; the momentum follows through the side grip above
       const X=sn*f-cs*r,Z=cs*f+sn*r;v[0]=X;v[1]=Z;this.s=X*s2+Z*c2;this.r=-X*c2+Z*s2;this.tr[0]+=(this.s+(this.th>.6&&Math.abs(this.s)<6?this.th*2.2:0))*dt;this.spd=this.s;}
-    p[0]+=this.v[0]*dt;p[2]+=this.v[1]*dt;this.solid(ev);const hx=w.hx-34,hz=w.hz-34;p[0]=cl(p[0],-hx,hx);p[2]=cl(p[2],-hz,hz);
+    brim(w,p,this.v,dt,true,34,1);p[0]+=this.v[0]*dt;p[2]+=this.v[1]*dt;this.solid(ev);brim(w,p,this.v,0,true,34,1);
     // height: the ground under six contact points, with flight for the light machine
     const c=this.contact(p[0],p[2],this.yaw),vg=(c.y-this.gy)/dt;this.gy=c.y;if(cat){p[1]=c.y;this.vg=vg;}else if(this.air){this.vy-=G*dt;p[1]+=this.vy*dt;this.air+=dt;if(p[1]<=c.y){const imp=vg-this.vy;p[1]=c.y;if(this.air>.12)ev.push({t:'land',imp,air:this.air});this.air=0;this.vg=vg;}}else{const y=p[1]+this.vg*dt-.5*G*dt*dt;if(y>c.y+.035&&this.vg>-30&&Math.hypot(...this.v)>7){this.air=1e-4;this.vy=this.vg-G*dt;p[1]=y;}else{p[1]=c.y;this.rough+=(Math.min(40,Math.abs(vg-this.vg)/dt)-this.rough)*ease(4,dt);this.vg+=(vg-this.vg)*ease(22,dt);}}
     // sprung body: follows the slope exactly, answers bumps softly

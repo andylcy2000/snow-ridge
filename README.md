@@ -64,7 +64,7 @@ Figures were measured in the game itself, on a dedicated graphics card and on in
 - **Drive.** A snow groomer and a rescue snowmobile, both with full cockpits.
 - **Chase yourself.** Best times, split times, and a ghost of your fastest run. A new run is picked every day.
 - **Pick your weather.** Sunrise to night skiing, fresh powder to ice, clear skies to a proper blizzard.
-- **Set the difficulty.** In Explore mode and the run of the day, turn the balance challenge down, or switch it off and let gravity decide.
+- **Set the difficulty.** In Explore mode and the run of the day, turn the balance challenge down, or switch it off and let gravity decide. Pick Expert to set 21 values yourself: gravity, friction, edge grip, ice, moguls, braking, jumps and more. Expert times are kept apart.
 - **Take the photo.** Freeze the scene, fly the camera, and save it at 3840 pixels wide.
 
 Playable in **English, 中文 and 日本語**.

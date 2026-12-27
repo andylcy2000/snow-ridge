@@ -918,7 +918,6 @@ High1 渡假村 ¦ High1 Resort ¦ ハイワンリゾート
 回到故事或首頁,任務會保留,下次從頭開始。放棄會算作沒有完成,並用掉今年的一次任務。 ¦ Going back to the story or the home page keeps the task: next time it starts from the beginning. Giving up counts as not finished and uses up one of this year's tasks. ¦ ストーリーやホームに戻っても仕事は残り、次は最初から始まる。あきらめると未完了となり、今年の仕事を 1 回使う。
 僅適用探索模式與每日一條雪道。故事模式固定為「高」,雙人對戰固定為「低」。 ¦ Only for Explore mode and Run of the day. Story mode is always High, two-player races are always Low. ¦ 探索モードと「毎日の 1 本」だけに適用。ストーリーモードは常に「高」、2人対戦は常に「低」。
 陡坡與超速的控制難度 ¦ Difficulty on steep slopes and at speed ¦ 急斜面とスピード超過の難しさ
-高:坡愈陡、滑得愈快就愈難站穩。低:能穩住的速度高約三成,穩定度掉得慢。關閉:不會因為超速或陡坡摔倒,速度只受重力、摩擦和空氣阻力影響;撞到樹、岩石,或落地時板子方向不對還是會摔。三種難度的最佳紀錄分開記。 ¦ High: the steeper and faster it gets, the harder it is to stay up. Low: you stay steady at about 30% more speed and lose balance slowly. Off: speed and steepness never make you fall, and only gravity, friction and air resistance set your speed. Hitting trees or rocks, or landing sideways, still makes you fall. Each setting keeps its own best times. ¦ 高:急で速いほど立っているのが難しい。低:安定して滑れる速度が約 3 割上がり、バランスはゆっくり減る。オフ:スピードや急斜面では転ばず、速度は重力・摩擦・空気抵抗だけで決まる。木や岩にぶつかったり、板が横を向いたまま着地したりすると転ぶ。ベスト記録は設定ごとに別々に残る。
 單板自動調頭 ¦ Swap keys when riding tail first (snowboard) ¦ スノーボードの方向キー自動切り替え
 開啟 ¦ On ¦ オン
 開啟後,板頭朝山上滑超過 2 秒,左右方向鍵的意義會對調,變成以滑行方向為準。畫面會顯示倒數;板頭轉回山下 2 秒後復原。 ¦ When on, riding with the nose uphill for more than 2 seconds swaps left and right, so that the keys follow the way you are going. A timer shows on the screen. Two seconds with the nose downhill and they are back to normal. ¦ オンにすると、ノーズを山側に向けて 2 秒以上滑ったとき左右のキーが入れ替わり、進行方向が基準になる。画面に秒数を表示。ノーズを谷側に戻して 2 秒で元に戻る。
@@ -1930,6 +1929,61 @@ W 加速、S 減速,滑在孩子留下的雪痕上 ¦ W for more speed, S for le
 有幾個年份你滑得太快,沒看清楚。人生好像也是這樣。 ¦ You went past some of the years too fast to read them. Life seems to be like that too. ¦ 速すぎて読めなかった年がいくつかある。人生も、そんなものかもしれない。
 途中的突發事件 ¦ Sudden events on the way ¦ 途中の突発イベント
 探索模式裡,滑到一半可能有人找你比賽、遇到陣風、落雪或雪崩。每日一條雪道、戰帖和雙人對戰都不會出現。 ¦ In exploration, someone may challenge you halfway down, or you may meet a squall, rolling snow or an avalanche. Never in the daily run, in challenges or in two-player races. ¦ 探索モードでは、途中で勝負を挑まれたり、突風や落雪、雪崩に遭ったりすることがあります。毎日の1本、挑戦状、二人対戦では起こりません。
+專家 ¦ Expert ¦ エキスパート
+專家調整 ¦ Expert adjustments ¦ エキスパート調整
+每一項都是原本手感的百分比,100% 就是預設。邊滑邊改可以,但那一趟不列入紀錄。 ¦ Each value is a percentage of the usual feel; 100% is the default. You may change them in the middle of a run, but that run is not recorded. ¦ どの項目も通常の感触に対する割合で、100% が初期値です。滑走中にも変えられますが、その一本は記録に残りません。
+還原成 100% ¦ Back to 100% ¦ 100% に戻す
+全部還原成預設 ¦ Reset everything ¦ すべて初期値に戻す
+已改 {0} 項 ¦ {0} changed ¦ {0} 項目を変更中
+全部是預設 ¦ all at default ¦ すべて初期値
+專家 {0} ¦ Expert {0} ¦ エキスパート {0}
+滑雪物理 ¦ Ski physics ¦ 滑走の物理
+重力 ¦ Gravity ¦ 重力
+調高:下坡加速快、落地重。調低:滯空久。 ¦ Higher: faster downhill, heavier landings. Lower: longer in the air. ¦ 高いほど加速が速く、着地が重い。低いほど滞空が長い。
+雪面摩擦 ¦ Snow friction ¦ 雪面の摩擦
+調低滑得遠,調高容易停。 ¦ Lower glides farther, higher stops sooner. ¦ 低いほどよく滑り、高いほど止まりやすい。
+空氣阻力 ¦ Air resistance ¦ 空気抵抗
+決定長直線能衝到多快。 ¦ Sets the top speed on long straights. ¦ 長い直線でどこまで速度が出るかを決めます。
+抓雪力 ¦ Edge grip ¦ エッジのグリップ
+立刃能撐住多大的離心力。 ¦ How much sideways force the edges can hold. ¦ エッジが支えられる遠心力の大きさ。
+刻滑半徑 ¦ Carving radius ¦ カービング半径
+愈小彎愈急,愈大愈像競速板。 ¦ Smaller turns tighter, larger feels like race skis. ¦ 小さいほど小回り、大きいほど競技用の板に近い。
+能穩住的速度 ¦ Steady speed ¦ 安定して滑れる速度
+超過這個速度才開始失去平衡。 ¦ Balance only starts to go above this speed. ¦ この速度を超えるとバランスを失い始めます。
+失去平衡的快慢 ¦ Loss of balance ¦ バランスの減り方
+0% 不會因為失去平衡摔倒,撞擊仍會摔。 ¦ At 0% you never fall from lost balance; hard hits still count. ¦ 0% ならバランスを失って転ぶことはありません。衝突では転びます。
+雪面反饋 ¦ Snow feedback ¦ 雪面の反応
+深雪阻力 ¦ Deep snow drag ¦ 深雪の抵抗
+粉雪下沉和拖慢的程度。 ¦ How far you sink into powder and how much it slows you. ¦ パウダーで沈む深さと減速の強さ。
+冰面滑度 ¦ Slippery ice ¦ 氷の滑りやすさ
+愈高愈難咬住冰面。 ¦ The higher, the harder it is to hold an edge on ice. ¦ 高いほど氷にエッジが食い込みにくい。
+雪包與亂雪的衝擊 ¦ Moguls and rough snow ¦ コブと荒れた雪の衝撃
+饅頭、雪丘和滑亂的雪把你彈開的力道。 ¦ How hard moguls, rollers and chopped snow throw you off. ¦ コブやうねり、荒れた雪に弾かれる強さ。
+畫面震動 ¦ Camera shake ¦ 画面の揺れ
+落地、碰撞和快失衡時的鏡頭晃動。 ¦ On landings, on hits and when you are about to lose balance. ¦ 着地や衝突、バランスを崩しかけたときのカメラの揺れ。
+揚起的雪花 ¦ Snow spray ¦ 舞い上がる雪
+只影響畫面,不影響速度。 ¦ Looks only; your speed stays the same. ¦ 見た目だけで、速度には影響しません。
+滑雪技巧控制 ¦ Technique ¦ テクニック
+立刃反應 ¦ Edging response ¦ エッジの立ち上がり
+按 A D 之後多快立起刃。 ¦ How quickly A and D put you on edge. ¦ A D を押してからエッジが立つまでの速さ。
+最大立刃角度 ¦ Greatest edge angle ¦ 最大エッジ角
+身體能倒多低。 ¦ How low you can lean. ¦ 体をどこまで倒せるか。
+低速轉板 ¦ Pivot at low speed ¦ 低速での板回し
+慢速時原地帶轉板子的力量。 ¦ How strongly you swing the skis or board round when slow. ¦ ゆっくり滑るときに板を回し込む力。
+搓雪幅度 ¦ Skidding ¦ ずらしの幅
+不按 W 轉彎時板尾推開多少。0% 接近純刻滑。 ¦ How far the tails slide out in turns without W. 0% is close to a pure carve. ¦ W を押さずに曲がるときのテールのずれ。0% でほぼ純粋なカービング。
+煞車力道 ¦ Braking ¦ ブレーキの強さ
+按住 S 減速多快。 ¦ How fast S slows you down. ¦ S を押したときの減速の強さ。
+蹬地推進 ¦ Pushing power ¦ 踏み出す力
+平地按住 W 推進的力量。 ¦ How hard W pushes you along on the flat. ¦ 平地で W を押したときの推進力。
+起跳力道 ¦ Jump power ¦ ジャンプ力
+放開空白鍵時跳多高。 ¦ How high you jump when you let go of Space. ¦ スペースキーを離したときのジャンプの高さ。
+空中轉速 ¦ Spin in the air ¦ 空中の回転速度
+A D 轉體和 Q E 空翻的速度。 ¦ Speed of spins with A D and flips with Q E. ¦ A D のスピンと Q E の宙返りの速さ。
+落地容錯 ¦ Forgiving landings ¦ 着地の許容度
+愈高愈不怕重落地。 ¦ The higher, the harder a landing may be. ¦ 高いほど強い着地に耐えます。
+高:坡愈陡、滑得愈快就愈難站穩。低:能穩住的速度高約三成,穩定度掉得慢。關閉:不會因為超速或陡坡摔倒,速度只受重力、摩擦和空氣阻力影響;撞到樹、岩石,或落地時板子方向不對還是會摔。專家:和「高」一樣難,另外展開一區,可以自己調整物理、雪面和技巧;只用在探索模式和每日一條雪道,戰帖和教學照「高」滑。四種難度的最佳紀錄分開記。 ¦ High: the steeper and faster it gets, the harder it is to stay up. Low: you stay steady at about 30% more speed and lose balance slowly. Off: speed and steepness never make you fall, and only gravity, friction and air resistance set your speed. Hitting trees or rocks, or landing sideways, still makes you fall. Expert: as hard as High, and a section unfolds where you set the physics, the snow and the technique yourself. It works in Explore mode and on the daily run; challenges and the lesson are skied at High. Each setting keeps its own best times. ¦ 高:急で速いほど立っているのが難しい。低:安定して滑れる速度が約 3 割上がり、バランスはゆっくり減る。オフ:スピードや急斜面では転ばず、速度は重力・摩擦・空気抵抗だけで決まります。木や岩にぶつかったり、板の向きがずれて着地したりすると転びます。エキスパート:「高」と同じ難しさで、物理・雪面・テクニックを自分で調整できる欄が開きます。探索モードと「毎日の 1 本」だけで使え、挑戦状とチュートリアルは「高」で滑ります。記録は 4 つの設定ごとに分かれます。
+前面是地圖邊界,雪愈來愈深。轉彎往回滑,或按 G 回到雪道 ¦ The map ends ahead and the snow gets deeper. Turn back, or press G to return to a run ¦ この先は地図の端で、雪がどんどん深くなります。引き返すか、G でコースに戻れます
 `;
 const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`,GSI='地理院タイル(標高タイル(基盤地図情報数値標高モデル)、全国最新写真(シームレス))を加工して作成(国土地理院,'+A('https://maps.gsi.go.jp/development/ichiran.html','https://maps.gsi.go.jp/development/ichiran.html')+')',COP='produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved',OSM=A('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors'),ODB=A('https://opendatacommons.org/licenses/odbl/1-0/','Open Database License (ODbL)'),LO=A('https://github.com/etalab/licence-ouverte/blob/master/open-licence.md','Licence Ouverte 2.0'),ESA='© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',CC=A('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0');
 // data credits: the wording that each licence asks for stays as it is in every language

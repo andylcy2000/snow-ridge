@@ -13,14 +13,16 @@ const SITES=Object.keys(PICKS).filter(k=>k!=='hehuan').sort(),sites=n=>SITES.fil
 export const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;};
 export function dayOf(n){const S=sites(n),N=S.length,c=Math.floor(n/N),i=n-c*N,L=shuffled(c,S);/* no resort on two days running */if(i<2&&shuffled(c-1,S)[N-1]===L[0])[L[0],L[1]]=[L[1],L[0]];
   const k=L[i],r=rng(n*131+7),P=PICKS[k],x=r(),weather=x<.52?'clear':x<.76?'cloud':'snow',hour=r()<.10?18.5:8+Math.round(r()*32)/4,fresh=weather==='snow'?r()<.6:r()<.22,d=new Date(n*864e5);return {i:n,id:d.toISOString().slice(0,10),k,n:P[r()*P.length|0][0],hour,weather,fresh};}
+// two results of the same day: the better of each. t, s: time and marks; p: time with the expert difficulty, which has its own forces
+const low=(a,b)=>a===undefined?b:b===undefined?a:Math.min(a,b),both=(x,y)=>{const o={r:x.r,s:Math.max(x.s??0,y.s??0)},t=low(x.t,y.t),p=low(x.p,y.p);if(t!==undefined)o.t=t;if(p!==undefined)o.p=p;return o;};
 export class Daily{
-  constructor(C){this.C=C;this.s=keep(KEY,q=>q===undefined?{}:obj(q)&&Object.values(q).every(d=>obj(d)&&(d.t===undefined||num(d.t))&&(d.s===undefined||num(d.s)))?q:undefined,(a,b)=>{for(const k in b){const x=a[k],y=b[k];a[k]=!x||x.r!==y.r&&(y.t??1e9)<(x.t??1e9)?y:x.r!==y.r?x:{t:Math.min(x.t??1e9,y.t??1e9),s:Math.max(x.s??0,y.s??0),r:x.r};}return a;});for(const d of Object.values(this.s))if(MOVED[d.r])d.r=MOVED[d.r];}
+  constructor(C){this.C=C;this.s=keep(KEY,q=>q===undefined?{}:obj(q)&&Object.values(q).every(d=>obj(d)&&(d.t===undefined||num(d.t))&&(d.s===undefined||num(d.s))&&(d.p===undefined||num(d.p)))?q:undefined,(a,b)=>{for(const k in b){const x=a[k],y=b[k];a[k]=!x||x.r!==y.r&&(y.t??1e9)<(x.t??1e9)?y:x.r!==y.r?x:both(x,y);}return a;});for(const d of Object.values(this.s))if(MOVED[d.r])d.r=MOVED[d.r];}
   get now(){return dayOf(today());}
   // the best time and the best marks of a day are kept side by side
-  done(q,t,score){const o=this.of(q)||{},n={t:Math.min(o.t??1e9,t),s:Math.max(o.s??0,score||0),r:q.k+'|'+q.n};this.s[q.id]=n;for(const k of Object.keys(this.s).sort().slice(0,-400))delete this.s[k];try{localStorage.setItem(KEY,JSON.stringify(this.s));}catch{}return {t:o.t===undefined||t<o.t,s:o};}
+  done(q,t,score,pro){const o=this.of(q)||{},r=q.k+'|'+q.n,n=both({...o,r},pro?{p:t}:{t,s:score||0}),was=pro?o.p:o.t;this.s[q.id]=n;for(const k of Object.keys(this.s).sort().slice(0,-400))delete this.s[k];try{localStorage.setItem(KEY,JSON.stringify(this.s));}catch{}return {t:was===undefined||t<was,s:o};}
   // what is kept for a day, if it was skied on this very run
   of(q){const o=this.s[q.id];return o&&(!o.r||o.r===q.k+'|'+q.n)?o:undefined;}
-  best(q){const o=this.of(q);return o?Tr`最佳 ${fmt(o.t)}`+(o.s?Tr`,評價 ${o.s}`:''):'';}
+  best(q){const o=this.of(q);return o?[o.t===undefined?'':Tr`最佳 ${fmt(o.t)}`+(o.s?Tr`,評價 ${o.s}`:''),o.p===undefined?'':Tr`專家 ${fmt(o.p)}`].filter(Boolean).join(SEP):'';}
   date(q){return new Date(q.i*864e5).toLocaleDateString({zh:'zh-TW',en:'en',ja:'ja'}[LANG],{timeZone:'UTC',month:'long',day:'numeric',weekday:'short'});}
   sky(q){return `${clockText(q.hour)}${SEP}${{clear:Tr('晴'),cloud:Tr('多雲'),snow:Tr('降雪'),storm:Tr('大雪')}[q.weather]}${SEP}${snowLine(q)}`;}
   show(){const T=this.C.T,q=this.now;T.clear();const old=[];for(let i=1;i<=BACK;i++)old.push(dayOf(q.i-i));
